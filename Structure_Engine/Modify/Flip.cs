@@ -51,7 +51,7 @@ namespace BH.Engine.Structure
         [Description("Flips the Bar geometry and the properties including releases, sectionproperty and orientation angle.")]
         [Input("bar", "The Bar to flip.")]
         [Output("bar", "The Bar with flipped end Nodes.")]
-        public static Bar Flip(this Bar bar, Boolean isMirroring = false)
+        public static Bar Flip(this Bar bar)
         {
             if (bar.IsNull())
                 return null;
@@ -81,7 +81,7 @@ namespace BH.Engine.Structure
             // Flip section property
             if (bar.SectionProperty != null)
             {
-                ISectionProperty flippedSectionProperty = Flip(bar.SectionProperty, isMirroring);
+                ISectionProperty flippedSectionProperty = Flip(bar.SectionProperty, false);
                 flipped.SectionProperty = flippedSectionProperty;
             }
 
@@ -176,14 +176,14 @@ namespace BH.Engine.Structure
 
         /***************************************************/
 
-        private static ISectionProperty Flip(this ISectionProperty section, Boolean isMirroring)
+        private static ISectionProperty Flip(this ISectionProperty section, bool isMirroring)
         {
             return FlipSection(section as dynamic, isMirroring);
         }
 
         /***************************************************/
 
-        private static ISectionProperty FlipSection(AluminiumSection section, Boolean isMirroring)
+        private static ISectionProperty FlipSection(AluminiumSection section, bool isMirroring)
         {
             IProfile flippedProfile = IFlipProfile(section.SectionProfile, isMirroring);
             IMaterialFragment material = section.Material;
@@ -195,20 +195,20 @@ namespace BH.Engine.Structure
 
         /***************************************************/
 
-        private static ISectionProperty FlipSection(CableSection section, Boolean isMirroring)
+        private static ISectionProperty FlipSection(CableSection section, bool isMirroring)
         {
             return section;
         }
 
         /***************************************************/
-        private static ISectionProperty FlipSection(CellularSection section, Boolean isMirroring)
+        private static ISectionProperty FlipSection(CellularSection section, bool isMirroring)
         {
             return section;
         }
 
         /***************************************************/
 
-        private static ISectionProperty FlipSection(ConcreteSection section, Boolean isMirroring)
+        private static ISectionProperty FlipSection(ConcreteSection section, bool isMirroring)
         {
             IProfile flippedProfile = IFlipProfile(section.SectionProfile, isMirroring);
             IMaterialFragment material = section.Material;
@@ -246,7 +246,7 @@ namespace BH.Engine.Structure
 
         /***************************************************/
 
-        private static ISectionProperty FlipSection(ExplicitSection section, Boolean isMirroring)
+        private static ISectionProperty FlipSection(ExplicitSection section, bool isMirroring)
         {
             ExplicitSection flippedSection = section.ShallowClone();
             flippedSection.Vy = section.Vpy;
@@ -257,7 +257,7 @@ namespace BH.Engine.Structure
 
         /***************************************************/
 
-        private static ISectionProperty FlipSection(GenericSection section, Boolean isMirroring)
+        private static ISectionProperty FlipSection(GenericSection section, bool isMirroring)
         {
             IProfile flippedProfile = IFlipProfile(section.SectionProfile, isMirroring);
             GenericSection flippedSection = Create.GenericSectionFromProfile(flippedProfile, section.Material, section.Name);
@@ -268,7 +268,7 @@ namespace BH.Engine.Structure
 
         /***************************************************/
 
-        private static ISectionProperty FlipSection(SteelSection section, Boolean isMirroring)
+        private static ISectionProperty FlipSection(SteelSection section, bool isMirroring)
         {
             IProfile flippedProfile = IFlipProfile(section.SectionProfile, isMirroring);
             IMaterialFragment material = section.Material;
@@ -282,7 +282,7 @@ namespace BH.Engine.Structure
 
         /***************************************************/
 
-        private static ISectionProperty FlipSection(TimberSection section, Boolean isMirroring)
+        private static ISectionProperty FlipSection(TimberSection section, bool isMirroring)
         {
             IProfile flippedProfile = IFlipProfile(section.SectionProfile, isMirroring);
             IMaterialFragment material = section.Material;
@@ -294,7 +294,7 @@ namespace BH.Engine.Structure
 
         /***************************************************/
 
-        private static ISectionProperty FlipSection(ISectionProperty section, Boolean isMirroring)
+        private static ISectionProperty FlipSection(ISectionProperty section, bool isMirroring)
         {
             Base.Compute.RecordWarning($"The given ISectionProperty {section.Name} of type {section.GetType()}" +
                 $"does not have a FlipProfile method implemented, the original section is returned.");
@@ -353,7 +353,7 @@ namespace BH.Engine.Structure
 
         /***************************************************/
 
-        private static IProfile IFlipProfile(IProfile profile, Boolean isMirroring)
+        private static IProfile IFlipProfile(IProfile profile, bool isMirroring)
         {
             if (!(profile is TaperedProfile) && profile.ISymmetry() == Symmetry.DoublySymmetric)
             {
@@ -371,7 +371,7 @@ namespace BH.Engine.Structure
 
         /***************************************************/
 
-        private static IProfile FlipProfile(AngleProfile oldProfile, Boolean isMirroring)
+        private static IProfile FlipProfile(AngleProfile oldProfile, bool isMirroring)
         {
             return Spatial.Create.AngleProfile(oldProfile.Height, oldProfile.Width, oldProfile.WebThickness, oldProfile.FlangeThickness, oldProfile.RootRadius,
                 oldProfile.ToeRadius, !oldProfile.MirrorAboutLocalZ, oldProfile.MirrorAboutLocalY);
@@ -379,7 +379,7 @@ namespace BH.Engine.Structure
 
         /***************************************************/
 
-        private static IProfile FlipProfile(ChannelProfile oldProfile, Boolean isMirroring)
+        private static IProfile FlipProfile(ChannelProfile oldProfile, bool isMirroring)
         {
             return Spatial.Create.ChannelProfile(oldProfile.Height, oldProfile.FlangeWidth, oldProfile.WebThickness, oldProfile.FlangeThickness,
                 oldProfile.RootRadius, oldProfile.ToeRadius, !oldProfile.MirrorAboutLocalZ);
@@ -387,14 +387,14 @@ namespace BH.Engine.Structure
 
         /***************************************************/
 
-        private static IProfile FlipProfile(FabricatedISectionProfile oldProfile, Boolean isMirroring)
+        private static IProfile FlipProfile(FabricatedISectionProfile oldProfile, bool isMirroring)
         {
             return oldProfile;
         }
 
         /***************************************************/
 
-        private static IProfile FlipProfile(FreeFormProfile oldProfile, Boolean isMirroring)
+        private static IProfile FlipProfile(FreeFormProfile oldProfile, bool isMirroring)
         {
             List<ICurve> curves = oldProfile.Edges.ToList();
             return Spatial.Create.FreeFormProfile(curves.Select(x => x.IMirror(Geometry.Create.Plane(new Point(), Vector.XAxis))));
@@ -402,14 +402,14 @@ namespace BH.Engine.Structure
 
         /***************************************************/
 
-        private static IProfile FlipProfile(GeneralisedFabricatedBoxProfile oldProfile, Boolean isMirroring)
+        private static IProfile FlipProfile(GeneralisedFabricatedBoxProfile oldProfile, bool isMirroring)
         {
             return oldProfile;
         }
 
         /***************************************************/
 
-        private static IProfile FlipProfile(GeneralisedTSectionProfile oldProfile, Boolean isMirroring)
+        private static IProfile FlipProfile(GeneralisedTSectionProfile oldProfile, bool isMirroring)
         {
             return Spatial.Create.GeneralisedTSectionProfile(oldProfile.Height, oldProfile.WebThickness, oldProfile.RightOutstandWidth, oldProfile.RightOutstandThickness,
                 oldProfile.LeftOutstandWidth, oldProfile.LeftOutstandThickness, oldProfile.MirrorAboutLocalY);
@@ -417,21 +417,21 @@ namespace BH.Engine.Structure
 
         /***************************************************/
 
-        private static IProfile FlipProfile(KiteProfile oldProfile, Boolean isMirroring)
+        private static IProfile FlipProfile(KiteProfile oldProfile, bool isMirroring)
         {
             return Spatial.Create.KiteProfile(oldProfile.Width1 * Math.Tan(oldProfile.Angle1 / 2), Math.PI - oldProfile.Angle1, oldProfile.Thickness);
         }
 
         /***************************************************/
 
-        private static IProfile FlipProfile(TSectionProfile oldProfile, Boolean isMirroring)
+        private static IProfile FlipProfile(TSectionProfile oldProfile, bool isMirroring)
         {
             return oldProfile;
         }
 
         /***************************************************/
 
-        private static IProfile FlipProfile(TaperedProfile oldProfile, Boolean isMirroring)
+        private static IProfile FlipProfile(TaperedProfile oldProfile, bool isMirroring)
         {
             Dictionary<double, IProfile> flippedProfiles = new Dictionary<double, IProfile>();
 
@@ -447,8 +447,8 @@ namespace BH.Engine.Structure
                 foreach (var kvp in oldProfile.Profiles)
                 {
                     flippedProfiles[1 - kvp.Key] = IFlipProfile(kvp.Value, isMirroring);
-                    flippedProfiles.Reverse();
                 }
+                flippedProfiles.Reverse();
             }
 
             return new TaperedProfile(flippedProfiles, oldProfile.InterpolationOrder, oldProfile.Shape);
@@ -456,7 +456,7 @@ namespace BH.Engine.Structure
 
         /***************************************************/
 
-        private static IProfile FlipProfile(TaperFlangeChannelProfile oldProfile, Boolean isMirroring)
+        private static IProfile FlipProfile(TaperFlangeChannelProfile oldProfile, bool isMirroring)
         {
             return Spatial.Create.TaperFlangeChannelProfile(oldProfile.Height, oldProfile.FlangeWidth, oldProfile.WebThickness, oldProfile.FlangeThickness, oldProfile.FlangeSlope,
                 oldProfile.RootRadius, oldProfile.ToeRadius, !oldProfile.MirrorAboutLocalZ);
@@ -464,7 +464,7 @@ namespace BH.Engine.Structure
 
         /***************************************************/
 
-        private static IProfile FlipProfile(IProfile oldProfile, Boolean isMirroring)
+        private static IProfile FlipProfile(IProfile oldProfile, bool isMirroring)
         {
             Base.Compute.RecordWarning($"The given shape profile {oldProfile.Name} of type {oldProfile.GetType()} " +
                 $"does not have a FlipProfile method implemented, the original profile is returned.");
