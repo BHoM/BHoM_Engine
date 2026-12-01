@@ -215,7 +215,8 @@ namespace BH.Tests.Engine.Versioning.Datasets
         /**** Private Methods                           ****/
         /***************************************************/
 
-        [Description("Ignores the test when no dataset is installed on this machine, or when the old European concrete path is itself installed (ValidatePath would then return it unchanged).")]
+        [Description("Ignores the test when no dataset is installed on this machine, when the old European concrete path is itself installed, " +
+            "or when the path it is renamed to is not installed (ValidatePath returns the old path unchanged in the last two cases).")]
         private static void RequireOldPathUpgraded()
         {
             List<string> names = BH.Engine.Library.Query.LibraryNames();
@@ -223,6 +224,16 @@ namespace BH.Tests.Engine.Versioning.Datasets
                 Assert.Ignore("No dataset is installed on this machine.");
             if (names.Contains(m_OldConcretePath))
                 Assert.Ignore($"The old path {m_OldConcretePath} is installed on this machine.");
+
+            // Follows the renames of the upgrade files, as ValidatePath does (stopping on a cycle, see O-12)
+            Dictionary<string, string> renames = BH.Engine.Versioning.Query.DatasetToNewPaths();
+            HashSet<string> visited = new HashSet<string> { m_OldConcretePath };
+            string newPath = m_OldConcretePath;
+            while (renames.TryGetValue(newPath, out string next) && visited.Add(next))
+                newPath = next;
+
+            if (newPath != m_OldConcretePath && !names.Contains(newPath))
+                Assert.Ignore($"The path {m_OldConcretePath} is renamed to {newPath}, which is not installed on this machine.");
         }
 
 

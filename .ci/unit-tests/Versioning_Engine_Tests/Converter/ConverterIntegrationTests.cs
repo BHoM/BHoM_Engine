@@ -79,8 +79,8 @@ namespace BH.Tests.Engine.Versioning.Converters
         [TestCase("9.1", 1, 19, 0, 26, 0, 2)]
         [TestCase("9.2", 9, 24, 0, 59, 15, 5)]
         [TestCase("9.3", 2, 16, 4, 11, 0, 6)]
-        [TestCase("10.0", 3, 14, 2, 9, 0, 4)]
-        [Description("C-01 - every released version loads, with at least the number of entries of the inventory, and the custom upgraders registered by BHoMUpgrades.dll (also covers D-10).")]
+        [Description("C-01 - every released version loads, with at least the number of entries of the inventory, and the custom upgraders registered by BHoMUpgrades.dll (also covers D-10). " +
+            "The current version is not included: its upgrade file only holds the entries of the repositories built on the machine.")]
         public void EveryVersion_Loads(string version, int types, int methods, int properties, int deleted, int noUpgrade, int customs)
         {
             Converter converter = BH.Engine.Versioning.Query.Converter(version);
@@ -91,11 +91,7 @@ namespace BH.Tests.Engine.Versioning.Converters
             converter.ToNewProperty.Count.Should().BeGreaterOrEqualTo(properties);
             converter.MessageForDeleted.Count.Should().BeGreaterOrEqualTo(deleted);
             converter.MessageForNoUpgrade.Count.Should().BeGreaterOrEqualTo(noUpgrade);
-
-            if (version == TestEnvironment.CurrentVersion)
-                converter.ToNewObject.Count.Should().BeGreaterOrEqualTo(customs, "the current version is still being developed");
-            else
-                converter.ToNewObject.Count.Should().Be(customs, "this is the number of VersioningTarget attributes in Versioning_Toolkit CustomUpgrades/v{0}.cs - if it differs, the installed BHoMUpgrades.dll is probably out of date", version.Replace(".", ""));
+            converter.ToNewObject.Count.Should().Be(customs,"this is the number of VersioningTarget attributes in Versioning_Toolkit CustomUpgrades/v{0}.cs - if it differs, the installed BHoMUpgrades.dll is probably out of date", version.Replace(".", ""));
         }
 
         /***************************************************/
