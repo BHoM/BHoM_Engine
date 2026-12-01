@@ -53,6 +53,7 @@ namespace BH.Tests.Engine.Reflection.Query
         /***************************************************/
 
         [Test]
+        [Description("An unconstrained generic parameter resolves to object.")]
         public void GenericTypeConstraintUnconstrainedIsObject()
         {
             Assert.AreEqual(typeof(object), Parameter(nameof(Samples.Unconstrained)).GenericTypeConstraint());
@@ -61,6 +62,7 @@ namespace BH.Tests.Engine.Reflection.Query
         /***************************************************/
 
         [Test]
+        [Description("A generic parameter constrained to struct resolves to a value type.")]
         public void GenericTypeConstraintStructIsValueType()
         {
             Assert.IsTrue(Parameter(nameof(Samples.Struct)).GenericTypeConstraint().IsValueType);
@@ -69,6 +71,7 @@ namespace BH.Tests.Engine.Reflection.Query
         /***************************************************/
 
         [Test]
+        [Description("Constraint that refers to the parameter itself (T : IComparable<T>): the parameter is replaced by object in the returned type.")]
         public void GenericTypeConstraintSelfReferencingUsesObject()
         {
             Assert.AreEqual(typeof(IComparable<object>), Parameter(nameof(Samples.SelfReferencing)).GenericTypeConstraint());
@@ -118,6 +121,7 @@ namespace BH.Tests.Engine.Reflection.Query
         /***************************************************/
 
         [Test]
+        [Description("For a generic parameter, MakeFromGeneric must return the same type as GenericTypeConstraint.")]
         public void MakeFromGenericTypeAgreesWithGenericTypeConstraint()
         {
             foreach (string name in new string[] { nameof(Samples.Unconstrained), nameof(Samples.Struct), nameof(Samples.StructAndInterface), nameof(Samples.Unmanaged), nameof(Samples.ClassAndNew), nameof(Samples.SelfReferencing) })
@@ -130,6 +134,7 @@ namespace BH.Tests.Engine.Reflection.Query
         /***************************************************/
 
         [Test]
+        [Description("A constructed generic type built on a generic parameter (List<T>) has its parameter replaced by object.")]
         public void MakeFromGenericTypeConstructedType()
         {
             Type listOfT = typeof(Samples).GetMethod(nameof(Samples.ListOfParameter)).ReturnType;
@@ -139,6 +144,7 @@ namespace BH.Tests.Engine.Reflection.Query
         /***************************************************/
 
         [Test]
+        [Description("A type that is not generic is returned unchanged.")]
         public void MakeFromGenericTypeNonGenericIsUnchanged()
         {
             Assert.AreEqual(typeof(string), typeof(string).MakeFromGeneric());
@@ -176,6 +182,7 @@ namespace BH.Tests.Engine.Reflection.Query
         /***************************************************/
 
         [Test]
+        [Description("MakeFromGeneric on a generic method with satisfiable constraints returns a method that is no longer generic.")]
         public void MakeFromGenericMethodConcrete()
         {
             MethodInfo made = Method(nameof(Samples.Struct)).MakeFromGeneric();
@@ -221,24 +228,34 @@ namespace BH.Tests.Engine.Reflection.Query
             public class Base { }
             public interface IMarker { }
 
+            [Description("Generic parameter with no constraint at all.")]
             public static void Unconstrained<T>(T value) { }
 
+            [Description("Generic parameter constrained to be a value type.")]
             public static void Struct<T>(T value) where T : struct { }
 
+            [Description("Generic parameter constrained to be a value type that also implements an interface built on itself.")]
             public static void StructAndInterface<T>(T value) where T : struct, IComparable<T> { }
 
+            [Description("Generic parameter constrained to be an unmanaged type.")]
             public static void Unmanaged<T>(T value) where T : unmanaged { }
 
+            [Description("Generic parameter constrained to be a reference type with a public parameterless constructor.")]
             public static void ClassAndNew<T>(T value) where T : class, new() { }
 
+            [Description("Generic parameter constrained to an interface built on the parameter itself (T : IComparable<T>).")]
             public static void SelfReferencing<T>(T value) where T : IComparable<T> { }
 
+            [Description("Generic parameter constrained to a generic type that is built on the parameter itself, nested in another generic type (T : IContainer<List<T>>).")]
             public static void NestedSelfReferencing<T>(T value) where T : IContainer<List<T>> { }
 
+            [Description("Generic parameter constrained to be another generic parameter of the same method (T : U).")]
             public static void ConstrainedToParameter<T, U>(T value, U other) where T : U { }
 
+            [Description("Unconstrained generic method that returns a constructed generic type built on its parameter (List<T>).")]
             public static List<T> ListOfParameter<T>(T value) { return null; }
 
+            [Description("Generic parameter constrained to a base class and an interface that no type found can satisfy together, since no class derived from Base implements IMarker.")]
             public static void Unsatisfiable<T>(T value) where T : Base, IMarker { }
         }
 
