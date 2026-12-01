@@ -71,15 +71,30 @@ namespace BH.Tests.Engine.Versioning.Helpers
             if (m_References != null)
                 return m_References;
 
+            // .NET (Visual Studio, Test configuration): the runtime lists its assemblies.
             List<string> paths = ((AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES") as string) ?? "")
                 .Split(Path.PathSeparator)
                 .Where(x => !string.IsNullOrEmpty(x))
                 .ToList();
 
+            // .NET Framework (BHoMBot): no such list, so use the loaded assemblies and the netstandard facade the BHoM assemblies need.
+            if (paths.Count == 0)
+            {
+                paths = AppDomain.CurrentDomain.GetAssemblies()
+                    .Where(x => !x.IsDynamic && !string.IsNullOrEmpty(x.Location))
+                    .GroupBy(x => x.GetName().Name)
+                    .Select(x => x.First().Location)
+                    .ToList();
+
+                string netStandard = Path.Combine(System.Runtime.InteropServices.RuntimeEnvironment.GetRuntimeDirectory(), "netstandard.dll");
+                if (File.Exists(netStandard))
+                    paths.Add(netStandard);
+            }
+
             paths.Add(typeof(BH.oM.Versioning.UpgraderAttribute).Assembly.Location);
             paths.Add(typeof(BH.oM.Base.IObject).Assembly.Location);
 
-            m_References = paths.Distinct().Select(x => (MetadataReference)MetadataReference.CreateFromFile(x)).ToList();
+            m_References = paths.Distinct(StringComparer.OrdinalIgnoreCase).Select(x => (MetadataReference)MetadataReference.CreateFromFile(x)).ToList();
             return m_References;
         }
 

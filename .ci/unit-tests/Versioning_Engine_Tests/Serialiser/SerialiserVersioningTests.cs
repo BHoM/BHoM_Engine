@@ -282,7 +282,7 @@ namespace BH.Tests.Engine.Versioning.Serialiser
                 $"\"LocationCurve\": null, \"Property\": null, \"StructuralUsage\": \"{usage}\", \"_bhomVersion\": \"3.2\" }}";
 
             Action act = () => BH.Engine.Serialiser.Convert.FromJson(json);
-            act.Should().Throw<MissingMethodException>().WithMessage("*IFramingElement*");
+            act.Should().Throw<MissingMethodException>().WithMessage("*interface*"); // Only .NET names the type in the message, not .NET Framework
 
             // What Convert.ToNewVersion gives for the same document
             BH.Engine.Versioning.Convert.ToNewVersion(BsonDocument.Parse(json))["_t"].AsString.Should().EndWith("." + expected.Split('.').Last());

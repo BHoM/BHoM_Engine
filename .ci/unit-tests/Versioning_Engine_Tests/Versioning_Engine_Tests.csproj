@@ -60,4 +60,9 @@
     </Reference>
   </ItemGroup>
 
+  <!-- Copies the tests to the BHoM folder, where BHoMBot looks for *_Tests.dll. Not under Test, which targets net6.0-windows for Visual Studio. -->
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent" Condition="'$(Configuration)' != 'Test'">
+    <Exec Command="xcopy &quot;$(TargetDir)$(TargetFileName)&quot;  &quot;$(ProgramData)\BHoM\Assemblies&quot; /Y&#xD;&#xA;xcopy &quot;$(TargetDir)FluentAssertions.dll&quot;  &quot;$(ProgramData)\BHoM\Assemblies&quot; /Y" />
+  </Target>
+
 </Project>
