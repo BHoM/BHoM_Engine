@@ -54,7 +54,7 @@ namespace BH.Tests.Engine.Versioning.Datasets
         public void SetUp()
         {
             if (m_ValidPath == null)
-                Assert.Ignore("No BHoM dataset installed.");
+                Assert.Inconclusive("No BHoM dataset installed.");
 
             Events.Clear();
         }

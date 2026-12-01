@@ -509,7 +509,7 @@ namespace BH.Tests.Engine.Versioning.Integrity
                 .FirstOrDefault(x => x.GetName().Name == "BHoMUpgrades");
 
             if (assembly == null)
-                Assert.Ignore("BHoMUpgrades.dll is not loaded.");
+                Assert.Inconclusive("BHoMUpgrades.dll is not loaded.");
 
             return assembly;
         }

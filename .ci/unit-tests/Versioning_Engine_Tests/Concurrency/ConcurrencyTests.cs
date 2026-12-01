@@ -63,7 +63,7 @@ namespace BH.Tests.Engine.Versioning.Concurrency
             TestEnvironment.RequireDatasets();
             string file = Path.Combine(TestEnvironment.DatasetsFolder, "6.0", "Objects.json");
             if (!File.Exists(file))
-                Assert.Ignore("No 6.0 objects dataset.");
+                Assert.Inconclusive("No 6.0 objects dataset.");
 
             List<BsonDocument> docs = File.ReadAllLines(file).Where(x => !string.IsNullOrWhiteSpace(x)).Take(1000).Select(x => BsonDocument.Parse(x)).ToList();
 

@@ -113,20 +113,20 @@ namespace BH.Tests.Engine.Versioning.Helpers
 
         /***************************************************/
 
-        [Description("Ignores the calling test when the BHoM upgrade files are not installed.")]
+        [Description("Makes the calling test inconclusive when the BHoM upgrade files are not installed.")]
         public static void RequireUpgrades()
         {
             if (!HasUpgrades())
-                Assert.Ignore($"BHoM upgrade files not found in {UpgradesFolder}. Install Versioning_Toolkit to run this test.");
+                Assert.Inconclusive($"BHoM upgrade files not found in {UpgradesFolder}. Install Versioning_Toolkit to run this test.");
         }
 
         /***************************************************/
 
-        [Description("Ignores the calling test when the Versioning_Toolkit datasets cannot be found.")]
+        [Description("Makes the calling test inconclusive when the Versioning_Toolkit datasets cannot be found.")]
         public static void RequireDatasets()
         {
             if (!HasDatasets())
-                Assert.Ignore($"Versioning test datasets not found. Set the {DatasetsEnvironmentVariable} environment variable or the {DatasetsRunSettingsParameter} run setting.");
+                Assert.Inconclusive($"Versioning test datasets not found. Set the {DatasetsEnvironmentVariable} environment variable or the {DatasetsRunSettingsParameter} run setting.");
         }
 
         /***************************************************/

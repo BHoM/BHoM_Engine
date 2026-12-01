@@ -181,12 +181,12 @@ namespace BH.Tests.Engine.Versioning.Datasets
         /***************************************************/
 
         [Test]
-        [Description("O-13b - a real deleted path. ValidatePath returns the deleted test set path unchanged, records an error pointing to the Test_Toolkit, and a versioning event carrying the removal message. Ignored when that test set is installed.")]
+        [Description("O-13b - a real deleted path. ValidatePath returns the deleted test set path unchanged, records an error pointing to the Test_Toolkit, and a versioning event carrying the removal message. Inconclusive when that test set is installed.")]
         public void ValidatePath_RealDeleted()
         {
             string path = "TestSets\\Structure\\Bars\\01 - Straight planar bars";
             if (BH.Engine.Library.Query.LibraryNames().Contains(path))
-                Assert.Ignore("The deleted test set is installed on this machine.");
+                Assert.Inconclusive("The deleted test set is installed on this machine.");
 
             BH.Engine.Library.Query.ValidatePath(path).Should().Be(path);
 
@@ -215,15 +215,15 @@ namespace BH.Tests.Engine.Versioning.Datasets
         /**** Private Methods                           ****/
         /***************************************************/
 
-        [Description("Ignores the test when no dataset is installed on this machine, when the old European concrete path is itself installed, " +
+        [Description("Makes the test inconclusive when no dataset is installed on this machine, when the old European concrete path is itself installed, " +
             "or when the path it is renamed to is not installed (ValidatePath returns the old path unchanged in the last two cases).")]
         private static void RequireOldPathUpgraded()
         {
             List<string> names = BH.Engine.Library.Query.LibraryNames();
             if (names.Count == 0)
-                Assert.Ignore("No dataset is installed on this machine.");
+                Assert.Inconclusive("No dataset is installed on this machine.");
             if (names.Contains(m_OldConcretePath))
-                Assert.Ignore($"The old path {m_OldConcretePath} is installed on this machine.");
+                Assert.Inconclusive($"The old path {m_OldConcretePath} is installed on this machine.");
 
             // Follows the renames of the upgrade files, as ValidatePath does (stopping on a cycle, see O-12)
             Dictionary<string, string> renames = BH.Engine.Versioning.Query.DatasetToNewPaths();
@@ -233,7 +233,7 @@ namespace BH.Tests.Engine.Versioning.Datasets
                 newPath = next;
 
             if (newPath != m_OldConcretePath && !names.Contains(newPath))
-                Assert.Ignore($"The path {m_OldConcretePath} is renamed to {newPath}, which is not installed on this machine.");
+                Assert.Inconclusive($"The path {m_OldConcretePath} is renamed to {newPath}, which is not installed on this machine.");
         }
 
 
