@@ -258,13 +258,16 @@ namespace BH.Tests.Engine.Versioning.Helpers
         /**** Private Classes                           ****/
         /***************************************************/
 
+        [Description("The scope returned by the methods that change the engine's state (injections, serialisation switch): disposing it restores the previous state.")]
         private class Restorer : IDisposable
         {
+            [Description("Keeps the action that restores the previous state (null when there is nothing to restore).")]
             public Restorer(Action restore)
             {
                 m_Restore = restore;
             }
 
+            [Description("Runs the restore action once. Further calls do nothing.")]
             public void Dispose()
             {
                 m_Restore?.Invoke();
