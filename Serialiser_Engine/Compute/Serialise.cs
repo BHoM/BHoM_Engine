@@ -142,7 +142,8 @@ namespace BH.Engine.Serialiser
         // Deserialisation supports both formats regardless of this value.
         // Set to false to write the new, AQN-free format.
         // To remove the switch, delete every block delimited by TODO-NewSerialisation markers, including this one.
-        private static readonly bool m_UseLegacySerialisation = true;
+        // Not readonly so that the versioning unit tests can run the serialiser in both formats (set through reflection, then restored).
+        private static bool m_UseLegacySerialisation = true;
         // ---- TODO-NewSerialisation: END legacy code ----
 
         /*******************************************/
