@@ -37,10 +37,9 @@ namespace BH.Engine.Geometry
         [Description("Checks if two polylines have the same control points, regardless of starting point and direction. Closed polylines are compared cyclically (any shifted start and either orientation match); open polylines match when their points are equal in forward or reversed order. If plane is null, the control points are compared directly. If plane is not null, they are projected onto the plane before comparison.")]
         [Input("pLine1", "First polyline.")]
         [Input("pLine2", "Second polyline.")]
-        [Input("plane", "If null, control points are compared directly. If not null, control points are projected onto this plane before comparison.")]
         [Input("tolerance", "Distance tolerance.")]
         [Output("isSame", "True if the polylines share the same points, allowing a cyclic shift and reversed direction for closed polylines, or reversed direction for open polylines.")]
-        public static bool IsSame(this Polyline pLine1, Polyline pLine2, Plane plane = null, double tolerance = Tolerance.Distance)
+        public static bool HasSameShape(this Polyline pLine1, Polyline pLine2, double tolerance = Tolerance.Distance)
         {
             if (pLine1 == null || pLine2 == null)
                 return false;
@@ -54,12 +53,6 @@ namespace BH.Engine.Geometry
 
             List<Point> points1 = pLine1.ControlPoints;
             List<Point> points2 = pLine2.ControlPoints;
-
-            if (plane != null)
-            {
-                points1 = points1.Select(p => p.Project(plane)).ToList();
-                points2 = points2.Select(p => p.Project(plane)).ToList();
-            }
 
             //For closed polylines the last point duplicates the first one, so exclude it to allow comparison of cyclic shifts.
             if (isClosed)

@@ -47,22 +47,15 @@ namespace BH.Engine.Geometry
 
             int startIndex = 0;
             int maxIndex = polyline.IsClosed(distanceTolerance) ? pnts.Count : pnts.Count - 1;
-            while (startIndex < maxIndex)
+            while (startIndex < maxIndex && pnts.Count > 1)
             {
                 Point first = pnts[startIndex];
                 Point second = pnts[(startIndex + 1) % pnts.Count];
 
                 if (first.Distance(second) <= minimumSegmentLength)
                 {
-                    //A closed polyline of coincident points wraps onto itself. Keep the last point so Bounds() stays non-null.
-                    if (pnts.Count < 2)
-                        break;
-
                     pnts.RemoveAt((startIndex + 1) % pnts.Count);
                     maxIndex--;
-
-                    if (pnts.Count < 2)
-                        break;
                 }
                 else
                     startIndex++; //Move onto the next point

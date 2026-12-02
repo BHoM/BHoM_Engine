@@ -39,18 +39,21 @@ namespace BH.Engine.Geometry
         [Output("minDistance", "Smallest pairwise distance, or MaxValue if fewer than two points.")]
         public static double MinDistance(this List<Point> points)
         {
-            double minDistance = double.MaxValue;
+            double minSqDist = double.MaxValue;
 
             for (int i = 0; i < points.Count - 1; i++)
             {
                 for (int j = i + 1; j < points.Count; j++)
                 {
-                    double distance = points[i].Distance(points[j]);
-                    minDistance = Math.Min(minDistance, distance);
+                    double sqDist = points[i].SquareDistance(points[j]);
+                    minSqDist = Math.Min(minSqDist, sqDist);
+
+                    if (sqDist == 0)
+                        return 0;
                 }
             }
 
-            return minDistance;
+            return Math.Sqrt(minSqDist);
         }
 
         /***************************************************/
