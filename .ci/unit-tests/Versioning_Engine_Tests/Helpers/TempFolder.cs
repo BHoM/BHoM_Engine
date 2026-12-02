@@ -33,6 +33,7 @@ namespace BH.Tests.Engine.Versioning.Helpers
         /**** Constructor                               ****/
         /***************************************************/
 
+        [Description("Creates a new, empty folder with a unique name under %TEMP%\\BHoM_VersioningTests.")]
         public TempFolder()
         {
             Path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "BHoM_VersioningTests", Guid.NewGuid().ToString("N"));
@@ -44,6 +45,7 @@ namespace BH.Tests.Engine.Versioning.Helpers
         /**** Properties                                ****/
         /***************************************************/
 
+        [Description("Full path of the folder.")]
         public string Path { get; }
 
 
@@ -62,6 +64,7 @@ namespace BH.Tests.Engine.Versioning.Helpers
 
         /***************************************************/
 
+        [Description("Deletes the folder and its content. A failure is ignored: assemblies loaded from the folder stay locked until the process ends.")]
         public void Dispose()
         {
             // Loaded assemblies stay locked until the process ends, so deleting may fail: it is only a temp folder.

@@ -46,6 +46,7 @@ namespace BH.Tests.Engine.Versioning.Concurrency
         /***************************************************/
 
         [SetUp]
+        [Description("Makes each test inconclusive when the BHoM upgrade files are not installed.")]
         public void SetUp()
         {
             TestEnvironment.RequireUpgrades();

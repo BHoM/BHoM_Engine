@@ -43,6 +43,7 @@ namespace BH.Tests.Engine.Versioning.Converters
         /***************************************************/
 
         [SetUp]
+        [Description("Creates an empty temporary folder for the upgrader assemblies compiled by each test, and clears the recorded events.")]
         public void SetUp()
         {
             m_Folder = new TempFolder();
@@ -52,6 +53,7 @@ namespace BH.Tests.Engine.Versioning.Converters
         /***************************************************/
 
         [TearDown]
+        [Description("Removes the custom upgraders and converters registered under the fake versions 91.x, and deletes the temporary folder.")]
         public void TearDown()
         {
             foreach (string version in GlobalState.CustomUpgrades.Keys.Where(x => x.StartsWith("91.")).ToList())

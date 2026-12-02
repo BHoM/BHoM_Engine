@@ -65,12 +65,14 @@ namespace BH.Tests.Engine.Versioning.Helpers
     /**** Upgrade file                              ****/
     /***************************************************/
 
+    [Description("One installed upgrade file (vXY.json): its name, version and parsed content.")]
     public class UpgradeFile
     {
         /***************************************************/
         /**** Constructor                               ****/
         /***************************************************/
 
+        [Description("Reads and parses the file at the given path. Content stays null when the file does not parse.")]
         public UpgradeFile(string path)
         {
             Path = path;
@@ -94,17 +96,22 @@ namespace BH.Tests.Engine.Versioning.Helpers
         /**** Properties                                ****/
         /***************************************************/
 
+        [Description("Full path of the file.")]
         public string Path { get; }
 
+        [Description("File name (e.g. v100.json).")]
         public string Name { get; }
 
         [Description("Version decoded from the file name: the last digit is the minor, the others the major (v100.json -> 10.0). Null if the name does not follow vXY.json.")]
         public string Version { get; }
 
+        [Description("Major version decoded from the file name, -1 if the name does not follow vXY.json.")]
         public int Major { get; } = -1;
 
+        [Description("Minor version decoded from the file name, -1 if the name does not follow vXY.json.")]
         public int Minor { get; } = -1;
 
+        [Description("Parsed content of the file, null if it does not parse.")]
         public BsonDocument Content { get; }
 
 
@@ -132,6 +139,7 @@ namespace BH.Tests.Engine.Versioning.Helpers
 
         /***************************************************/
 
+        [Description("The file name, so that test output names the file.")]
         public override string ToString()
         {
             return Name;

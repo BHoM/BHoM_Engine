@@ -41,6 +41,7 @@ namespace BH.Tests.Engine.Versioning.Upgrade
         /***************************************************/
 
         [SetUp]
+        [Description("Clears the recorded events, so that each test only sees its own.")]
         public void SetUp()
         {
             Events.Clear();

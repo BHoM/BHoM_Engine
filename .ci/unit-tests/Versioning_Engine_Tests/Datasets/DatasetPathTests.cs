@@ -42,6 +42,7 @@ namespace BH.Tests.Engine.Versioning.Datasets
         /***************************************************/
 
         [OneTimeSetUp]
+        [Description("Initialises the library before any dataset upgrade is injected, so that its old-path aliases are built from the real dataset upgrades, and keeps the first installed library path.")]
         public void OneTimeSetUp()
         {
             // Initialise the library before injecting anything, so its old-path aliases are built from the real dataset upgrades
@@ -51,6 +52,7 @@ namespace BH.Tests.Engine.Versioning.Datasets
         /***************************************************/
 
         [SetUp]
+        [Description("Makes each test inconclusive when no BHoM dataset is installed, and clears the recorded events.")]
         public void SetUp()
         {
             if (m_ValidPath == null)

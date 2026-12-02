@@ -105,12 +105,16 @@ namespace BH.Tests.Engine.Versioning.Keys
     /**** Methods used as test input                ****/
     /***************************************************/
 
+    [Description("Methods whose MethodBase is used as input by the method versioning key tests.")]
     public static class KeyTestMethods
     {
+        [Description("A non-generic method with a double, a string and a list of a BHoM type.")]
         public static void Plain(double a, string b, List<BH.oM.Geometry.Point> c) { }
 
+        [Description("A generic method with an unconstrained type parameter.")]
         public static void Generic<T>(List<T> items) { }
 
+        [Description("A generic method whose type parameter is constrained to IBHoMObject.")]
         public static void Constrained<T>(List<T> items) where T : IBHoMObject { }
     }
 }

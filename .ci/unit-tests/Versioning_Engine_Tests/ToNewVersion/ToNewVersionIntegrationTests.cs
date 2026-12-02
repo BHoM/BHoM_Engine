@@ -39,6 +39,7 @@ namespace BH.Tests.Engine.Versioning.ToNewVersion
         /***************************************************/
 
         [SetUp]
+        [Description("Makes each test inconclusive when the BHoM upgrade files are not installed, and clears the recorded events.")]
         public void SetUp()
         {
             TestEnvironment.RequireUpgrades();

@@ -39,6 +39,7 @@ namespace BH.Tests.Engine.Versioning.Converters
         /***************************************************/
 
         [SetUp]
+        [Description("Makes each test inconclusive when the BHoM upgrade files are not installed.")]
         public void SetUp()
         {
             TestEnvironment.RequireUpgrades();

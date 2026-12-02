@@ -40,6 +40,7 @@ namespace BH.Tests.Engine.Versioning.Datasets
         /***************************************************/
 
         [SetUp]
+        [Description("Makes each test inconclusive when the BHoM upgrade files are not installed, and clears the recorded events.")]
         public void SetUp()
         {
             TestEnvironment.RequireUpgrades();

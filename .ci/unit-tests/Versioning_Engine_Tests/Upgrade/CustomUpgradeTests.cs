@@ -41,6 +41,7 @@ namespace BH.Tests.Engine.Versioning.Upgrade
         /***************************************************/
 
         [SetUp]
+        [Description("Clears the recorded events, so that each test only sees its own.")]
         public void SetUp()
         {
             Events.Clear();
@@ -213,6 +214,7 @@ namespace BH.Tests.Engine.Versioning.Upgrade
         [TestCase("[ { a: 1 } ]", typeof(object[]), Description = "L-12h array of documents (not a List) - an array of sub-documents also reaches the custom upgrader as an object[].")]
         [TestCase("ISODate('2020-01-01T00:00:00Z')", typeof(DateTime), Description = "L-12i date - a date reaches the custom upgrader as a System.DateTime.")]
         [TestCase("BinData(4, 'AAAAAAAAAAAAAAAAAAAAAA==')", typeof(Guid), Description = "L-12j guid (standard representation, as written by the Serialiser_Engine) - a guid reaches the custom upgrader as a System.Guid.")]
+        [Description("Each kind of BSON value of a property reaches a custom upgrader as the .NET type of the test case.")]
         public void Values_ArriveAsDotNetTypes(string json, Type expected)
         {
             object received = null;

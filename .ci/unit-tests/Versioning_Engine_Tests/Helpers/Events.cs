@@ -36,6 +36,7 @@ namespace BH.Tests.Engine.Versioning.Helpers
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Clears the events recorded so far, so that the next queries only return the events of the code under test.")]
         public static void Clear()
         {
             BH.Engine.Base.Compute.ClearCurrentEvents();
@@ -43,6 +44,7 @@ namespace BH.Tests.Engine.Versioning.Helpers
 
         /***************************************************/
 
+        [Description("Every event recorded since the last clear.")]
         public static List<Event> Current()
         {
             return BH.Engine.Base.Query.CurrentEvents();
@@ -50,6 +52,7 @@ namespace BH.Tests.Engine.Versioning.Helpers
 
         /***************************************************/
 
+        [Description("The error events recorded since the last clear.")]
         public static List<Event> Errors()
         {
             return Current().Where(x => x.Type == EventType.Error).ToList();
@@ -57,6 +60,7 @@ namespace BH.Tests.Engine.Versioning.Helpers
 
         /***************************************************/
 
+        [Description("The warning events recorded since the last clear.")]
         public static List<Event> Warnings()
         {
             return Current().Where(x => x.Type == EventType.Warning).ToList();
@@ -64,6 +68,7 @@ namespace BH.Tests.Engine.Versioning.Helpers
 
         /***************************************************/
 
+        [Description("The VersioningEvents recorded since the last clear.")]
         public static List<VersioningEvent> Versioning()
         {
             return Current().OfType<VersioningEvent>().ToList();

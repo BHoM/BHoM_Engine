@@ -60,6 +60,7 @@ namespace BH.Tests.Engine.Versioning.Helpers
         /**** Reset                                     ****/
         /***************************************************/
 
+        [Description("Empties the engine's cache of UpgradersToCall results, so that the next call computes them again (and records its errors again).")]
         public static void ResetUpgradersToCall()
         {
             UpgradersToCallCache.Clear();
@@ -67,6 +68,7 @@ namespace BH.Tests.Engine.Versioning.Helpers
 
         /***************************************************/
 
+        [Description("Empties the engine's cache of converters, so that the next Query.Converter call loads them again from the upgrade files.")]
         public static void ResetConverters()
         {
             Converters.Clear();

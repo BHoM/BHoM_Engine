@@ -98,6 +98,7 @@ namespace BH.Tests.Engine.Versioning.Helpers
         /**** Requirements                              ****/
         /***************************************************/
 
+        [Description("True when the upgrades folder contains at least one vXY.json file.")]
         public static bool HasUpgrades()
         {
             string folder = UpgradesFolder;
@@ -106,6 +107,7 @@ namespace BH.Tests.Engine.Versioning.Helpers
 
         /***************************************************/
 
+        [Description("True when the folder of the Versioning_Toolkit datasets was found.")]
         public static bool HasDatasets()
         {
             return DatasetsFolder != null;

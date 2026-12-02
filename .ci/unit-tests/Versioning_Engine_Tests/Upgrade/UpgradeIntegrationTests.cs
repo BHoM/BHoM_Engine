@@ -44,6 +44,7 @@ namespace BH.Tests.Engine.Versioning.Upgrade
         /***************************************************/
 
         [SetUp]
+        [Description("Makes each test inconclusive when the BHoM upgrade files are not installed, and clears the recorded events.")]
         public void SetUp()
         {
             TestEnvironment.RequireUpgrades();
@@ -59,6 +60,7 @@ namespace BH.Tests.Engine.Versioning.Upgrade
         [TestCase("3.3", "BH.oM.Environment.Gains.Equipment", "BH.oM.Environment.SpaceCriteria.Equipment", Description = "G-03b - with the real 3.3 upgrade file, a type is renamed through its namespace (Environment.Gains to Environment.SpaceCriteria).")]
         [TestCase("3.3", "BH.oM.Structure.Loads.Load`1", "BH.oM.Structure.Loads.IElementLoad`1", Description = "G-08b - with the real 3.3 upgrade file, a generic type is renamed through a key with its arity (Load`1 to IElementLoad`1).")]
         [TestCase("5.1", "BH.oM.LifeCycleAssessment.LifeCycleAssessmentScope", "BH.oM.LifeCycleAssessment.LifeCycleAssessmentScope", Description = "G-18b self-mapping - with the real 5.1 upgrade file, LifeCycleAssessmentScope is mapped to itself: like G-18a, it is reported as upgraded (not null) although its name does not change.")]
+        [Description("With the real upgrade file of the given version, a System.Type document of the old name is upgraded to the new name.")]
         public void Type_Renamed(string version, string oldName, string newName)
         {
             BsonDocument result = Upgrade(TypeDoc(oldName), version);
@@ -71,6 +73,7 @@ namespace BH.Tests.Engine.Versioning.Upgrade
 
         [TestCase("4.0", "BH.oM.Adapters.Revit.Generic.RevitFilePreview", "cannot be upgraded automatically", Description = "G-16b renamed and no-upgrade - with the real 4.0 upgrade file, RevitFilePreview is both renamed and marked as not upgradable: the no-upgrade NoUpdateException wins over the rename.")]
         [TestCase("9.2", "BH.Revit.oM.Tagging.ModelData", "has been deleted without replacement", Description = "G-16c renamed and deleted - with the real 9.2 upgrade file, Tagging.ModelData is both renamed and deleted: the deletion NoUpdateException wins over the rename.")]
+        [Description("With the real upgrade file of the given version, a System.Type document of a type that is both renamed and deleted or not upgradable throws a NoUpdateException with the given wording: the message wins over the rename.")]
         public void Type_RenamedAndNoUpgrade_NoUpgradeWins(string version, string name, string wording)
         {
             Action act = () => Upgrade(TypeDoc(name), version);
@@ -219,6 +222,7 @@ namespace BH.Tests.Engine.Versioning.Upgrade
 
         [TestCase("3.1", "BH.oM.Adapters.ETABS.EtabsConfig", "BH.oM.Adapters.ETABS.EtabsSettings", Description = "J-01b - with the real 3.1 upgrade file, an object is renamed by its exact type (EtabsConfig to EtabsSettings).")]
         [TestCase("4.0", "BH.oM.MEP.MaterialFragments.SomeFragment", "BH.oM.MEP.System.MaterialFragments.SomeFragment", Description = "J-03b - with the real 4.0 upgrade file, an object is renamed through its namespace (MEP.MaterialFragments).")]
+        [Description("With the real upgrade file of the given version, an object of the old type is upgraded to the new type.")]
         public void Object_Renamed(string version, string oldType, string newType)
         {
             Upgrade(Doc($"{{ _t: '{oldType}', X: 1 }}"), version)["_t"].AsString.Should().Be(newType);
@@ -228,6 +232,7 @@ namespace BH.Tests.Engine.Versioning.Upgrade
 
         [TestCase("4.3", "BH.oM.Humans.ViewQuality.ViewCone", "has been deleted without replacement", Description = "J-08b - with the real 4.3 upgrade file, an object whose type is listed as deleted throws the deleted-type NoUpdateException.")]
         [TestCase("4.3", "BH.oM.Humans.ViewQuality.Avalue", "cannot be upgraded automatically", Description = "J-09b - with the real 4.3 upgrade file, an object whose type is listed as not upgradable throws the no-upgrade NoUpdateException.")]
+        [Description("With the real upgrade file of the given version, an object whose type is deleted or not upgradable throws a NoUpdateException with the given wording.")]
         public void Object_NoUpgrade_Throws(string version, string type, string wording)
         {
             Action act = () => Upgrade(Doc($"{{ _t: '{type}' }}"), version);
@@ -239,6 +244,7 @@ namespace BH.Tests.Engine.Versioning.Upgrade
         [TestCase("BH.oM.OldStuff.OldVersion", "3.0", "BH.oM.Versioning.NewVersion", Description = "J-11 - v30 test fixture: upgrading from 2.4 to 3.0 renames BH.oM.OldStuff.OldVersion to BH.oM.Versioning.NewVersion, a test entry of the real 3.0 upgrade file. NewVersion is deleted in 4.2 (J-18), hence the stop at 3.0.")]
         [TestCase("BH.oM.Deprecated.Foo", "3.0", "BH.oM.Versioning.Foo", Description = "J-12 - v30 test fixture: upgrading from 2.4 to 3.0 renames BH.oM.Deprecated.Foo to BH.oM.Versioning.Foo, a test entry of the real 3.0 upgrade file.")]
         [TestCase("BH.oM.Architecture.Elements.Grid", "5.1", "BH.oM.Spatial.SettingOut.Grid", Description = "J-13 - chain v30 then v51: upgrading from 2.4 to 5.1 renames the Architecture Grid to Geometry.SettingOut.Grid in 3.0 and to Spatial.SettingOut.Grid in 5.1.")]
+        [Description("An object saved with 2.4 and upgraded with the real upgrade files up to the given version gets the new type.")]
         public void Object_UpgradedFrom24(string oldType, string toVersion, string newType)
         {
             UpgradeBetween(Doc($"{{ _t: '{oldType}' }}"), "2.4", toVersion)["_t"].AsString.Should().Be(newType);
@@ -381,6 +387,7 @@ namespace BH.Tests.Engine.Versioning.Upgrade
         [TestCase("Pile", "BH.oM.Physical.Elements.Pile", Description = "L-14d - the v33 FramingElement upgrader turns a StructuralUsage of Pile into a Pile.")]
         [TestCase("Beam", "BH.oM.Physical.Elements.Beam", Description = "L-14e - the v33 FramingElement upgrader turns a StructuralUsage of Beam into a Beam.")]
         [TestCase(null, "BH.oM.Physical.Elements.Beam", Description = "L-14f - missing usage: the v33 FramingElement upgrader turns an element without StructuralUsage into a Beam.")]
+        [Description("The real v33 FramingElement custom upgrader picks the new type from the StructuralUsage of the object, and keeps its Name.")]
         public void Custom_BranchingOnContent(string usage, string expected)
         {
             BsonDocument doc = Doc("{ _t: 'BH.oM.Structure.Elements.FramingElement', Name: 'n', CustomData: {}, BHoM_Guid: 'g', Tags: [], Fragments: [], LocationCurve: null, Property: null }");
@@ -409,6 +416,7 @@ namespace BH.Tests.Engine.Versioning.Upgrade
 
         [TestCase(true, "BH.oM.CFD.Harpoon.VolumeHarpoonObject", Description = "L-15a - the v41 HarpoonObject upgrader turns an object with a Center into a VolumeHarpoonObject, moving Center to Location.")]
         [TestCase(false, "BH.oM.CFD.Harpoon.SurfaceHarpoonObject", Description = "L-15b - the v41 HarpoonObject upgrader turns an object without a Center into a SurfaceHarpoonObject.")]
+        [Description("The real v41 HarpoonObject custom upgrader picks the new type depending on whether the object has a Center, which it moves to Location.")]
         public void Custom_ChangingTypeFamily(bool hasCenter, string expected)
         {
             BsonDocument doc = Doc("{ _t: 'BH.oM.CFD.Harpoon.HarpoonObject', BHoM_Guid: 'g' }");

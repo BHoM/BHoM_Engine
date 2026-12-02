@@ -40,6 +40,7 @@ namespace BH.Tests.Engine.Versioning.Converters
         /***************************************************/
 
         [SetUp]
+        [Description("Creates an empty temporary folder for the upgrade files written by each test.")]
         public void SetUp()
         {
             m_Folder = new TempFolder();
@@ -48,6 +49,7 @@ namespace BH.Tests.Engine.Versioning.Converters
         /***************************************************/
 
         [TearDown]
+        [Description("Deletes the temporary folder.")]
         public void TearDown()
         {
             m_Folder.Dispose();

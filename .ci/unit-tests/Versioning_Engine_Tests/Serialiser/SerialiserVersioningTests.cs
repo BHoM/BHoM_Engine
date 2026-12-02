@@ -45,6 +45,7 @@ namespace BH.Tests.Engine.Versioning.Serialiser
         /***************************************************/
 
         [OneTimeSetUp]
+        [Description("Loads the oM assemblies of the upgraded types used by these tests (Spatial, Data, Physical, Structure), since no assembly resolver is registered in the test host.")]
         public void OneTimeSetUp()
         {
             // No assembly resolver is registered in the test host, so the serialiser only finds types from loaded assemblies.
@@ -60,6 +61,7 @@ namespace BH.Tests.Engine.Versioning.Serialiser
         /***************************************************/
 
         [SetUp]
+        [Description("Makes each test inconclusive when the BHoM upgrade files are not installed, and clears the recorded events.")]
         public void SetUp()
         {
             TestEnvironment.RequireUpgrades();

@@ -33,6 +33,7 @@ namespace BH.Tests.Engine.Versioning.Helpers
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Sets the version the converter upgrades from (Converter.PreviousVersion).")]
         public ConverterBuilder PreviousVersion(string version)
         {
             m_Converter.PreviousVersion = version;
@@ -77,6 +78,7 @@ namespace BH.Tests.Engine.Versioning.Helpers
 
         /***************************************************/
 
+        [Description("Marks a type, property or method key as deleted, with the message reported to the user (MessageForDeleted).")]
         public ConverterBuilder Deleted(string key, string message)
         {
             m_Converter.MessageForDeleted[key] = message;
@@ -85,6 +87,7 @@ namespace BH.Tests.Engine.Versioning.Helpers
 
         /***************************************************/
 
+        [Description("Marks a type, property or method key as not upgradable automatically, with the message reported to the user (MessageForNoUpgrade).")]
         public ConverterBuilder NoUpgrade(string key, string message)
         {
             m_Converter.MessageForNoUpgrade[key] = message;
@@ -93,6 +96,7 @@ namespace BH.Tests.Engine.Versioning.Helpers
 
         /***************************************************/
 
+        [Description("Returns the converter built so far.")]
         public Converter Build()
         {
             return m_Converter;
@@ -100,6 +104,7 @@ namespace BH.Tests.Engine.Versioning.Helpers
 
         /***************************************************/
 
+        [Description("Lets a builder be passed where a Converter is expected, without calling Build(). A null builder gives a null converter.")]
         public static implicit operator Converter(ConverterBuilder builder)
         {
             return builder?.Build();

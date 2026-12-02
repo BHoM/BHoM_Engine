@@ -47,6 +47,7 @@ namespace BH.Tests.Engine.Versioning.Upgrade
             "System.Collections.Generic.Dictionary<System.String, System.Collections.Generic.List<BH.oM.Geometry.Point>>", Description = "H-05 - a type rename applies inside generics nested in a generic with several arguments.")]
         [TestCase("BH.oM.Old.Point&", "BH.oM.Geometry.Point&", Description = "H-07 - a type rename applies to a by-reference parameter (ref/out), and the & is kept.")]
         [TestCase("System.Collections.Generic.List<BH.oM.Old.Point>[,]", "System.Collections.Generic.List<BH.oM.Geometry.Point>[,]", Description = "H-03b - a type rename applies inside a multi-dimensional array of generics, and the [,] is kept.")]
+        [Description("A type rename applies to the type name inside a method parameter written as text, keeping the array, generic and by-reference syntax around it.")]
         public void TypeRename_AppliedInsideText(string parameter, string expected)
         {
             Converter converter = new ConverterBuilder().Type("BH.oM.Old.Point", "BH.oM.Geometry.Point");

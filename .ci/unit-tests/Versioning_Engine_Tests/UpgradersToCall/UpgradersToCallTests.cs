@@ -40,6 +40,7 @@ namespace BH.Tests.Engine.Versioning.UpgradersToCall
         /***************************************************/
 
         [SetUp]
+        [Description("Empties the UpgradersToCall cache, since errors are only recorded the first time a version is computed, and clears the recorded events.")]
         public void SetUp()
         {
             // Errors are only recorded the first time a version is computed, so start each test from an empty cache
@@ -50,6 +51,7 @@ namespace BH.Tests.Engine.Versioning.UpgradersToCall
         /***************************************************/
 
         [TearDown]
+        [Description("Empties the UpgradersToCall cache again, so that other tests start from a cache without these results.")]
         public void TearDown()
         {
             GlobalState.ResetUpgradersToCall();
