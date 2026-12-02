@@ -289,7 +289,7 @@ namespace BH.Tests.Engine.Versioning.UpgradersToCall
         private static IEnumerable<string> AllVersionsFrom(int major, int minor)
         {
             return Enumerable.Range(0, CurrentMajor + 1)
-                .SelectMany(M => Enumerable.Range(0, 4).Select(m => new int[] { M, m }))
+                .SelectMany(x => Enumerable.Range(0, 4).Select(m => new int[] { x, m }))
                 .Where(x => x[0] < CurrentMajor || (x[0] == CurrentMajor && x[1] <= CurrentMinor))
                 .Where(x => x[0] > major || (x[0] == major && x[1] >= minor))
                 .Select(x => $"{x[0]}.{x[1]}");
