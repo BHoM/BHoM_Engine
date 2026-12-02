@@ -40,7 +40,7 @@ namespace BH.Engine.Geometry
         [Input("minimumSegmentLength", "The tolerance of what a short segment is. Segments greater than this length will be kept, segments shorter will be cleaned (removed). Default is set to the value defined by BH.oM.Geometry.Tolerance.Distance.")]
         [Input("distanceTolerance", "Distance tolerance for the operation.", typeof(Length))]
         [Output("polyline", "The cleaned polyline.")]
-        public static Polyline RemoveShortSegments(this Polyline polyline, double minimumSegmentLength = Tolerance.Distance, double distanceTolerance = BH.oM.Geometry.Tolerance.Distance)
+        public static Polyline RemoveShortSegments(this Polyline polyline, double minimumSegmentLength = Tolerance.Distance, double distanceTolerance = Tolerance.Distance)
         {
             List<Point> pnts = new List<Point>(polyline.IControlPoints());
             Point originalLastPoint = pnts.Last();
