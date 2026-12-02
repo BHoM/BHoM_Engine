@@ -239,48 +239,27 @@ namespace BH.Engine.Base
             try
             {
                 ParameterInfo[] parameters = method.GetParameters();
-                if (method.IsStatic && parameters.Length > 0 && !parameters.Any(x => x.ParameterType.IsByRef))
-                {
-                    ParameterExpression input = Expression.Parameter(typeof(object), "x");
-                    Expression[] arguments = new Expression[parameters.Length];
-                    arguments[0] = Expression.Convert(input, parameters[0].ParameterType);
+                ParameterExpression input = Expression.Parameter(typeof(object), "x");
 
-                    bool allDefaultsFound = true;
-                    for (int i = 1; i < parameters.Length; i++)
-                    {
-                        if (!parameters[i].HasDefaultValue)
-                        {
-                            allDefaultsFound = false;
-                            break;
-                        }
+                // ExtensionMethodToCall guarantees that all parameters after the first have a default value
+                Expression[] arguments = new Expression[parameters.Length];
+                Type firstType = parameters[0].ParameterType;
+                arguments[0] = Expression.Convert(input, firstType.IsByRef ? firstType.GetElementType() : firstType);
+                for (int i = 1; i < parameters.Length; i++)
+                    arguments[i] = DefaultValueExpression(parameters[i]);
 
-                        arguments[i] = DefaultValueExpression(parameters[i]);
-                    }
+                Expression call = Expression.Call(method, arguments);
+                Expression body = method.ReturnType == typeof(void)
+                    ? Expression.Block(call, Expression.Constant(true, typeof(object)))  //Same as ToFunc: methods returning void return true
+                    : (Expression)Expression.Convert(call, typeof(object));
 
-                    if (allDefaultsFound)
-                    {
-                        Expression call = Expression.Call(method, arguments);
-                        Expression body;
-                        if (method.ReturnType == typeof(void))
-                            body = Expression.Block(call, Expression.Constant(true, typeof(object)));  //Same as ToFunc: methods returning void return true
-                        else
-                            body = Expression.Convert(call, typeof(object));
-
-                        return Expression.Lambda<Func<object, object>>(body, input).Compile();
-                    }
-                }
+                return Expression.Lambda<Func<object, object>>(body, input).Compile();
             }
-            catch (Exception)
+            catch (Exception e)
             {
-                // Fall through to the general compilation below
-            }
-
-            // Anything not handled above is compiled the general way, and wrapped
-            Func<object, object[], object> function = CompileExtensionMethod(obj, methodName, null);
-            if (function == null)
+                BH.Engine.Base.Compute.RecordError($"Failed to compile {methodName} extension method.\nError: {e.Message}");
                 return null;
-
-            return x => function(x, null);
+            }
         }
 
         /***************************************************/
@@ -288,18 +267,26 @@ namespace BH.Engine.Base
         [Description("Creates the expression for the default value of an optional parameter.")]
         private static Expression DefaultValueExpression(ParameterInfo parameter)
         {
+            return Expression.Constant(DefaultValue(parameter), parameter.ParameterType);
+        }
+
+        /***************************************************/
+
+        [Description("Gets the value to use for an optional parameter that is not provided. Default values of structs are reported as null by reflection, so are created explicitly.")]
+        private static object DefaultValue(ParameterInfo parameter)
+        {
             Type parameterType = parameter.ParameterType;
             object value = parameter.DefaultValue;
 
-            if (value == null || value is DBNull)
-                return Expression.Default(parameterType);
+            if (value == null || value is DBNull || value == Type.Missing)
+                return parameterType.IsValueType && Nullable.GetUnderlyingType(parameterType) == null ? Activator.CreateInstance(parameterType) : null;
 
             // Default values of enums can be reported as their underlying type
             Type underlyingType = Nullable.GetUnderlyingType(parameterType) ?? parameterType;
             if (underlyingType.IsEnum && value.GetType() != underlyingType)
                 value = Enum.ToObject(underlyingType, value);
 
-            return Expression.Constant(value, parameterType);
+            return value;
         }
 
         /***************************************************/
@@ -361,7 +348,7 @@ namespace BH.Engine.Base
                 return null;
 
             //The default values of the parameters not provided get appended to the arguments of every call
-            object[] defaultArgs = parameterInfo.Skip(providedCount).Select(x => x.DefaultValue).ToArray();
+            object[] defaultArgs = parameterInfo.Skip(providedCount).Select(x => DefaultValue(x)).ToArray();
             return (x, p) => methodFunc(BuildArguments(x, p, defaultArgs));
         }
 

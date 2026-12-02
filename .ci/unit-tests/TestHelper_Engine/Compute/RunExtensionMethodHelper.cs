@@ -24,6 +24,7 @@ using BH.Engine.Versioning;
 using BH.oM.Base.Attributes;
 using BH.oM.Dimensional;
 using BH.oM.Structure.Elements;
+using System;
 using System.ComponentModel;
 using System.Reflection;
 using System.Threading.Tasks;
@@ -84,6 +85,20 @@ namespace BH.Engine.TestHelper
         public static int RunExtensionMethodHelperValueType(this Bar a, int b)
         {
             return b * 2;
+        }
+
+        /***************************************************/
+
+        [Description("Test method with default values of value types, used to test that RunExtensionMethod fills in the defaults of structs, enums and nullables, which reflection does not always report as such.")]
+        [Input("a", "The Bar to run the method for.")]
+        [Input("b", "An integer with a default value.")]
+        [Input("t", "A struct with the default of its type as default value, reported as null by reflection.")]
+        [Input("k", "An enum with a default value.")]
+        [Input("n", "A nullable integer with a default value.")]
+        [Output("values", "The values of b, t, k and n, separated by '|'.")]
+        public static string RunExtensionMethodHelperStructDefaults(this Bar a, int b = 2, TimeSpan t = default, DateTimeKind k = DateTimeKind.Utc, int? n = 7)
+        {
+            return $"{b}|{t}|{k}|{n}";
         }
 
         /***************************************************/

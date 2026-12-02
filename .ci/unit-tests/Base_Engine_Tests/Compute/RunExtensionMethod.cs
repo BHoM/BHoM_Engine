@@ -181,6 +181,27 @@ namespace BH.Tests.Engine.Base.Compute
 
 
         /***************************************************/
+        /**** Default values of value types             ****/
+        /***************************************************/
+
+        [Test]
+        [Description("Tests that the default values of structs, enums and nullables are filled in when only the main object is provided.")]
+        public void StructDefaultValuesSingleArgument()
+        {
+            object result = BH.Engine.Base.Compute.RunExtensionMethod(new Bar(), HelperName + "StructDefaults");
+            Assert.AreEqual($"2|{default(TimeSpan)}|Utc|7", result);
+        }
+
+        [Test]
+        [Description("Tests that the default values of structs, enums and nullables are filled in when only some of the additional arguments are provided.")]
+        public void StructDefaultValuesMultipleArguments()
+        {
+            object result = BH.Engine.Base.Compute.RunExtensionMethod(new Bar(), HelperName + "StructDefaults", new object[] { 5 });
+            Assert.AreEqual($"5|{default(TimeSpan)}|Utc|7", result);
+        }
+
+
+        /***************************************************/
         /**** Stress tests                              ****/
         /***************************************************/
 
