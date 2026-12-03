@@ -48,7 +48,7 @@ namespace BH.Engine.Base
         [Output("True if a method was found and an invocation was attempted. False otherwise.")]
         public static bool TryRunExtensionMethod(this object obj, string methodName, out object result)
         {
-            return RunCompiledExtensionMethod(obj, methodName, null, out result);
+            return RunCompiledSingleArgumentExtensionMethod(obj, methodName, out result);
         }
 
         /***************************************************/
