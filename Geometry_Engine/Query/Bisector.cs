@@ -22,7 +22,6 @@
 
 using BH.oM.Base.Attributes;
 using BH.oM.Geometry;
-using System;
 using System.ComponentModel;
 
 namespace BH.Engine.Geometry
@@ -39,15 +38,7 @@ namespace BH.Engine.Geometry
         [Output("bisector", "Normalised vector along the half-angle between v1 and v2.")]
         public static Vector Bisector(this Vector v1, Vector v2)
         {
-            Vector normalizedV1 = v1.Normalise();
-            Vector normalizedV2 = v2.Normalise();
-
-            double angle = Math.Acos(normalizedV1.DotProduct(normalizedV2));
-            double halfAngle = angle / 2.0;
-            Vector axis = normalizedV1.CrossProduct(normalizedV2);
-            TransformMatrix rotation = Create.RotationMatrix(Point.Origin, axis, halfAngle);
-
-            return normalizedV1.Transform(rotation).Normalise();
+            return (v1.Normalise() + v2.Normalise()).Normalise();
         }
 
         /***************************************************/
