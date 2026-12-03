@@ -42,8 +42,8 @@ namespace BH.Engine.Geometry
             Vector normalizedV1 = v1.Normalise();
             Vector normalizedV2 = v2.Normalise();
 
-            float angle = (float)Math.Acos(normalizedV1.DotProduct(normalizedV2));
-            float halfAngle = angle / 2.0f;
+            double angle = Math.Acos(normalizedV1.DotProduct(normalizedV2));
+            double halfAngle = angle / 2.0;
             Vector axis = normalizedV1.CrossProduct(normalizedV2);
             TransformMatrix rotation = Create.RotationMatrix(Point.Origin, axis, halfAngle);
 
