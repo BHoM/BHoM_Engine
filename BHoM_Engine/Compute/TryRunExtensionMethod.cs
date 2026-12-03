@@ -77,7 +77,7 @@ namespace BH.Engine.Base
                 "\nSecond output: result of the call if an attempt was made.")]
         public static async Task<Output<bool, object>> TryRunExtensionMethodAsync(this object obj, string methodName)
         {
-            return await RunCompiledExtensionMethodAsync(obj, methodName, null);
+            return await RunCompiledSingleArgumentExtensionMethodAsync(obj, methodName);
         }
 
         /***************************************************/
@@ -159,7 +159,6 @@ namespace BH.Engine.Base
             }
         }
 
-
         /***************************************************/
 
         [Description("Asynchronously runs the requested method and returns the result. For performance reasons compiles the method to a function the first time it is run, then stores it for subsequent calls.")]
@@ -167,21 +166,7 @@ namespace BH.Engine.Base
         {
             // Methods taking the main object only have their own, leaner, path
             if (parameters == null || parameters.Length == 0)
-            {
-                Func<object, object> singleArgumentFunction = SingleArgumentFunctionToRun(obj, methodName);
-                try
-                {
-                    if (singleArgumentFunction == null)
-                        return new Output<bool, object> { Item1 = false, Item2 = null };
-                    else
-                        return new Output<bool, object> { Item1 = true, Item2 = await (singleArgumentFunction(obj) as dynamic) };
-                }
-                catch (Exception e)
-                {
-                    BH.Engine.Base.Compute.RecordError($"Failed to run {methodName} extension method.\nError: {e.Message}");
-                    return new Output<bool, object> { Item1 = false, Item2 = null };
-                }
-            }
+                return await RunCompiledSingleArgumentExtensionMethodAsync(obj, methodName);
 
             Func<object, object[], object> function = FunctionToRun(obj, methodName, parameters);
 
@@ -192,6 +177,28 @@ namespace BH.Engine.Base
                     return new Output<bool, object> { Item1 = false, Item2 = null };
                 else
                     return new Output<bool, object> { Item1 = true, Item2 = await (function(obj, parameters) as dynamic) };
+            }
+            catch (Exception e)
+            {
+                BH.Engine.Base.Compute.RecordError($"Failed to run {methodName} extension method.\nError: {e.Message}");
+                return new Output<bool, object> { Item1 = false, Item2 = null };
+            }
+        }
+
+        /***************************************************/
+
+        [Description("Asynchronously runs the requested extension method, that only takes the main object as input, and returns the result. Compiles the method to a function accepting the object directly the first time it is run, then stores it for subsequent calls.")]
+        private static async Task<Output<bool, object>> RunCompiledSingleArgumentExtensionMethodAsync(object obj, string methodName)
+        {
+            Func<object, object> function = SingleArgumentFunctionToRun(obj, methodName);
+
+            // Try calling the method
+            try
+            {
+                if (function == null)
+                    return new Output<bool, object> { Item1 = false, Item2 = null };
+                else
+                    return new Output<bool, object> { Item1 = true, Item2 = await (function(obj) as dynamic) };
             }
             catch (Exception e)
             {
