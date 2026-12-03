@@ -25,6 +25,7 @@ using BH.oM.Base.Attributes;
 using BH.oM.Dimensional;
 using BH.oM.Structure.Elements;
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Reflection;
 using System.Threading.Tasks;
@@ -74,6 +75,27 @@ namespace BH.Engine.TestHelper
         [Input("a", "The Bar to run the method for.")]
         public static void RunExtensionMethodHelperVoid(this Bar a)
         {
+        }
+
+        /***************************************************/
+
+        [Description("Test method returning void and taking an additional argument, used to test that RunExtensionMethod gives true as result for such methods.")]
+        [Input("a", "The Bar to run the method for.")]
+        [Input("b", "An integer, not used.")]
+        public static void RunExtensionMethodHelperVoid(this Bar a, int b)
+        {
+        }
+
+        /***************************************************/
+
+        [Description("Generic test method, used to test that RunExtensionMethod runs generic methods with the generic type set from the arguments.")]
+        [Input("a", "The Bar to run the method for.")]
+        [Input("b", "A list of objects of the generic type.")]
+        [Input("c", "An integer with a default value.")]
+        [Output("values", "The name of the generic type and the value of c, separated by '|'.")]
+        public static string RunExtensionMethodHelperGeneric<T>(this Bar a, List<T> b, int c = 2)
+        {
+            return $"{typeof(T).Name}|{c}";
         }
 
         /***************************************************/

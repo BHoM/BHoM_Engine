@@ -96,7 +96,7 @@ namespace BH.Engine.Base
         }
 
         /***************************************************/
-        /**** Private Methods                           ****/
+        /**** Private Methods - Run                     ****/
         /***************************************************/
 
         [Description("Runs the requested method and returns the result. For performance reasons compiles the method to a function the first time it is run, then stores it for subsequent calls.")]
@@ -129,6 +129,36 @@ namespace BH.Engine.Base
                 return false;
             }
         }
+
+        /***************************************************/
+
+        [Description("Runs the requested extension method, that only takes the main object as input, and returns the result. Compiles the method to a function accepting the object directly the first time it is run, then stores it for subsequent calls.")]
+        private static bool RunCompiledSingleArgumentExtensionMethod(object obj, string methodName, out object result)
+        {
+            Func<object, object> function = SingleArgumentFunctionToRun(obj, methodName);
+
+            // Try calling the method
+            try
+            {
+                if (function == null)
+                {
+                    result = null;
+                    return false;
+                }
+                else
+                {
+                    result = function(obj);
+                    return true;
+                }
+            }
+            catch (Exception e)
+            {
+                BH.Engine.Base.Compute.RecordError($"Failed to run {methodName} extension method.\nError: {e.Message}");
+                result = null;
+                return false;
+            }
+        }
+
 
         /***************************************************/
 
@@ -171,124 +201,7 @@ namespace BH.Engine.Base
         }
 
         /***************************************************/
-
-        [Description("Runs the requested extension method, that only takes the main object as input, and returns the result. Compiles the method to a function accepting the object directly the first time it is run, then stores it for subsequent calls.")]
-        private static bool RunCompiledSingleArgumentExtensionMethod(object obj, string methodName, out object result)
-        {
-            Func<object, object> function = SingleArgumentFunctionToRun(obj, methodName);
-
-            // Try calling the method
-            try
-            {
-                if (function == null)
-                {
-                    result = null;
-                    return false;
-                }
-                else
-                {
-                    result = function(obj);
-                    return true;
-                }
-            }
-            catch (Exception e)
-            {
-                BH.Engine.Base.Compute.RecordError($"Failed to run {methodName} extension method.\nError: {e.Message}");
-                result = null;
-                return false;
-            }
-        }
-
-        /***************************************************/
-
-        [Description("Gets the compiled function for an extension method that only takes the main object as input. Returns null if no method is found.")]
-        private static Func<object, object> SingleArgumentFunctionToRun(object obj, string methodName)
-        {
-            if (obj == null)
-            {
-                BH.Engine.Base.Compute.RecordError("Can't find extension method to call because provided method arguments are not valid.");
-                return null;
-            }
-
-            if (string.IsNullOrWhiteSpace(methodName))
-            {
-                BH.Engine.Base.Compute.RecordError("Can't find extension method to call because provided method name is not valid.");
-                return null;
-            }
-
-            // Key is only the type of the object and the method name. Hit = a single dictionary lookup
-            SingleArgumentKey key = new SingleArgumentKey(obj.GetType(), methodName);
-            Func<object, object> function;
-            if (Global.CompiledSingleArgumentExtensionMethods.TryGetValue(key, out function))
-                return function;
-
-            // Not found: resolve and compile the method. A null entry is stored when no method was found
-            function = CompileSingleArgumentExtensionMethod(obj, methodName);
-            return Global.CompiledSingleArgumentExtensionMethods.GetOrAdd(key, function);
-        }
-
-        /***************************************************/
-
-        [Description("Finds the extension method with the given name for the provided object and compiles it to a function taking the object directly. Any default values of additional arguments are baked into the compiled function. Null is returned if no applicable method is found.")]
-        private static Func<object, object> CompileSingleArgumentExtensionMethod(object obj, string methodName)
-        {
-            MethodInfo method = Query.ExtensionMethodToCall(methodName, new object[] { obj });
-            if (method == null)
-                return null;
-
-            try
-            {
-                ParameterInfo[] parameters = method.GetParameters();
-                ParameterExpression input = Expression.Parameter(typeof(object), "x");
-
-                // ExtensionMethodToCall guarantees that all parameters after the first have a default value
-                Expression[] arguments = new Expression[parameters.Length];
-                Type firstType = parameters[0].ParameterType;
-                arguments[0] = Expression.Convert(input, firstType.IsByRef ? firstType.GetElementType() : firstType);
-                for (int i = 1; i < parameters.Length; i++)
-                    arguments[i] = DefaultValueExpression(parameters[i]);
-
-                Expression call = Expression.Call(method, arguments);
-                Expression body = method.ReturnType == typeof(void)
-                    ? Expression.Block(call, Expression.Constant(true, typeof(object)))  //Same as ToFunc: methods returning void return true
-                    : (Expression)Expression.Convert(call, typeof(object));
-
-                return Expression.Lambda<Func<object, object>>(body, input).Compile();
-            }
-            catch (Exception e)
-            {
-                BH.Engine.Base.Compute.RecordError($"Failed to compile {methodName} extension method.\nError: {e.Message}");
-                return null;
-            }
-        }
-
-        /***************************************************/
-
-        [Description("Creates the expression for the default value of an optional parameter.")]
-        private static Expression DefaultValueExpression(ParameterInfo parameter)
-        {
-            return Expression.Constant(DefaultValue(parameter), parameter.ParameterType);
-        }
-
-        /***************************************************/
-
-        [Description("Gets the value to use for an optional parameter that is not provided. Default values of structs are reported as null by reflection, so are created explicitly.")]
-        private static object DefaultValue(ParameterInfo parameter)
-        {
-            Type parameterType = parameter.ParameterType;
-            object value = parameter.DefaultValue;
-
-            if (value == null || value is DBNull || value == Type.Missing)
-                return parameterType.IsValueType && Nullable.GetUnderlyingType(parameterType) == null ? Activator.CreateInstance(parameterType) : null;
-
-            // Default values of enums can be reported as their underlying type
-            Type underlyingType = Nullable.GetUnderlyingType(parameterType) ?? parameterType;
-            if (underlyingType.IsEnum && value.GetType() != underlyingType)
-                value = Enum.ToObject(underlyingType, value);
-
-            return value;
-        }
-
+        /**** Private Methods - Get compiled method     ****/
         /***************************************************/
 
         [Description("Gets the compiled function to run for the provided object, method name and additional arguments. For performance reasons compiles the method to a function the first time it is requested, then stores it for subsequent calls. Returns null if no method is found.")]
@@ -319,61 +232,140 @@ namespace BH.Engine.Base
             return Global.CompiledExtensionMethods.GetOrAdd(key, function);
         }
 
+
+        /***************************************************/
+
+        [Description("Gets the compiled function for an extension method that only takes the main object as input. Returns null if no method is found.")]
+        private static Func<object, object> SingleArgumentFunctionToRun(object obj, string methodName)
+        {
+            if (obj == null)
+            {
+                BH.Engine.Base.Compute.RecordError("Can't find extension method to call because provided method arguments are not valid.");
+                return null;
+            }
+
+            if (string.IsNullOrWhiteSpace(methodName))
+            {
+                BH.Engine.Base.Compute.RecordError("Can't find extension method to call because provided method name is not valid.");
+                return null;
+            }
+
+            // Key is only the type of the object and the method name. Hit = a single dictionary lookup
+            SingleArgumentKey key = new SingleArgumentKey(obj.GetType(), methodName);
+            Func<object, object> function;
+            if (Global.CompiledSingleArgumentExtensionMethods.TryGetValue(key, out function))
+                return function;
+
+            // Not found: resolve and compile the method. A null entry is stored when no method was found
+            function = CompileSingleArgumentExtensionMethod(obj, methodName);
+            return Global.CompiledSingleArgumentExtensionMethods.GetOrAdd(key, function);
+        }
+
+        /***************************************************/
+        /**** Private Methods - Compile                 ****/
         /***************************************************/
 
         [Description("Finds the extension method with the given name and arguments and compiles it to a function taking the main object and the additional arguments as provided, adding the default values of any further parameters. Null is returned if no applicable method is found.")]
         private static Func<object, object[], object> CompileExtensionMethod(object obj, string methodName, object[] parameters)
         {
-            // The lookup of the method requires the full set of arguments
-            object[] allArguments = BuildArguments(obj, parameters, null);
+            // The lookup of the method requires the full set of arguments, the main object first
+            int providedCount = parameters?.Length ?? 0;
+            object[] allArguments = new object[providedCount + 1];
+            allArguments[0] = obj;
+            if (providedCount > 0)
+                Array.Copy(parameters, 0, allArguments, 1, providedCount);
 
             MethodInfo method = Query.ExtensionMethodToCall(methodName, allArguments);
             if (method == null)
                 return null;
 
-            //ExtensionMethodToCall allows for returning methods that have more arguments than the provided parameters, if those have default value.
-            //Check that all parameters not provided have a default value.
-            //This should always be true, based on the logic of the ExtensionMethodToCall but additional check here for safety
-            ParameterInfo[] parameterInfo = method.GetParameters();
-            int providedCount = allArguments.Length;
-            for (int i = providedCount; i < parameterInfo.Length; i++)
+            try
             {
-                if (!parameterInfo[i].HasDefaultValue)
-                    return null;
+                ParameterExpression input = Expression.Parameter(typeof(object), "x");
+                ParameterExpression arguments = Expression.Parameter(typeof(object[]), "p");
+                Expression body = CallExpression(method, input, arguments, providedCount);
+                return Expression.Lambda<Func<object, object[], object>>(body, input, arguments).Compile();
             }
+            catch (Exception e)
+            {
+                BH.Engine.Base.Compute.RecordError($"Failed to compile {methodName} extension method.\nError: {e.Message}");
+                return null;
+            }
+        }
 
-            //Compiles the method to a function for quicker execution
-            Func<object[], object> methodFunc = method.ToFunc();
-            if (methodFunc == null)
+        /***************************************************/
+
+        [Description("Finds the extension method with the given name for the provided object and compiles it to a function taking the object directly. Any default values of additional arguments are baked into the compiled function. Null is returned if no applicable method is found.")]
+        private static Func<object, object> CompileSingleArgumentExtensionMethod(object obj, string methodName)
+        {
+            MethodInfo method = Query.ExtensionMethodToCall(methodName, new object[] { obj });
+            if (method == null)
                 return null;
 
-            //The default values of the parameters not provided get appended to the arguments of every call
-            object[] defaultArgs = parameterInfo.Skip(providedCount).Select(x => DefaultValue(x)).ToArray();
-            return (x, p) => methodFunc(BuildArguments(x, p, defaultArgs));
+            try
+            {
+                ParameterExpression input = Expression.Parameter(typeof(object), "x");
+                Expression body = CallExpression(method, input, null, 0);
+                return Expression.Lambda<Func<object, object>>(body, input).Compile();
+            }
+            catch (Exception e)
+            {
+                BH.Engine.Base.Compute.RecordError($"Failed to compile {methodName} extension method.\nError: {e.Message}");
+                return null;
+            }
         }
 
         /***************************************************/
 
-        [Description("Builds the array of arguments to call the compiled method with: the main object first, then the additional arguments, then any default values to fill in. Creates a single array of the exact size.")]
-        private static object[] BuildArguments(object obj, object[] parameters, object[] defaultArguments)
+        [Description("Creates the expression calling the method with the main object as first argument, then the additional arguments provided, read from the array, then the default values of any further parameters.\n" +
+                   "Methods returning void return true, as for ToFunc.")]
+        private static Expression CallExpression(MethodInfo method, ParameterExpression input, ParameterExpression parameters, int providedCount)
         {
-            int parameterCount = parameters?.Length ?? 0;
-            int defaultCount = defaultArguments?.Length ?? 0;
+            ParameterInfo[] parameterInfo = method.GetParameters();
+            Expression[] arguments = new Expression[parameterInfo.Length];
 
-            object[] arguments = new object[1 + parameterCount + defaultCount];
-            arguments[0] = obj;
+            Type firstType = parameterInfo[0].ParameterType;
+            arguments[0] = Expression.Convert(input, firstType.IsByRef ? firstType.GetElementType() : firstType);
 
-            if (parameterCount > 0)
-                Array.Copy(parameters, 0, arguments, 1, parameterCount);
+            // ExtensionMethodToCall guarantees that all parameters after the ones provided have a default value
+            for (int i = 1; i < parameterInfo.Length; i++)
+            {
+                if (i <= providedCount)
+                {
+                    Type type = parameterInfo[i].ParameterType;
+                    arguments[i] = Expression.Convert(Expression.ArrayIndex(parameters, Expression.Constant(i - 1)), type.IsByRef ? type.GetElementType() : type);
+                }
+                else
+                    arguments[i] = DefaultValueExpression(parameterInfo[i]);
+            }
 
-            if (defaultCount > 0)
-                Array.Copy(defaultArguments, 0, arguments, 1 + parameterCount, defaultCount);
-
-            return arguments;
+            Expression call = Expression.Call(method, arguments);
+            return method.ReturnType == typeof(void)
+                ? Expression.Block(call, Expression.Constant(true, typeof(object)))
+                : (Expression)Expression.Convert(call, typeof(object));
         }
 
         /***************************************************/
 
+        [Description("Creates the expression for the default value of an optional parameter that is not provided.\n" +
+                     "Default values of structs are reported as null by reflection, so the default of the type is used for those.")]
+        private static Expression DefaultValueExpression(ParameterInfo parameter)
+        {
+            Type parameterType = parameter.ParameterType;
+            object value = parameter.DefaultValue;
+
+            if (value == null || value is DBNull || value == Type.Missing)
+                return Expression.Default(parameterType);
+
+            // Default values of enums can be reported as their underlying type
+            Type underlyingType = Nullable.GetUnderlyingType(parameterType) ?? parameterType;
+            if (underlyingType.IsEnum && value.GetType() != underlyingType)
+                value = Enum.ToObject(underlyingType, value);
+
+            return Expression.Constant(value, parameterType);
+        }
+
+        /***************************************************/
 
     }
 }

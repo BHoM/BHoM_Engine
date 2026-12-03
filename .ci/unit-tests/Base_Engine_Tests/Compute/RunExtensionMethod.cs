@@ -202,6 +202,28 @@ namespace BH.Tests.Engine.Base.Compute
 
 
         /***************************************************/
+        /**** Other method signatures                   ****/
+        /***************************************************/
+
+        [Test]
+        [Description("Tests that a method returning void and taking additional arguments gives true as result.")]
+        public void MultipleArgumentsVoid()
+        {
+            object result;
+            Assert.IsTrue(BH.Engine.Base.Compute.TryRunExtensionMethod(new Bar(), HelperName + "Void", new object[] { 1 }, out result));
+            Assert.AreEqual(true, result);
+        }
+
+        [Test]
+        [Description("Tests that a generic method is run with the generic type set from the type of a List argument, with and without its default value.")]
+        public void MultipleArgumentsGeneric()
+        {
+            Assert.AreEqual("Panel|2", BH.Engine.Base.Compute.RunExtensionMethod(new Bar(), HelperName + "Generic", new object[] { new List<Panel> { new Panel() } }));
+            Assert.AreEqual("Panel|5", BH.Engine.Base.Compute.RunExtensionMethod(new Bar(), HelperName + "Generic", new object[] { new List<Panel> { new Panel() }, 5 }));
+        }
+
+
+        /***************************************************/
         /**** Stress tests                              ****/
         /***************************************************/
 
