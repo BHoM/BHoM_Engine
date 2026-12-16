@@ -38,7 +38,6 @@ namespace BH.Engine.Classification
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [PreviousVersion("10.0", "BH.Engine.Adapters.OneClickLCA.Create.RICSCategory(System.String)")]
         [Description("Creates a RICS category based on its code.")]
         [Input("code", "Code of the category, for example 2.3 for Roof.")]
         [Output("category", "RICS category represented by an enum. Undefined if no category has that code.")]

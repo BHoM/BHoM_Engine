@@ -37,7 +37,6 @@ namespace BH.Engine.Classification
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [PreviousVersion("10.0", "BH.Engine.Adapters.OneClickLCA.Query.CategoryLevel(BH.oM.Adapters.OneClickLCA.RICSCategory)")]
         [Description("Gets the level of the provided RICS category. For RICSCategory the level is the reporting stage the category belongs to: 1 concept, 2 planning and 3 post-completion, with 0 for a grouping that is not itself selectable.")]
         [Input("category", "RICS category to get the level from.")]
         [Output("level", "Level of the category, or -1 if the category has none.")]
