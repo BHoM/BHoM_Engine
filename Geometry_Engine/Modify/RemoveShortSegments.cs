@@ -41,37 +41,41 @@ namespace BH.Engine.Geometry
         [Input("distanceTolerance", "Distance tolerance for the operation.", typeof(Length))]
         [Output("polyline", "The cleaned polyline.")]
         public static Polyline RemoveShortSegments(this Polyline polyline, double minimumSegmentLength = Tolerance.Distance, double distanceTolerance = Tolerance.Distance)
-        {            
+        {
             List<Point> pnts = new List<Point>(polyline.IControlPoints());
             Point originalLastPoint = pnts.Last();
 
             int startIndex = 0;
             int maxIndex = polyline.IsClosed(distanceTolerance) ? pnts.Count : pnts.Count - 1;
-            while (startIndex < maxIndex)
+            while (startIndex < maxIndex && pnts.Count > 1)
             {
                 Point first = pnts[startIndex];
-                Point second = pnts[(startIndex + 1) % pnts.Count];                
+                Point second = pnts[(startIndex + 1) % pnts.Count];
 
                 if (first.Distance(second) <= minimumSegmentLength)
                 {
-                    pnts.RemoveAt((startIndex + 1) % pnts.Count); //Delete the second point as it is too close to the first to produce any meaningful change...
+                    pnts.RemoveAt((startIndex + 1) % pnts.Count);
                     maxIndex--;
                 }
                 else
                     startIndex++; //Move onto the next point
             }
-            
+
+            //Everything collapsed into a single point: return it rather than the uncleaned input, so that callers can detect the degenerate result.
+            if (pnts.Count < 2)
+                return new Polyline { ControlPoints = pnts };
+
             if (!polyline.IsClosed(distanceTolerance))
             {
                 pnts.Remove(pnts.Last());
-                pnts.Add(originalLastPoint);                
+                pnts.Add(originalLastPoint);
             }
             else //Only re-close if original polyline is closed
             {
-                pnts.Add(pnts.First());                
+                pnts.Add(pnts.First());
             }
 
-            while (pnts.Last().Distance(pnts[pnts.Count() - 2]) < minimumSegmentLength)
+            while (pnts.Count > 2 && pnts.Last().Distance(pnts[pnts.Count - 2]) < minimumSegmentLength)
             {
                 pnts.RemoveAt(pnts.Count - 2);
             }

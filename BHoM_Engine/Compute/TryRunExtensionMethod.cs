@@ -4,20 +4,20 @@
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
- *                                           
- *                                                                              
- * The BHoM is free software: you can redistribute it and/or modify         
- * it under the terms of the GNU Lesser General Public License as published by  
- * the Free Software Foundation, either version 3.0 of the License, or          
- * (at your option) any later version.                                          
- *                                                                              
- * The BHoM is distributed in the hope that it will be useful,              
- * but WITHOUT ANY WARRANTY; without even the implied warranty of               
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the                 
- * GNU Lesser General Public License for more details.                          
- *                                                                            
- * You should have received a copy of the GNU Lesser General Public License     
- * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
+ *
+ *
+ * The BHoM is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Lesser General Public License as published by
+ * the Free Software Foundation, either version 3.0 of the License, or
+ * (at your option) any later version.
+ *
+ * The BHoM is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public License
+ * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.
  */
 
 using BH.oM.Base;
@@ -27,6 +27,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Reflection;
 using System.Threading.Tasks;
 
@@ -47,7 +48,7 @@ namespace BH.Engine.Base
         [Output("True if a method was found and an invocation was attempted. False otherwise.")]
         public static bool TryRunExtensionMethod(this object obj, string methodName, out object result)
         {
-            return TryRunExtensionMethod(methodName, new object[] { obj }, out result);
+            return RunCompiledSingleArgumentExtensionMethod(obj, methodName, out result);
         }
 
         /***************************************************/
@@ -62,7 +63,7 @@ namespace BH.Engine.Base
         [Output("True if a method was found and an invocation was attempted. False otherwise.")]
         public static bool TryRunExtensionMethod(this object obj, string methodName, object[] parameters, out object result)
         {
-            return TryRunExtensionMethod(methodName, new object[] { obj }.Concat(parameters).ToArray(), out result);
+            return RunCompiledExtensionMethod(obj, methodName, parameters, out result);
         }
 
         /***************************************************/
@@ -76,7 +77,7 @@ namespace BH.Engine.Base
                 "\nSecond output: result of the call if an attempt was made.")]
         public static async Task<Output<bool, object>> TryRunExtensionMethodAsync(this object obj, string methodName)
         {
-            return await TryRunExtensionMethodAsync(methodName, new object[] { obj });
+            return await RunCompiledSingleArgumentExtensionMethodAsync(obj, methodName);
         }
 
         /***************************************************/
@@ -91,29 +92,62 @@ namespace BH.Engine.Base
                 "\nSecond output: result of the call if an attempt was made.")]
         public static async Task<Output<bool, object>> TryRunExtensionMethodAsync(this object obj, string methodName, object[] parameters)
         {
-            return await TryRunExtensionMethodAsync(methodName, new object[] { obj }.Concat(parameters).ToArray());
+            return await RunCompiledExtensionMethodAsync(obj, methodName, parameters);
         }
 
         /***************************************************/
-        /**** Private Methods                           ****/
+        /**** Private Methods - Run                     ****/
         /***************************************************/
 
         [Description("Runs the requested method and returns the result. For performance reasons compiles the method to a function the first time it is run, then stores it for subsequent calls.")]
-        private static bool TryRunExtensionMethod(string methodName, object[] parameters, out object result)
+        private static bool RunCompiledExtensionMethod(object obj, string methodName, object[] parameters, out object result)
         {
-            Func<object[], object> func = ExtensionMethodToRun(methodName, parameters);
+            // Methods taking the main object only have their own, leaner, path
+            if (parameters == null || parameters.Length == 0)
+                return RunCompiledSingleArgumentExtensionMethod(obj, methodName, out result);
+
+            Func<object, object[], object> function = FunctionToRun(obj, methodName, parameters);
 
             // Try calling the method
             try
             {
-                if (func == null)
+                if (function == null)
                 {
                     result = null;
                     return false;
                 }
                 else
                 {
-                    result = func(parameters);
+                    result = function(obj, parameters);
+                    return true;
+                }
+            }
+            catch (Exception e)
+            {
+                BH.Engine.Base.Compute.RecordError($"Failed to run {methodName} extension method.\nError: {e.Message}");
+                result = null;
+                return false;
+            }
+        }
+
+        /***************************************************/
+
+        [Description("Runs the requested extension method, that only takes the main object as input, and returns the result. Compiles the method to a function accepting the object directly the first time it is run, then stores it for subsequent calls.")]
+        private static bool RunCompiledSingleArgumentExtensionMethod(object obj, string methodName, out object result)
+        {
+            Func<object, object> function = SingleArgumentFunctionToRun(obj, methodName);
+
+            // Try calling the method
+            try
+            {
+                if (function == null)
+                {
+                    result = null;
+                    return false;
+                }
+                else
+                {
+                    result = function(obj);
                     return true;
                 }
             }
@@ -128,17 +162,21 @@ namespace BH.Engine.Base
         /***************************************************/
 
         [Description("Asynchronously runs the requested method and returns the result. For performance reasons compiles the method to a function the first time it is run, then stores it for subsequent calls.")]
-        private static async Task<Output<bool, object>> TryRunExtensionMethodAsync(string methodName, object[] parameters)
+        private static async Task<Output<bool, object>> RunCompiledExtensionMethodAsync(object obj, string methodName, object[] parameters)
         {
-            Func<object[], object> func = ExtensionMethodToRun(methodName, parameters) as Func<object[], object>;
+            // Methods taking the main object only have their own, leaner, path
+            if (parameters == null || parameters.Length == 0)
+                return await RunCompiledSingleArgumentExtensionMethodAsync(obj, methodName);
+
+            Func<object, object[], object> function = FunctionToRun(obj, methodName, parameters);
 
             // Try calling the method
             try
             {
-                if (func == null)
+                if (function == null)
                     return new Output<bool, object> { Item1 = false, Item2 = null };
                 else
-                    return new Output<bool, object> { Item1 = true, Item2 = await (func(parameters) as dynamic) };
+                    return new Output<bool, object> { Item1 = true, Item2 = await (function(obj, parameters) as dynamic) };
             }
             catch (Exception e)
             {
@@ -149,10 +187,34 @@ namespace BH.Engine.Base
 
         /***************************************************/
 
-        [Description("Finds an extension method with given name and parameters. For performance reasons compiles the method to a function the first time it is run, then stores it for subsequent calls.")]
-        private static Func<object[], object> ExtensionMethodToRun(string methodName, object[] parameters)
+        [Description("Asynchronously runs the requested extension method, that only takes the main object as input, and returns the result. Compiles the method to a function accepting the object directly the first time it is run, then stores it for subsequent calls.")]
+        private static async Task<Output<bool, object>> RunCompiledSingleArgumentExtensionMethodAsync(object obj, string methodName)
         {
-            if (parameters == null || parameters.Length == 0 || parameters[0] == null)
+            Func<object, object> function = SingleArgumentFunctionToRun(obj, methodName);
+
+            // Try calling the method
+            try
+            {
+                if (function == null)
+                    return new Output<bool, object> { Item1 = false, Item2 = null };
+                else
+                    return new Output<bool, object> { Item1 = true, Item2 = await (function(obj) as dynamic) };
+            }
+            catch (Exception e)
+            {
+                BH.Engine.Base.Compute.RecordError($"Failed to run {methodName} extension method.\nError: {e.Message}");
+                return new Output<bool, object> { Item1 = false, Item2 = null };
+            }
+        }
+
+        /***************************************************/
+        /**** Private Methods - Get compiled method     ****/
+        /***************************************************/
+
+        [Description("Gets the compiled function to run for the provided object, method name and additional arguments. For performance reasons compiles the method to a function the first time it is requested, then stores it for subsequent calls. Returns null if no method is found.")]
+        private static Func<object, object[], object> FunctionToRun(object obj, string methodName, object[] parameters)
+        {
+            if (obj == null)
             {
                 BH.Engine.Base.Compute.RecordError("Can't find extension method to call because provided method arguments are not valid.");
                 return null;
@@ -164,108 +226,153 @@ namespace BH.Engine.Base
                 return null;
             }
 
-            //Construct key used to store/extract method
-            string key = methodName + string.Join("", parameters.Select(x => x?.GetType()?.ToString() ?? "null"));
+            // Look for the method with a key built directly from the runtime types of the arguments. Hit = a single dictionary lookup
+            ExtensionMethodKey key = new ExtensionMethodKey(methodName, obj, parameters);
+            Func<object, object[], object> function;
+            if (Global.CompiledExtensionMethods.TryGetValue(key, out function))
+                return function;
 
-            // If the method has been called before, use the previously compiled function
-            Func<object[], object> func;
-            if (FunctionPreviouslyCompiled(key))
-                func = GetStoredCompiledFunction(key);
-            else
+            // Not found: resolve and compile the method (done once for each combination of method name and argument types)
+            function = CompileExtensionMethod(obj, methodName, parameters);
+
+            // Store the method. A null entry is stored when no method was found
+            return Global.CompiledExtensionMethods.GetOrAdd(key, function);
+        }
+
+
+        /***************************************************/
+
+        [Description("Gets the compiled function for an extension method that only takes the main object as input. Returns null if no method is found.")]
+        private static Func<object, object> SingleArgumentFunctionToRun(object obj, string methodName)
+        {
+            if (obj == null)
             {
-                MethodInfo method = Query.ExtensionMethodToCall(methodName, parameters);
-                if (method == null)
-                    func = null;
-                else
+                BH.Engine.Base.Compute.RecordError("Can't find extension method to call because provided method arguments are not valid.");
+                return null;
+            }
+
+            if (string.IsNullOrWhiteSpace(methodName))
+            {
+                BH.Engine.Base.Compute.RecordError("Can't find extension method to call because provided method name is not valid.");
+                return null;
+            }
+
+            // Key is only the type of the object and the method name. Hit = a single dictionary lookup
+            SingleArgumentKey key = new SingleArgumentKey(obj.GetType(), methodName);
+            Func<object, object> function;
+            if (Global.CompiledSingleArgumentExtensionMethods.TryGetValue(key, out function))
+                return function;
+
+            // Not found: resolve and compile the method. A null entry is stored when no method was found
+            function = CompileSingleArgumentExtensionMethod(obj, methodName);
+            return Global.CompiledSingleArgumentExtensionMethods.GetOrAdd(key, function);
+        }
+
+        /***************************************************/
+        /**** Private Methods - Compile                 ****/
+        /***************************************************/
+
+        [Description("Finds the extension method with the given name and arguments and compiles it to a function taking the main object and the additional arguments as provided, adding the default values of any further parameters. Null is returned if no applicable method is found.")]
+        private static Func<object, object[], object> CompileExtensionMethod(object obj, string methodName, object[] parameters)
+        {
+            // The lookup of the method requires the full set of arguments, the main object first
+            int providedCount = parameters?.Length ?? 0;
+            object[] allArguments = new object[providedCount + 1];
+            allArguments[0] = obj;
+            if (providedCount > 0)
+                Array.Copy(parameters, 0, allArguments, 1, providedCount);
+
+            MethodInfo method = Query.ExtensionMethodToCall(methodName, allArguments);
+            if (method == null)
+                return null;
+
+            try
+            {
+                ParameterExpression input = Expression.Parameter(typeof(object), "x");
+                ParameterExpression arguments = Expression.Parameter(typeof(object[]), "p");
+                Expression body = CallExpression(method, input, arguments, providedCount);
+                return Expression.Lambda<Func<object, object[], object>>(body, input, arguments).Compile();
+            }
+            catch (Exception e)
+            {
+                BH.Engine.Base.Compute.RecordError($"Failed to compile {methodName} extension method.\nError: {e.Message}");
+                return null;
+            }
+        }
+
+        /***************************************************/
+
+        [Description("Finds the extension method with the given name for the provided object and compiles it to a function taking the object directly. Any default values of additional arguments are baked into the compiled function. Null is returned if no applicable method is found.")]
+        private static Func<object, object> CompileSingleArgumentExtensionMethod(object obj, string methodName)
+        {
+            MethodInfo method = Query.ExtensionMethodToCall(methodName, new object[] { obj });
+            if (method == null)
+                return null;
+
+            try
+            {
+                ParameterExpression input = Expression.Parameter(typeof(object), "x");
+                Expression body = CallExpression(method, input, null, 0);
+                return Expression.Lambda<Func<object, object>>(body, input).Compile();
+            }
+            catch (Exception e)
+            {
+                BH.Engine.Base.Compute.RecordError($"Failed to compile {methodName} extension method.\nError: {e.Message}");
+                return null;
+            }
+        }
+
+        /***************************************************/
+
+        [Description("Creates the expression calling the method with the main object as first argument, then the additional arguments provided, read from the array, then the default values of any further parameters.\n" +
+                   "Methods returning void return true, as for ToFunc.")]
+        private static Expression CallExpression(MethodInfo method, ParameterExpression input, ParameterExpression parameters, int providedCount)
+        {
+            ParameterInfo[] parameterInfo = method.GetParameters();
+            Expression[] arguments = new Expression[parameterInfo.Length];
+
+            Type firstType = parameterInfo[0].ParameterType;
+            arguments[0] = Expression.Convert(input, firstType.IsByRef ? firstType.GetElementType() : firstType);
+
+            // ExtensionMethodToCall guarantees that all parameters after the ones provided have a default value
+            for (int i = 1; i < parameterInfo.Length; i++)
+            {
+                if (i <= providedCount)
                 {
-                    //COmpiles the method to a function for quicker execution
-                    Func<object[], object> methodFunc = method.ToFunc();
-
-                    //ExtensionMethodToCall allows for returning methods that har more arguments than the provided parameters, if those have default value.
-                    //Check if the provided parameter count matches the parameters of the method
-                    ParameterInfo[] parameterInfo = method.GetParameters();
-                    if (parameterInfo.Length != parameters.Length)
-                    {
-                        //If count is different, loop through all additional arguments and find the default value
-                        List<object> defaultArgs = new List<object>();
-                        for (int i = parameters.Length; i < parameterInfo.Length; i++)
-                        {
-                            //Check that the parameter has a default value.
-                            //This should always be true, based on the logic of the ExtensionMethodToCall but additional check here for safety
-                            if (parameterInfo[i].HasDefaultValue)
-                            {
-                                defaultArgs.Add(parameterInfo[i].DefaultValue); //Add the argument to be used when calling the function
-                            }
-                            else
-                            {
-                                //Should never happen, but added as a guard against crash
-                                func = null;
-                                break;
-                            }
-                        }
-                        //Make a new function to store that adds the default arguments to the end of the array of parameters and then calls the method function
-                        //This function will be stored rather than the methodFunction
-                        func = x => methodFunc(x.Concat(defaultArgs).ToArray());
-                    }
-                    else
-                        func = methodFunc;  //Provided parameter count matches the parameters of the method -> set func to the compiled function of the method
+                    Type type = parameterInfo[i].ParameterType;
+                    arguments[i] = Expression.Convert(Expression.ArrayIndex(parameters, Expression.Constant(i - 1)), type.IsByRef ? type.GetElementType() : type);
                 }
-
-                StoreCompiledFunction(key, func);
+                else
+                    arguments[i] = DefaultValueExpression(parameterInfo[i]);
             }
 
-            return func;
+            Expression call = Expression.Call(method, arguments);
+            return method.ReturnType == typeof(void)
+                ? Expression.Block(call, Expression.Constant(true, typeof(object)))
+                : (Expression)Expression.Convert(call, typeof(object));
         }
 
         /***************************************************/
 
-        [Description("Checks if an entry with the provided key has already been extracted. Put in its own method to simplify the use of locks to provide thread safety.")]
-        private static bool FunctionPreviouslyCompiled(string methodKey)
+        [Description("Creates the expression for the default value of an optional parameter that is not provided.\n" +
+                     "Default values of structs are reported as null by reflection, so the default of the type is used for those.")]
+        private static Expression DefaultValueExpression(ParameterInfo parameter)
         {
-            lock (m_RunExtensionMethodLock)
-            {
-                return m_CompiledFunctions.ContainsKey(methodKey);
-            }
+            Type parameterType = parameter.ParameterType;
+            object value = parameter.DefaultValue;
+
+            if (value == null || value is DBNull || value == Type.Missing)
+                return Expression.Default(parameterType);
+
+            // Default values of enums can be reported as their underlying type
+            Type underlyingType = Nullable.GetUnderlyingType(parameterType) ?? parameterType;
+            if (underlyingType.IsEnum && value.GetType() != underlyingType)
+                value = Enum.ToObject(underlyingType, value);
+
+            return Expression.Constant(value, parameterType);
         }
 
         /***************************************************/
-
-        [Description("Gets a previously compiled function from the stored functions. Put in its own method to simplify the use of locks to provide thread safety.")]
-        private static Func<object[], object> GetStoredCompiledFunction(string methodKey)
-        {
-            lock (m_RunExtensionMethodLock)
-            {
-                return m_CompiledFunctions[methodKey];
-            }
-        }
-
-        /***************************************************/
-
-        [Description("Stores a compiled function. Put in its own method to simplify the use of locks to provide thread safety.")]
-        private static void StoreCompiledFunction(string methodKey, Func<object[], object> method)
-        {
-            lock (m_RunExtensionMethodLock)
-            {
-                m_CompiledFunctions[methodKey] = method;
-            }
-        }
-
-
-        /***************************************************/
-        /**** Private fields                            ****/
-        /***************************************************/
-
-        private static ConcurrentDictionary<string, Func<object[], object>> m_CompiledFunctions = new ConcurrentDictionary<string, Func<object[], object>>();
-        private static readonly object m_RunExtensionMethodLock = new object();
-
-        /***************************************************/
-
 
     }
 }
-
-
-
-
-
-
