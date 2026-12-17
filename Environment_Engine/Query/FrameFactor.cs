@@ -37,9 +37,9 @@ namespace BH.Engine.Environment
 {
     public static partial class Query
     {
-        [Description("Returns the Frame Factor of an opening as a decimal representing the percentage of the opening which is made up of frame. Result is between 0 (0% frame) to 1 (100% frame)")]
-        [Input("opening", "The Environments opening to query the frame factor from")]
-        [Output("frameFactor", "The Frame Factor of the opening represented as a decimal")]
+        [Description("Returns the Frame Factor of an opening as a decimal representing the percentage of the opening which is made up of frame. Result is between 0 (0% frame) to 1 (100% frame).")]
+        [Input("opening", "The Environments opening to query the frame factor from.")]
+        [Output("frameFactor", "The Frame Factor of the opening represented as a decimal.")]
         public static double FrameFactor(this Opening opening)
         {
             if(opening == null)

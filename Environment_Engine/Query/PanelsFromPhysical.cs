@@ -50,9 +50,9 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns a collection of Environment Panels queried from a collection of Physical Objects (walls, floors, etc.)")]
-        [Input("physicalObjects", "A collection of Physical Objects to query Environment Panels from")]
-        [Output("panels", "A collection of Environment Panels from Physical Objects")]
+        [Description("Returns a collection of Environment Panels queried from a collection of Physical Objects (walls, floors, etc.).")]
+        [Input("physicalObjects", "A collection of Physical Objects to query Environment Panels from.")]
+        [Output("panels", "A collection of Environment Panels from Physical Objects.")]
         public static List<Panel> PanelsFromPhysical(this List<BH.oM.Physical.Elements.ISurface> physicalObjects)
         {
             List<Panel> panels = new List<Panel>();

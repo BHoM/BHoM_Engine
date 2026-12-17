@@ -97,7 +97,7 @@ namespace BH.Engine.Geometry
 
         [Description("Calculates the enclosed volume of a mesh using the divergence theorem. The mesh must be closed and manifold for the result to be valid.")]
         [Input("mesh", "The mesh to query the volume from. Must be closed and manifold.")]
-        [Output("volume", "", typeof(Volume))]
+        [Output("volume", "The volume enclosed by the mesh.", typeof(Volume))]
         public static double Volume(this Mesh mesh)
         {
             if (!mesh.IsManifold())

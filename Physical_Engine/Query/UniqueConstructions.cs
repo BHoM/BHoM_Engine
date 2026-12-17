@@ -38,10 +38,10 @@ namespace BH.Engine.Physical
 {
     public static partial class Query
     {
-        [Description("Returns a collection of unique constructions from a list of construction objects")]
-        [Input("constructions", "A collection of Constructions")]
-        [Input("includeConstructionName", "Flag to determine whether or not to use the construction name as a parameter of uniqueness. Default false")]
-        [Output("uniqueConstructions", "A collection of unique Construction objects")]
+        [Description("Returns a collection of unique constructions from a list of construction objects.")]
+        [Input("constructions", "A collection of Constructions.")]
+        [Input("includeConstructionName", "Flag to determine whether or not to use the construction name as a parameter of uniqueness. Default false.")]
+        [Output("uniqueConstructions", "A collection of unique Construction objects.")]
         public static List<Construction> UniqueConstructions(this List<Construction> constructions, bool includeConstructionName = false)
         {
             ComparisonConfig cc = new ComparisonConfig()

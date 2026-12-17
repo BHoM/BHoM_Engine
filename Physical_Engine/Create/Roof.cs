@@ -37,10 +37,10 @@ namespace BH.Engine.Physical
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Creates physical roof based on given construction and edges")]
-        [Input("construction", "Construction of the roof")]
-        [Input("edges", "External edges of the roof (Profile - planar closed curve)")]
-        [Output("roof", "A physical roof")]
+        [Description("Creates physical roof based on given construction and edges.")]
+        [Input("construction", "Construction of the roof.")]
+        [Input("edges", "External edges of the roof (Profile - planar closed curve).")]
+        [Output("roof", "A physical roof.")]
         public static Roof Roof(IConstruction construction, ICurve edges)
         {
             return Roof(construction, edges, null);

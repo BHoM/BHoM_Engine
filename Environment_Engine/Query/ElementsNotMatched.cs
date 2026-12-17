@@ -41,10 +41,10 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns a collection of Environment Panels which are not yet associated to spaces and are not shading panels")]
-        [Input("panels", "A collection of Environment Panels")]
-        [Input("panelsAsSpaces", "A nested collection of Environment Panels representing spaces currently built")]
-        [Output("panels", "A collection of Environment Panel objects which are not associated to a space")]
+        [Description("Returns a collection of Environment Panels which are not yet associated to spaces and are not shading panels.")]
+        [Input("panels", "A collection of Environment Panels.")]
+        [Input("panelsAsSpaces", "A nested collection of Environment Panels representing spaces currently built.")]
+        [Output("panels", "A collection of Environment Panel objects which are not associated to a space.")]
         public static List<Panel> ElementsNotMatched(this List<Panel> panels, List<List<Panel>> panelsAsSpaces)
         {
             //Find the panels that haven't been mapped yet

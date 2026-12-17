@@ -39,10 +39,10 @@ namespace BH.Engine.Environment
 {
     public static partial class Modify
     {
-        [Description("Split an Environment Opening by assigning new geometry with the original core data. Returns one opening per geometry provided")]
-        [Input("opening", "An Environment Opening to split")]
-        [Input("polylines", "Geometry polylines to split the opening by - one opening per polyline will be returned")]
-        [Output("openings", "A collection of Environment Openings split into the geometry parts provided")]
+        [Description("Split an Environment Opening by assigning new geometry with the original core data. Returns one opening per geometry provided.")]
+        [Input("opening", "An Environment Opening to split.")]
+        [Input("polylines", "Geometry polylines to split the opening by - one opening per polyline will be returned.")]
+        [Output("openings", "A collection of Environment Openings split into the geometry parts provided.")]
         public static List<Opening> SplitOpeningByGeometry(this Opening opening, List<Polyline> polylines)
         {
             Polyline outline = opening.Polyline();

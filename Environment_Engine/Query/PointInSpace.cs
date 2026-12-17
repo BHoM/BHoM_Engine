@@ -39,9 +39,9 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns a BHoM Geometry Point that is in the provided space")]
-        [Input("panelsAsSpace", "The collection of Environment Panels that represent a single space to get the point in")]
-        [Output("spacePoint", "A point in the space")]
+        [Description("Returns a BHoM Geometry Point that is in the provided space.")]
+        [Input("panelsAsSpace", "The collection of Environment Panels that represent a single space to get the point in.")]
+        [Output("spacePoint", "A point in the space.")]
         public static Point PointInSpace(this List<Panel> panelsAsSpace)
         {
             Polyline floor = panelsAsSpace.FloorGeometry();

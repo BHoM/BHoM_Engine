@@ -41,10 +41,10 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns a collection of unique constructions from a collection of Environment Panels")]
-        [Input("panels", "A collection of Environment Panels")]
-        [Input("includeConstructionName", "Flag to determine whether or not to use the construction name as a parameter of uniqueness. Default false")]
-        [Output("uniqueConstructions", "A collection of unique Construction objects")]
+        [Description("Returns a collection of unique constructions from a collection of Environment Panels.")]
+        [Input("panels", "A collection of Environment Panels.")]
+        [Input("includeConstructionName", "Flag to determine whether or not to use the construction name as a parameter of uniqueness. Default false.")]
+        [Output("uniqueConstructions", "A collection of unique Construction objects.")]
         public static List<Construction> UniqueConstructions(this List<Panel> panels, bool includeConstructionName = false)
         {
             List<Construction> allConstructions = panels.Where(x => x.Construction != null).Where(x => (x.Construction as Construction) != null).Select(x => x.Construction as Construction).ToList();
@@ -52,10 +52,10 @@ namespace BH.Engine.Environment
             return allConstructions.UniqueConstructions(includeConstructionName);
         }
 
-        [Description("Returns a collection of unique constructions from a collection of Environment Openings")]
-        [Input("openings", "A collection of Environment Openings")]
-        [Input("includeConstructionName", "Flag to determine whether or not to use the construction name as a parameter of uniqueness. Default false")]
-        [Output("uniqueConstructions", "A collection of unique Construction objects")]
+        [Description("Returns a collection of unique constructions from a collection of Environment Openings.")]
+        [Input("openings", "A collection of Environment Openings.")]
+        [Input("includeConstructionName", "Flag to determine whether or not to use the construction name as a parameter of uniqueness. Default false.")]
+        [Output("uniqueConstructions", "A collection of unique Construction objects.")]
         public static List<Construction> UniqueConstructions(this List<Opening> openings, bool includeConstructionName = false)
         {
             List<Construction> allConstructions = openings.Where(x => x.OpeningConstruction != null).Where(x => (x.OpeningConstruction as Construction) != null).Select(x => x.OpeningConstruction as Construction).ToList();
@@ -64,10 +64,10 @@ namespace BH.Engine.Environment
             return allConstructions.UniqueConstructions(includeConstructionName);
         }
 
-        [Description("Returns a collection of unique constructions from a nested collection of Environment Panels representing spaces")]
-        [Input("panelsAsSpaces", "A nested collection of Environment Panels representing spaces")]
-        [Input("includeConstructionName", "Flag to determine whether or not to use the construction name as a parameter of uniqueness. Default false")]
-        [Output("uniqueConstructions", "A collection of unique Construction objects")]
+        [Description("Returns a collection of unique constructions from a nested collection of Environment Panels representing spaces.")]
+        [Input("panelsAsSpaces", "A nested collection of Environment Panels representing spaces.")]
+        [Input("includeConstructionName", "Flag to determine whether or not to use the construction name as a parameter of uniqueness. Default false.")]
+        [Output("uniqueConstructions", "A collection of unique Construction objects.")]
         public static List<Construction> UniqueConstructions(this List<List<Panel>> panelsAsSpaces, bool includeConstructionName = false)
         {
             List<Panel> elements = new List<Panel>();

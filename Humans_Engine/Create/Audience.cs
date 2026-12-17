@@ -33,8 +33,8 @@ namespace BH.Engine.Humans.ViewQuality
         /***************************************************/
         /**** Public Methods                            ****/
         /***************************************************/
-        [Description("Copy an audience")]
-        [Input("audienceToCopy", "Audience to copy")]
+        [Description("Copy an audience.")]
+        [Input("audienceToCopy", "Audience to copy.")]
         public static Audience Audience(Audience audienceToCopy)
         {
             Audience copy = audienceToCopy.DeepClone();

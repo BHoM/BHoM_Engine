@@ -39,9 +39,9 @@ namespace BH.Engine.Library
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Gets the full Dataset(s) from the library, containing source information and Data")]
-        [Input("libraryName", "The name of the Dataset(s) to extract")]
-        [Output("dataset", "The datasets extracted from the library")]
+        [Description("Gets the full Dataset(s) from the library, containing source information and Data.")]
+        [Input("libraryName", "The name of the Dataset(s) to extract.")]
+        [Output("dataset", "The datasets extracted from the library.")]
         public static List<Dataset> Datasets(string libraryName)
         {
             HashSet<string> keys;

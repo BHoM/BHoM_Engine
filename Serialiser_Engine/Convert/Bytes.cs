@@ -36,9 +36,9 @@ namespace BH.Engine.Serialiser
         /**** Public Methods                    ****/
         /*******************************************/
 
-        [Description("Convert a BHoM object To a byte array")]
-        [Input("obj", "Object to be converted")]
-        [Output("bytes", "Byte array representing the object in Bson")]
+        [Description("Convert a BHoM object To a byte array.")]
+        [Input("obj", "Object to be converted.")]
+        [Output("bytes", "Byte array representing the object in Bson.")]
         public static byte[] ToBytes(this object obj)
         {
             BsonDocument doc = obj.ToBson();
@@ -47,9 +47,9 @@ namespace BH.Engine.Serialiser
 
         /*******************************************/
 
-        [Description("Convert a byte array to a BHoMObject")]
-        [Input("bytes", "Byte array representing the object in Bson")]
-        [Output("obj", "Object recovered from the byte array")]
+        [Description("Convert a byte array to a BHoMObject.")]
+        [Input("bytes", "Byte array representing the object in Bson.")]
+        [Output("obj", "Object recovered from the byte array.")]
         public static object FromBytes(this byte[] bytes)
         {
             BsonDocument doc = BsonSerializer.Deserialize(bytes, typeof(BsonDocument)) as BsonDocument;

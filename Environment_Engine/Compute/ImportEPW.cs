@@ -36,9 +36,9 @@ namespace BH.Engine.Environment
 {
     public static partial class Compute
     {
-        [Description("Imports an epw-file from a given file path")]
-        [Input("filePath", "The file path of the epw-file")]
-        [Output("epwFile", "The imported weather-file object")]
+        [Description("Imports an epw-file from a given file path.")]
+        [Input("filePath", "The file path of the epw-file.")]
+        [Output("epwFile", "The imported weather-file object.")]
         public static WeatherFile ImportEPW(string filePath)
         {
             // Declare a weatherfile object to which attribtues can be passed

@@ -42,9 +42,9 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Calculate the solar azimuth (degrees clockwise from 0 at North) from Datetime and Location objects")]
-        [Input("spaceTime", "A SpaceTime object containing latitude, longitude, azimuth, and date data to calculate the solar position from")]
-        [Output("sun", "The sun with calculated position")]
+        [Description("Calculate the solar azimuth (degrees clockwise from 0 at North) from Datetime and Location objects.")]
+        [Input("spaceTime", "A SpaceTime object containing latitude, longitude, azimuth, and date data to calculate the solar position from.")]
+        [Output("sun", "The sun with calculated position.")]
         public static Sun SolarPosition(this SpaceTime spaceTime)
         {
             if (spaceTime == null)

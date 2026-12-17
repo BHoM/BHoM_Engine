@@ -49,9 +49,9 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns a collection of Environment Openings queried from a collection of Physical Objects (windows, doors, etc.)")]
-        [Input("physicalOpenings", "A collection of Physical Openings to query Environment Openings from")]
-        [Output("openings", "A collection of Environment Openings from Physical Objects")]
+        [Description("Returns a collection of Environment Openings queried from a collection of Physical Objects (windows, doors, etc.).")]
+        [Input("physicalOpenings", "A collection of Physical Openings to query Environment Openings from.")]
+        [Output("openings", "A collection of Environment Openings from Physical Objects.")]
         public static List<Opening> OpeningsFromPhysical(this List<IOpening> physicalOpenings)
         {
             List<Opening> openings = new List<Opening>();

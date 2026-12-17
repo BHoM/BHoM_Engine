@@ -36,9 +36,9 @@ namespace BH.Engine.Library
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Gets source informations for Datasets matching the Library name")]
-        [Input("libraryName", "The name of the Dataset(s) to extract source information from")]
-        [Output("source", "The source of the Dataset(s)")]
+        [Description("Gets source informations for Datasets matching the Library name.")]
+        [Input("libraryName", "The name of the Dataset(s) to extract source information from.")]
+        [Output("source", "The source of the Dataset(s).")]
         public static List<Source> Source(string libraryName)
         {
             return Datasets(libraryName).Select(x => x.SourceInformation).ToList();

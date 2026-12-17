@@ -40,9 +40,9 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Calculates the Panel type by the spaces adjacent to it. This is only valid for wall panels and is NOT valid for roof or floor panels")]
-        [Input("panels", "A collection of Environment Panels to calculate the type of")]
-        [Output("panels", "A collection of Environment Panels with their type set")]
+        [Description("Calculates the Panel type by the spaces adjacent to it. This is only valid for wall panels and is NOT valid for roof or floor panels.")]
+        [Input("panels", "A collection of Environment Panels to calculate the type of.")]
+        [Output("panels", "A collection of Environment Panels with their type set.")]
         public static List<Panel> SetPanelTypeByAdjacencies(this List<Panel> panels)
         {
             List<Panel> clones = new List<Panel>(panels.Select(x => x.DeepClone<Panel>()).ToList());

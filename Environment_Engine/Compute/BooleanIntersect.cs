@@ -38,10 +38,10 @@ namespace BH.Engine.Environment
         /****          Public Methods                   ****/
         /***************************************************/
 
-        [Description("Returns true if two Environment Panels boolean intersect")]
-        [Input("element", "A single Environment Panel")]
-        [Input("elementToCompare", "An Environment Panel to compare with")]
-        [Output("doesIntersect", "True if the panels boolean intersect, false if they do not")]
+        [Description("Returns true if two Environment Panels boolean intersect.")]
+        [Input("element", "A single Environment Panel.")]
+        [Input("elementToCompare", "An Environment Panel to compare with.")]
+        [Output("doesIntersect", "True if the panels boolean intersect, false if they do not.")]
         public static bool BooleanIntersect(this Panel element, Panel elementToCompare)
         {
             if (element == null || elementToCompare == null)

@@ -42,7 +42,7 @@ namespace BH.Engine.Diffing
         [Description("Combines two given diffs into one. The returned Diff has the objects of the second input concatenated after the objects of the first input.")]
         [Input("diff", "First diff object.")]
         [Input("toAdd", "Second diff object.")]
-        [Output("diff", "Merged Diff object, with the objects of the second input concatenated after the objects of the first input")]
+        [Output("diff", "Merged Diff object, with the objects of the second input concatenated after the objects of the first input.")]
         public static Diff CombinedDiff(this Diff diff, Diff toAdd)
         {
             if (diff == null)

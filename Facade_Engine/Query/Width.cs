@@ -42,9 +42,9 @@ namespace BH.Engine.Facade
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns total width of a frame edge property")]
-        [Input("frameEdgeProp", "FrameEdgeProperty to get total profile width of")]
-        [Output("width", "Total width of FrameEdgeProperty")]
+        [Description("Returns total width of a frame edge property.")]
+        [Input("frameEdgeProp", "FrameEdgeProperty to get total profile width of.")]
+        [Output("width", "Total width of FrameEdgeProperty.")]
         public static double Width(this FrameEdgeProperty frameEdgeProp)
         {
             if(frameEdgeProp == null)

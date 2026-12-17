@@ -34,8 +34,8 @@ namespace BH.Engine.Architecture.Theatron
         /***************************************************/
         /**** Public Methods                            ****/
         /***************************************************/
-        [Description("Create a default set of profile parameters")]
-        [Input("scale", "Optional scale if working units are not metres")]
+        [Description("Create a default set of profile parameters.")]
+        [Input("scale", "Optional scale if working units are not metres.")]
         
         public static ProfileParameters ProfileParameters(double scale = 1.0)
         {
@@ -68,15 +68,15 @@ namespace BH.Engine.Architecture.Theatron
         }
 
         /***************************************************/
-        [Description("Create a full set of profile parameters for a single tier, default values in metres")]
-        [Input("startX", "The horizontal postion for the first spectator eye, ignored in the first tier if the profile depends on a plan geometry")]
-        [Input("startZ", "The vertical postion for the first spectator eye")]
-        [Input("rowWidth", "Row width")]
-        [Input("targetC", "Target Cvalue")]
-        [Input("seatWidth", "Seat width")]
-        [Input("numRows", "Number of rows")]
-        [Input("boardHeight", "Height of advertising signage infront of seating")]
-        [Input("riserRounding", "Round riser heights are rounded to multiples of this value")]
+        [Description("Create a full set of profile parameters for a single tier, default values in metres.")]
+        [Input("startX", "The horizontal postion for the first spectator eye, ignored in the first tier if the profile depends on a plan geometry.")]
+        [Input("startZ", "The vertical postion for the first spectator eye.")]
+        [Input("rowWidth", "Row width.")]
+        [Input("targetC", "Target Cvalue.")]
+        [Input("seatWidth", "Seat width.")]
+        [Input("numRows", "Number of rows.")]
+        [Input("boardHeight", "Height of advertising signage infront of seating.")]
+        [Input("riserRounding", "Round riser heights are rounded to multiples of this value.")]
         
        
         public static ProfileParameters ProfileParameters(double startX=5.0,double startZ=1.0,double rowWidth=0.8,double targetC =0.09,

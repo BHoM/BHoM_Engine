@@ -35,9 +35,9 @@ namespace BH.Engine.Architecture.Theatron
         /***************************************************/
         /**** Public Methods                            ****/
         /***************************************************/
-        [Description("Create a ProfileOrigin for a structural section, comprised of origin and section direction")]
-        [Input("origin", "Origin point for the section")]
-        [Input("direction", "Horizontal Vector defining the direction of the section")]
+        [Description("Create a ProfileOrigin for a structural section, comprised of origin and section direction.")]
+        [Input("origin", "Origin point for the section.")]
+        [Input("direction", "Horizontal Vector defining the direction of the section.")]
         public static ProfileOrigin ProfileOrigin(Point origin, Vector direction)
         {
             if(direction == null)

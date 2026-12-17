@@ -34,9 +34,9 @@ namespace BH.Engine.Environment
 {
     public static partial class Query
     {
-        [Description("Returns the name of the space the panels are enclosing")]
-        [Input("panels", "A collection of Environment Panels")]
-        [Output("spaceName", "The space name the panels are jointly connected to")]
+        [Description("Returns the name of the space the panels are enclosing.")]
+        [Input("panels", "A collection of Environment Panels.")]
+        [Output("spaceName", "The space name the panels are jointly connected to.")]
         public static string ConnectedSpaceName(this List<Panel> panels)
         {
             //Gets the single space name which most commonly unites these panels

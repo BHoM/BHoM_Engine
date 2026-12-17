@@ -36,10 +36,10 @@ namespace BH.Engine.Environment
 {
     public static partial class Compute
     {
-        [Description("Serialise a weatherfile object as an EPW file")]
-        [Input("weatherfile", "A BHoM Weatherfile object")]
-        [Input("outputPath", "Full path to target output file")]
-        [Output("outputPath", "Full path to target output file")]
+        [Description("Serialise a weatherfile object as an EPW file.")]
+        [Input("weatherfile", "A BHoM Weatherfile object.")]
+        [Input("outputPath", "Full path to target output file.")]
+        [Output("outputPath", "Full path to target output file.")]
         public static string ExportEPW(WeatherFile weatherfile, string outputPath)
         {
             if (weatherfile == null)

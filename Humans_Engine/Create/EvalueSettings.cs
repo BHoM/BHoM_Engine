@@ -33,8 +33,8 @@ namespace BH.Engine.Humans.ViewQuality
         /***************************************************/
         /**** Public Methods                            ****/
         /***************************************************/
-        [Description("Define the settings for an EvalueAnalysis")]
-        [Input("viewtype", "Method type for defining Spectator view direction")]
+        [Description("Define the settings for an EvalueAnalysis.")]
+        [Input("viewtype", "Method type for defining Spectator view direction.")]
         
         public static EvalueSettings EvalueSettings(EvalueViewEnum viewtype)
         {

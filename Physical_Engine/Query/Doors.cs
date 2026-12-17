@@ -36,9 +36,9 @@ namespace BH.Engine.Physical
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns a collection of Physical Doors from a list of generic BHoM objects")]
-        [Input("bhomObjects", "A collection of generic BHoM objects")]
-        [Output("doors", "A collection of Physical Door objects")]
+        [Description("Returns a collection of Physical Doors from a list of generic BHoM objects.")]
+        [Input("bhomObjects", "A collection of generic BHoM objects.")]
+        [Output("doors", "A collection of Physical Door objects.")]
         public static List<Door> Doors(this List<IBHoMObject> bhomObjects)
         {
             bhomObjects = bhomObjects.ObjectsByType(typeof(Door));

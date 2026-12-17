@@ -44,10 +44,10 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns a collection of Environment Spaces that match the given name")]
-        [Input("spaces", "A collection of Environment Spaces")]
-        [Input("name", "The name to filter by")]
-        [Output("spaces", "A collection of Environment Space objects that match the name")]
+        [Description("Returns a collection of Environment Spaces that match the given name.")]
+        [Input("spaces", "A collection of Environment Spaces.")]
+        [Input("name", "The name to filter by.")]
+        [Output("spaces", "A collection of Environment Space objects that match the name.")]
         public static List<Space> SpaceByName(this List<Space> spaces, string name)
         {
             return spaces.Where(x => x.Name == name).ToList();

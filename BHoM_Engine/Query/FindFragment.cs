@@ -37,10 +37,10 @@ namespace BH.Engine.Base
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns an instance of a BHoM Fragment if it exists on the object")]
-        [Input("iBHoMObject", "A generic IBHoMObject object")]
+        [Description("Returns an instance of a BHoM Fragment if it exists on the object.")]
+        [Input("iBHoMObject", "A generic IBHoMObject object.")]
         [Input("fragmentType", "The type of fragment to be queried and returned. If not specified, the generic type is taken.")]
-        [Output("fragment", "The instance of that Fragment if it exists on the object, null otherwise")]
+        [Output("fragment", "The instance of that Fragment if it exists on the object, null otherwise.")]
         public static T FindFragment<T>(this IBHoMObject iBHoMObject, Type fragmentType = null)
         {
             if (fragmentType == null)

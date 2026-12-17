@@ -50,9 +50,9 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns a collection of Environment Panels that contain duplicates in the given collection")]
-        [Input("panels", "A collection of Environment Panels to search in")]
-        [Output("panels", "A nested collection of Environment Panels that are duplicates")]
+        [Description("Returns a collection of Environment Panels that contain duplicates in the given collection.")]
+        [Input("panels", "A collection of Environment Panels to search in.")]
+        [Output("panels", "A nested collection of Environment Panels that are duplicates.")]
         public static List<List<Panel>> FindDuplicatePanels(this List<Panel> panels)
         {
             List<List<Panel>> duplicates = new List<List<Panel>>();

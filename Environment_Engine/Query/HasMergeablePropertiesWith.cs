@@ -41,19 +41,19 @@ namespace BH.Engine.Environment
 {
     public static partial class Query
     {
-        [Description("Evaluates if the two elements non-geometrical data is equal to the point that they could be merged into one object. Environment Edges have no additional data other than their geometry, so this will always return true")]
-        [Input("element", "An Environment Edge to compare the properties of with an other Environment Edge")]
+        [Description("Evaluates if the two elements non-geometrical data is equal to the point that they could be merged into one object. Environment Edges have no additional data other than their geometry, so this will always return true.")]
+        [Input("element", "An Environment Edge to compare the properties of with an other Environment Edge.")]
         [Input("other", "The Environment Edge to compare with the other Environment Edge.")]
-        [Output("equal", "True if the Objects non-geometrical property is equal to the point that they could be merged into one object")]
+        [Output("equal", "True if the Objects non-geometrical property is equal to the point that they could be merged into one object.")]
         public static bool HasMergeablePropertiesWith(this Edge element, Edge other)
         {
             return true; //Environment Edges have no additional data to be checked so geometric edges can be merged
         }
 
-        [Description("Evaluates if the two elements non-geometrical data is equal to the point that they could be merged into one object")]
-        [Input("element", "An Environment Panel to compare the properties of with an other Environment Panel")]
+        [Description("Evaluates if the two elements non-geometrical data is equal to the point that they could be merged into one object.")]
+        [Input("element", "An Environment Panel to compare the properties of with an other Environment Panel.")]
         [Input("other", "The Environment Panel to compare with the other Environment Panel.")]
-        [Output("equal", "True if the Objects non-geometrical property is equal to the point that they could be merged into one object")]
+        [Output("equal", "True if the Objects non-geometrical property is equal to the point that they could be merged into one object.")]
         public static bool HasMergeablePropertiesWith(this Panel element, Panel other)
         {
             ComparisonConfig cc = new ComparisonConfig()
@@ -73,10 +73,10 @@ namespace BH.Engine.Environment
             return !Diffing.Query.DifferentProperties(element, other, cc)?.Any() ?? true;
         }
 
-        [Description("Evaluates if the two elements non-geometrical data is equal to the point that they could be merged into one object")]
-        [Input("element", "An Environment Opening to compare the properties of with an other Environment Opening")]
+        [Description("Evaluates if the two elements non-geometrical data is equal to the point that they could be merged into one object.")]
+        [Input("element", "An Environment Opening to compare the properties of with an other Environment Opening.")]
         [Input("other", "The Environment Opening to compare with the other Environment Opening.")]
-        [Output("equal", "True if the Objects non-geometrical property is equal to the point that they could be merged into one object")]
+        [Output("equal", "True if the Objects non-geometrical property is equal to the point that they could be merged into one object.")]
         public static bool HasMergeablePropertiesWith(this Opening element, Opening other)
         {
             ComparisonConfig cc = new ComparisonConfig()
@@ -96,10 +96,10 @@ namespace BH.Engine.Environment
             return !Diffing.Query.DifferentProperties(element, other, cc)?.Any() ?? true;
         }
 
-        [Description("Evaluates if the two elements non-geometrical data is equal to the point that they could be merged into one object. Environment Nodes are checked for their ID only")]
-        [Input("element", "An Environment Node to compare the properties of with an other Environment Node")]
-        [Input("other", "The Environment Node to compare with the other Environment Node")]
-        [Output("equal", "True if the Objects non-geometrical property is equal to the point that they could be merged into one object")]
+        [Description("Evaluates if the two elements non-geometrical data is equal to the point that they could be merged into one object. Environment Nodes are checked for their ID only.")]
+        [Input("element", "An Environment Node to compare the properties of with an other Environment Node.")]
+        [Input("other", "The Environment Node to compare with the other Environment Node.")]
+        [Output("equal", "True if the Objects non-geometrical property is equal to the point that they could be merged into one object.")]
         public static bool HasMergeablePropertiesWith(this Node element, Node other)
         {
             if (element == null || other == null)
@@ -108,10 +108,10 @@ namespace BH.Engine.Environment
             return element.ID == other.ID; //If the IDs match, then they can be merged assuming their geometrical placement is the same
         }
 
-        [Description("Evaluates if the two elements non-geometrical data is equal to the point that they could be merged into one object")]
-        [Input("element", "An Environment Space to compare the properties of with an other Environment Space")]
-        [Input("other", "The Environment Space to compare with the other Environment Space")]
-        [Output("equal", "True if the Objects non-geometrical property is equal to the point that they could be merged into one object")]
+        [Description("Evaluates if the two elements non-geometrical data is equal to the point that they could be merged into one object.")]
+        [Input("element", "An Environment Space to compare the properties of with an other Environment Space.")]
+        [Input("other", "The Environment Space to compare with the other Environment Space.")]
+        [Output("equal", "True if the Objects non-geometrical property is equal to the point that they could be merged into one object.")]
         public static bool HasMergeablePropertiesWith(this Space element, Space other)
         {
             ComparisonConfig cc = new ComparisonConfig()

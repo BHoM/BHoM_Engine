@@ -119,9 +119,9 @@ namespace BH.Engine.Serialiser
 
         /*******************************************/
 
-        [Description("Convert a Json string to a collection of objects")]
+        [Description("Convert a Json string to a collection of objects.")]
         [Input("jsonArray", "String representing the objects in a Json Array form.")]
-        [Output("objs", "Objects recovered from the Json string")]
+        [Output("objs", "Objects recovered from the Json string.")]
         public static IEnumerable<object> FromJsonArray(this string jsonArray)
         {
             if (!jsonArray.StartsWith("[") || !jsonArray.EndsWith("]"))

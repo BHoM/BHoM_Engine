@@ -40,10 +40,10 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Sets the panel type based on the provided type")]
-        [Input("panels", "A collection of Environment Panels to set the type of")]
-        [Input("type", "The panel type to assign to the panels")]
-        [Output("panels", "A collection of Environment Panels with their type set")]
+        [Description("Sets the panel type based on the provided type.")]
+        [Input("panels", "A collection of Environment Panels to set the type of.")]
+        [Input("type", "The panel type to assign to the panels.")]
+        [Output("panels", "A collection of Environment Panels with their type set.")]
         public static List<Panel> SetPanelType(this List<Panel> panels, PanelType type)
         {
             List<Panel> clones = new List<Panel>(panels.Select(x => x.DeepClone<Panel>()).ToList());

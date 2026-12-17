@@ -40,9 +40,9 @@ namespace BH.Engine.Physical
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns a collection of Physical Roofs from a list of generic BHoM objects")]
-        [Input("bhomObjects", "A collection of generic BHoM objects")]
-        [Output("roofs", "A collection of Physical Roof objects")]
+        [Description("Returns a collection of Physical Roofs from a list of generic BHoM objects.")]
+        [Input("bhomObjects", "A collection of generic BHoM objects.")]
+        [Output("roofs", "A collection of Physical Roof objects.")]
         public static List<Roof> Roofs(this List<IBHoMObject> bhomObjects)
         {
             bhomObjects = bhomObjects.ObjectsByType(typeof(Roof));

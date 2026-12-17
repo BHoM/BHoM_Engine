@@ -43,9 +43,9 @@ namespace BH.Engine.Facade
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns a simple rectangular geometric representation a frame edge property")]
-        [Input("frameEdgeProp", "FrameEdgeProperty to get total profile width of")]
-        [Output("geo", "Simplified geometric representation of the FrameEdgeProperty")]
+        [Description("Returns a simple rectangular geometric representation a frame edge property.")]
+        [Input("frameEdgeProp", "FrameEdgeProperty to get total profile width of.")]
+        [Output("geo", "Simplified geometric representation of the FrameEdgeProperty.")]
         public static Polyline SimpleGeometry(this FrameEdgeProperty frameEdgeProp)
         {
             if(frameEdgeProp == null)

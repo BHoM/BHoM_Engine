@@ -42,10 +42,10 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns an instance of a given material type from a layer")]
-        [Input("layer", "A Layer object")]
-        [Input("materialType", "The type of material to get from the layer")]
-        [Output("materialProperties", "The instance of that material type if it exists on the object, null otherwise")]
+        [Description("Returns an instance of a given material type from a layer.")]
+        [Input("layer", "A Layer object.")]
+        [Input("materialType", "The type of material to get from the layer.")]
+        [Output("materialProperties", "The instance of that material type if it exists on the object, null otherwise.")]
         public static T FindMaterial<T>(this Layer layer, Type materialType)
         {
             return (T)System.Convert.ChangeType(layer.Material.Properties.Where(x => x.GetType() == materialType).FirstOrDefault(), materialType);

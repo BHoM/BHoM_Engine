@@ -41,7 +41,7 @@ namespace BH.Engine.Spatial
 
         [Description("Gets the void area enclosed by an IProfile. This assumes that the outermost curve(s) are solid. Curves inside a solid region are assumed to be openings, and curves within openings are assumed to be solid, etc. Also, for TaperedProfiles, the average void area is returned.")]
         [Input("profile", "The IProfile to evaluate.")]
-        [Output("area", "The void area enclosed by the solid regions in the profile", typeof(Area))]
+        [Output("area", "The void area enclosed by the solid regions in the profile.", typeof(Area))]
         public static double VoidArea(this IProfile profile)
         {
             if (profile is TaperedProfile)

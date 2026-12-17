@@ -42,10 +42,10 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Gets the top right most point of a panel when looking from within the space to the outside")]
-        [Input("panel", "The Environment Panel to get the top right most point of")]
-        [Input("panelsAsSpace", "A collection of Environment Panels representing a single space")]
-        [Output("TopRightPoint", "The top right most point of the panel")]
+        [Description("Gets the top right most point of a panel when looking from within the space to the outside.")]
+        [Input("panel", "The Environment Panel to get the top right most point of.")]
+        [Input("panelsAsSpace", "A collection of Environment Panels representing a single space.")]
+        [Output("TopRightPoint", "The top right most point of the panel.")]
         public static Point TopRight(this Panel panel, List<Panel> panelsAsSpace)
         {
             if(panel == null)
@@ -63,10 +63,10 @@ namespace BH.Engine.Environment
             return panel.Polyline().TopRight(panelsAsSpace);
         }
 
-        [Description("Gets the top right most point of a polyline when looking from within the space to the outside")]
-        [Input("polyline", "The BHoM Geometry Polyline to get the bottom right most point of")]
-        [Input("panelsAsSpace", "A collection of Environment Panels representing a single space")]
-        [Output("topRightPoint", "The top right most point of the panel")]
+        [Description("Gets the top right most point of a polyline when looking from within the space to the outside.")]
+        [Input("polyline", "The BHoM Geometry Polyline to get the bottom right most point of.")]
+        [Input("panelsAsSpace", "A collection of Environment Panels representing a single space.")]
+        [Output("topRightPoint", "The top right most point of the panel.")]
         public static Point TopRight(this Polyline polyline, List<Panel> panelsAsSpace)
         {
             if(polyline == null)

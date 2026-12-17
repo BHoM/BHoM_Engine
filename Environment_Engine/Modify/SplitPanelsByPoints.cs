@@ -41,9 +41,9 @@ namespace BH.Engine.Environment
         /**** Public Methods - Curves                   ****/
         /***************************************************/
 
-        [Description("Returns a collection of Environment Panels that are split by their edge points ensuring panels which span multiple spaces are split and have adjacencies assigned correctly")]
-        [Input("panels", "A collection of Environment Panels to split")]
-        [Output("panels", "A collection of Environment Panels that have been split")]
+        [Description("Returns a collection of Environment Panels that are split by their edge points ensuring panels which span multiple spaces are split and have adjacencies assigned correctly.")]
+        [Input("panels", "A collection of Environment Panels to split.")]
+        [Output("panels", "A collection of Environment Panels that have been split.")]
         public static List<Panel> SplitPanelsByPoints(this List<Panel> panels)
         {
             List<Panel> rtnElements = new List<Panel>();

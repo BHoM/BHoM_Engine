@@ -35,11 +35,11 @@ namespace BH.Engine.Architecture.Theatron
         /***************************************************/
         /**** Public Methods                            ****/
         /***************************************************/
-        [Description("Create a full stadium TheatronGeometry based on predefined plan types, Cvalue is used to define the TheatronFullProfile")]
-        [Input("planFull", "The theatron plan")]
-        [Input("profile", "The TheatronFullProfile used in defining the plan")]
-        [Input("sParams", "The StadiaParameters")]
-        [Input("pParams", "List of the ProfileParameters")]
+        [Description("Create a full stadium TheatronGeometry based on predefined plan types, Cvalue is used to define the TheatronFullProfile.")]
+        [Input("planFull", "The theatron plan.")]
+        [Input("profile", "The TheatronFullProfile used in defining the plan.")]
+        [Input("sParams", "The StadiaParameters.")]
+        [Input("pParams", "List of the ProfileParameters.")]
         public static TheatronGeometry TheatronGeometry(TheatronPlan planFull, TheatronFullProfile profile, StadiaParameters sParams, List<ProfileParameters> pParams)
         {
             if(planFull == null)
@@ -68,10 +68,10 @@ namespace BH.Engine.Architecture.Theatron
 
         /***************************************************/
 
-        [Description("Create a partial TheatronGeometry based on structural locations and a TheatronFullProfile, Cvalue is not used to define the TheatronFullProfile")]
-        [Input("structuralOrigins", "List of ProfileOrigins to orientate of the structural sections")]
-        [Input("profile", "The TheatronFullProfile")]
-        [Input("pParams", "List of the ProfileParameters")]
+        [Description("Create a partial TheatronGeometry based on structural locations and a TheatronFullProfile, Cvalue is not used to define the TheatronFullProfile.")]
+        [Input("structuralOrigins", "List of ProfileOrigins to orientate of the structural sections.")]
+        [Input("profile", "The TheatronFullProfile.")]
+        [Input("pParams", "List of the ProfileParameters.")]
         public static TheatronGeometry TheatronGeometry(List<ProfileOrigin> structuralOrigins, TheatronFullProfile profile, List<ProfileParameters> pParams)
         {
             if(structuralOrigins == null)
@@ -102,10 +102,10 @@ namespace BH.Engine.Architecture.Theatron
 
         /***************************************************/
 
-        [Description("Create a partial TheatronGeometry based on a partial plan and a profile, Cvalue is used to define the TheatronFullProfile")]
-        [Input("planPart", "The partial TheatronPlan")]
-        [Input("profile", "The TheatronFullProfile")]
-        [Input("pParams", "List of the ProfileParameters")]
+        [Description("Create a partial TheatronGeometry based on a partial plan and a profile, Cvalue is used to define the TheatronFullProfile.")]
+        [Input("planPart", "The partial TheatronPlan.")]
+        [Input("profile", "The TheatronFullProfile.")]
+        [Input("pParams", "List of the ProfileParameters.")]
         public static TheatronGeometry TheatronGeometry(TheatronPlan planPart, TheatronFullProfile profile, List<ProfileParameters> pParams)
         {
             if (planPart == null)

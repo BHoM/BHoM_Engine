@@ -41,9 +41,9 @@ namespace BH.Engine.Environment
         /**** Public Methods - Curves                   ****/
         /***************************************************/
 
-        [Description("Returns a collection of Environment Panels that have been split if any of them overlap each other to ensure no panels overlap")]
-        [Input("panels", "A collection of Environment Panels to split")]
-        [Output("panels", "A collection of Environment Panels that do not overlap")]
+        [Description("Returns a collection of Environment Panels that have been split if any of them overlap each other to ensure no panels overlap.")]
+        [Input("panels", "A collection of Environment Panels to split.")]
+        [Output("panels", "A collection of Environment Panels that do not overlap.")]
         public static List<Panel> SplitPanelsByOverlap(this List<Panel> panels)
         {
             List<Panel> rtnElements = new List<Panel>();

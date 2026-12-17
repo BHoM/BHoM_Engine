@@ -36,10 +36,10 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Removes a collection of Environment Panels from a collection of Environment Panels if they exist within the list")]
-        [Input("panels", "A collection of Environment Panels to modify")]
-        [Input("panelsToRemove", "The collection of Environment Panels to remove")]
-        [Output("panels", "A collection of Environment Panels with the panelsToRemove excluded from the list")]
+        [Description("Removes a collection of Environment Panels from a collection of Environment Panels if they exist within the list.")]
+        [Input("panels", "A collection of Environment Panels to modify.")]
+        [Input("panelsToRemove", "The collection of Environment Panels to remove.")]
+        [Output("panels", "A collection of Environment Panels with the panelsToRemove excluded from the list.")]
         public static List<Panel> RemovePanels(this List<Panel> panels, List<Panel> panelsToRemove)
         {
             List<Panel> clones = new List<Panel>(panels.Select(x => x.DeepClone<Panel>()).ToList());

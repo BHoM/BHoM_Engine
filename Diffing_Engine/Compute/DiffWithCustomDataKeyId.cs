@@ -42,8 +42,8 @@ namespace BH.Engine.Diffing
     public static partial class Compute
     {
         [Description("Computes the Diffing for BHoMObjects based on an Id stored in their CustomData dictionary under a specific Key.")]
-        [Input("pastObjects", "A set of objects coming from a past revision")]
-        [Input("followingObjects", "A set of objects coming from a following Revision")]
+        [Input("pastObjects", "A set of objects coming from a past revision.")]
+        [Input("followingObjects", "A set of objects coming from a following Revision.")]
         [Input("customdataIdKey", "Name of the key where the Id of the objects may be found in the BHoMObjects' CustomData. The diff will be attempted using the Ids found there." +
             "\nE.g. 'Revit_UniqueId' may be used; an id must be stored under object.CustomData['Revit_UniqueId'].")]
         [Input("diffingConfig", "Sets configs such as properties to be ignored in the diffing, or enable/disable property-by-property diffing.")]

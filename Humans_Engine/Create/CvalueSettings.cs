@@ -33,9 +33,9 @@ namespace BH.Engine.Humans.ViewQuality
         /***************************************************/
         /**** Public Methods                            ****/
         /***************************************************/
-        [Description("Define the settings for an CvalueAnalysis")]
-        [Input("ctype", "Method type for finding focal points")]
-        [Input("defaultC", "Default Cvalue assigned to points with no spectators in front")]
+        [Description("Define the settings for an CvalueAnalysis.")]
+        [Input("ctype", "Method type for finding focal points.")]
+        [Input("defaultC", "Default Cvalue assigned to points with no spectators in front.")]
         
         public static CvalueSettings CvalueSettings(CvalueFocalMethodEnum ctype, double defaultC = 0.09)
         {

@@ -36,8 +36,8 @@ namespace BH.Engine.Architecture.Theatron
         /***************************************************/
         /**** Public Methods                            ****/
         /***************************************************/
-        [Description("Create a full profile from one or more ProfileParameters")]
-        [Input("parameters", "List of ProfileParameters")]
+        [Description("Create a full profile from one or more ProfileParameters.")]
+        [Input("parameters", "List of ProfileParameters.")]
         public static TheatronFullProfile TheatronFullProfile(List<ProfileParameters> parameters)
         {
             if(parameters == null)
@@ -58,9 +58,9 @@ namespace BH.Engine.Architecture.Theatron
 
         /***************************************************/
 
-        [Description("Create a full profile from one or more ProfileParameters and a TheatronPlan geometry. The worst case section will be found and used to define the profile geometry")]
-        [Input("parameters", "List of ProfileParameters")]
-        [Input("planGeometry", "A TheatronPlan")]
+        [Description("Create a full profile from one or more ProfileParameters and a TheatronPlan geometry. The worst case section will be found and used to define the profile geometry.")]
+        [Input("parameters", "List of ProfileParameters.")]
+        [Input("planGeometry", "A TheatronPlan.")]
         public static TheatronFullProfile TheatronFullProfile(List<ProfileParameters> parameters, TheatronPlan planGeometry)
         {
             if (parameters == null)
@@ -84,8 +84,8 @@ namespace BH.Engine.Architecture.Theatron
 
         /***************************************************/
 
-        [Description("Create a full profile from one or more ProfileParameters and a focal point and ProfileOrigin")]
-        [Input("parameters", "List of ProfileParameters")]
+        [Description("Create a full profile from one or more ProfileParameters and a focal point and ProfileOrigin.")]
+        [Input("parameters", "List of ProfileParameters.")]
         public static TheatronFullProfile TheatronFullProfile(List<ProfileParameters> parameters, Point focalPoint, ProfileOrigin sectionOrigin)
         {
             if (parameters == null)

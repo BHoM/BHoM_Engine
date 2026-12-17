@@ -38,10 +38,10 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Determine whether a point falls on the left side of a line or not. The left side is defined as the left hand side of the line when standing on the start point and looking at the end point")]
-        [Input("line", "The line to determine directionality")]
-        [Input("check", "The point to check against")]
-        [Output("isLeft", "True if the point is on the left hand side of the line. False if it is on the line or on the right hand side")]
+        [Description("Determine whether a point falls on the left side of a line or not. The left side is defined as the left hand side of the line when standing on the start point and looking at the end point.")]
+        [Input("line", "The line to determine directionality.")]
+        [Input("check", "The point to check against.")]
+        [Output("isLeft", "True if the point is on the left hand side of the line. False if it is on the line or on the right hand side.")]
         public static bool IsLeft(this Line line, Point check)
         {
             if(line == null)

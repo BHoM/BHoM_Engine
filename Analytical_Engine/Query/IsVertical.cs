@@ -41,7 +41,7 @@ namespace BH.Engine.Analytical
 
         [Description("Checks if the IPanel is aligned with any vertical plane.")]
         [Input("panel", "The IPanel to check if it is aligned to any vertical plane.")]
-        [Input("tolerance", "Angle tolerance between the IPanel and any vertical plane", typeof(Angle))]
+        [Input("tolerance", "Angle tolerance between the IPanel and any vertical plane.", typeof(Angle))]
         [Output("bool", "True if the IPanel is aligned with any vertical plane.")]
         public static bool IsVertical<TEdge, TOpening>(this IPanel<TEdge, TOpening> panel, double tolerance = Tolerance.Angle)
             where TEdge : IEdge

@@ -44,7 +44,7 @@ namespace BH.Engine.Spatial
                      " - coplanarity with eachother, by projecting onto the plane of the curve with the biggest area. \n" +
                      " - coplanarity with XYPlane, by rotating the curves to align. \n" +
                      " - curves on the XYPlane, by translating from one controlpoint to the origin. \n" +
-                     "Checks if it's a valid profile; If they're closed, Not zero area, curve curve intersections, selfintersections. ")]
+                     "Checks if it's a valid profile; If they're closed, Not zero area, curve curve intersections, selfintersections.")]
         [Input("centreProfile", "If true, the total centre of area of the provided curves will be aligned with the global origin.")]
         public static FreeFormProfile FreeFormProfile(IEnumerable<ICurve> edges, bool centreProfile = true)
         {

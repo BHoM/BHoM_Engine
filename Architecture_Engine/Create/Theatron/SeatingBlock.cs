@@ -39,13 +39,13 @@ namespace BH.Engine.Architecture.Theatron
         /***************************************************/
         /**** Private Methods                           ****/
         /***************************************************/
-        [Description("Create a SeatignBlock")]
-        [Input("start", "ProfileOrigin defining the start of the block")]
-        [Input("vom", "ProfileOrigin defining the vomitory position of the block")]
-        [Input("end", "ProfileOrigin defining the end of the block")]
-        [Input("t", "SeatingBlockType")]
-        [Input("seatWidth", "Width of seats")]
-        [Input("aisleWidth", "Width of asile at vomitory")]
+        [Description("Create a SeatignBlock.")]
+        [Input("start", "ProfileOrigin defining the start of the block.")]
+        [Input("vom", "ProfileOrigin defining the vomitory position of the block.")]
+        [Input("end", "ProfileOrigin defining the end of the block.")]
+        [Input("t", "SeatingBlockType.")]
+        [Input("seatWidth", "Width of seats.")]
+        [Input("aisleWidth", "Width of asile at vomitory.")]
         public static SeatingBlock SeatingBlock(ProfileOrigin start, ProfileOrigin vom, ProfileOrigin end, SeatingBlockType t, double seatWidth, double aisleWidth)
         {
             if(start == null)

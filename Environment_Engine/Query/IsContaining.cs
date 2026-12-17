@@ -41,10 +41,10 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Defines whether an Environment Panel is contained by at least one group of panels representing spaces")]
-        [Input("panelsAsSpaces", "A nested collection of Environment Panels representing spaces")]
-        [Input("panel", "The Environment Panel to be checked to see if it is contained by the panelsAsSpaces")]
-        [Output("isContaining", "True if the panel is contained by at least one group of panels, false if it is not")]
+        [Description("Defines whether an Environment Panel is contained by at least one group of panels representing spaces.")]
+        [Input("panelsAsSpaces", "A nested collection of Environment Panels representing spaces.")]
+        [Input("panel", "The Environment Panel to be checked to see if it is contained by the panelsAsSpaces.")]
+        [Output("isContaining", "True if the panel is contained by at least one group of panels, false if it is not.")]
         public static bool IsContaining(this List<List<Panel>> panelsAsSpaces, Panel panel)
         {
             foreach (List<Panel> lst in panelsAsSpaces)
@@ -56,20 +56,20 @@ namespace BH.Engine.Environment
             return false;
         }
 
-        [Description("Defines whether an a BHoM Geometry Point is contained within a list of Points")]
-        [Input("pts", "A collection of BHoM Geometry Points")]
-        [Input("pt", "The point being checked to see if it is contained within the list of points")]
-        [Output("isContaining", "True if the point is contained within the list, false if it is not")]
+        [Description("Defines whether an a BHoM Geometry Point is contained within a list of Points.")]
+        [Input("pts", "A collection of BHoM Geometry Points.")]
+        [Input("pt", "The point being checked to see if it is contained within the list of points.")]
+        [Output("isContaining", "True if the point is contained within the list, false if it is not.")]
         public static bool IsContaining(this List<Point> pts, Point pt)
         {
             return (pts.Where(point => Math.Round(point.X, 3) == Math.Round(pt.X, 3) && Math.Round(point.Y, 3) == Math.Round(pt.Y, 3) && Math.Round(point.Z, 3) == Math.Round(pt.Z, 3)).FirstOrDefault() != null);
         }
 
-        [Description("Defines whether an Environment Panel contains a provided point")]
-        [Input("panel", "An Environment Panel to check with")]
-        [Input("pt", "The point being checked to see if it is contained within the bounds of the panel")]
-        [Input("acceptOnEdges", "Decide whether to allow the point to sit on the edge of the panel, default false")]
-        [Output("isContaining", "True if the point is contained within the panel, false if it is not")]
+        [Description("Defines whether an Environment Panel contains a provided point.")]
+        [Input("panel", "An Environment Panel to check with.")]
+        [Input("pt", "The point being checked to see if it is contained within the bounds of the panel.")]
+        [Input("acceptOnEdges", "Decide whether to allow the point to sit on the edge of the panel, default false.")]
+        [Output("isContaining", "True if the point is contained within the panel, false if it is not.")]
         public static bool IsContaining(this Panel panel, Point pt, bool acceptOnEdges = false, double tolerance = BH.oM.Geometry.Tolerance.Distance)
         {
             if (panel == null || pt == null)
@@ -78,11 +78,11 @@ namespace BH.Engine.Environment
             return new List<Panel> { panel }.IsContaining(pt, acceptOnEdges, tolerance);
         }
 
-        [Description("Defines whether a collection of Environment Panels contains a provided point")]
-        [Input("panels", "A collection of Environment Panels to check with")]
-        [Input("point", "The point being checked to see if it is contained within the bounds of the panels")]
-        [Input("acceptOnEdges", "Decide whether to allow the point to sit on the edge of the panel, default false")]
-        [Output("isContaining", "True if the point is contained within the bounds of the panels, false if it is not")]
+        [Description("Defines whether a collection of Environment Panels contains a provided point.")]
+        [Input("panels", "A collection of Environment Panels to check with.")]
+        [Input("point", "The point being checked to see if it is contained within the bounds of the panels.")]
+        [Input("acceptOnEdges", "Decide whether to allow the point to sit on the edge of the panel, default false.")]
+        [Output("isContaining", "True if the point is contained within the bounds of the panels, false if it is not.")]
         public static bool IsContaining(this List<Panel> panels, Point point, bool acceptOnEdges = false, double tolerance = BH.oM.Geometry.Tolerance.Distance)
         {
             if (panels == null)

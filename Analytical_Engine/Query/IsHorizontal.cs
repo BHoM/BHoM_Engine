@@ -41,7 +41,7 @@ namespace BH.Engine.Analytical
 
         [Description("Checks if the IPanel is aligned with the horizontal plane (global XY).")]
         [Input("panel", "The IPanel to check if it is aligned to the horizontal plane (global XY).")]
-        [Input("tolerance", "Angle tolerance between the IPanel and the horizontal plane (global XY)", typeof(Angle))]
+        [Input("tolerance", "Angle tolerance between the IPanel and the horizontal plane (global XY).", typeof(Angle))]
         [Output("bool", "True if the IPanel is aligned with the horizontal plane (global XY).")]
         public static bool IsHorizontal<TEdge, TOpening>(this IPanel<TEdge, TOpening> panel, double tolerance = Tolerance.Angle)
             where TEdge : IEdge

@@ -50,9 +50,9 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns a collection of Environment Panels that are unique by their instance data from their origin context fragment")]
-        [Input("panels", "A collection of Environment Panels to filter")]
-        [Output("panels", "A collection of Environment Panel objects with one per instance")]
+        [Description("Returns a collection of Environment Panels that are unique by their instance data from their origin context fragment.")]
+        [Input("panels", "A collection of Environment Panels to filter.")]
+        [Output("panels", "A collection of Environment Panel objects with one per instance.")]
         public static List<Panel> UniquePanelInstances(this List<Panel> panels)
         {
             List<Panel> returnPanels = new List<Panel>();

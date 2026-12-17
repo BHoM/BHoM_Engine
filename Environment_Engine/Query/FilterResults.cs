@@ -37,28 +37,28 @@ namespace BH.Engine.Environment
 {
     public static partial class Query
     {
-        [Description("Filter a collection of Environment MeshResult objects to those which match the given object ID")]
-        [Input("results", "A collection of Environment MeshResult objects to filter")]
-        [Input("objectID", "The Object ID to filter by")]
-        [Output("filteredResults", "The collection of Environment MeshResults which have the provided object ID")]
+        [Description("Filter a collection of Environment MeshResult objects to those which match the given object ID.")]
+        [Input("results", "A collection of Environment MeshResult objects to filter.")]
+        [Input("objectID", "The Object ID to filter by.")]
+        [Output("filteredResults", "The collection of Environment MeshResults which have the provided object ID.")]
         public static List<MeshResult> FilterResultsByObjectID(this List<MeshResult> results, IComparable objectID)
         {
             return results.Where(x => x.ObjectId == objectID).ToList();
         }
 
-        [Description("Filter a collection of Environment MeshResult objects to those which match the given result case")]
-        [Input("results", "A collection of Environment MeshResult objects to filter")]
-        [Input("resultCase", "The Result Case to filter by")]
-        [Output("filteredResults", "The collection of Environment MeshResults which have the provided result case")]
+        [Description("Filter a collection of Environment MeshResult objects to those which match the given result case.")]
+        [Input("results", "A collection of Environment MeshResult objects to filter.")]
+        [Input("resultCase", "The Result Case to filter by.")]
+        [Output("filteredResults", "The collection of Environment MeshResults which have the provided result case.")]
         public static List<MeshResult> FilterResultsByResultCase(this List<MeshResult> results, IComparable resultCase)
         {
             return results.Where(x => x.ResultCase == resultCase).ToList();
         }
 
-        [Description("Returns a collection of Environment Simulation Results by Profile Result Type")]
-        [Input("results", "A collection of Simulation Results")]
-        [Input("resultType", "The Profile Result Type filter")]
-        [Output("simulationResults", "A collection of filtered simulation results")]
+        [Description("Returns a collection of Environment Simulation Results by Profile Result Type.")]
+        [Input("results", "A collection of Simulation Results.")]
+        [Input("resultType", "The Profile Result Type filter.")]
+        [Output("simulationResults", "A collection of filtered simulation results.")]
         public static List<SimulationResult> FilterResultsByResultType(this List<SimulationResult> results, ProfileResultType resultType)
         {
             List<SimulationResult> resultList = new List<SimulationResult>();
@@ -75,42 +75,42 @@ namespace BH.Engine.Environment
             return resultList;
         }
 
-        [Description("Returns a collection of Environment Simulation Results that match both Simulation Result Type and Profile Result Unit and Profile Result Type")]
-        [Input("results", "A collection of Simulation Results")]
-        [Input("simulationType", "The Simulation Result Type filter")]
-        [Input("unit", "The Profile Result Unit filter")]
-        [Input("resultType", "The Profile Result Type filter")]
-        [Output("simulationResults", "A collection of filtered simulation results")]
+        [Description("Returns a collection of Environment Simulation Results that match both Simulation Result Type and Profile Result Unit and Profile Result Type.")]
+        [Input("results", "A collection of Simulation Results.")]
+        [Input("simulationType", "The Simulation Result Type filter.")]
+        [Input("unit", "The Profile Result Unit filter.")]
+        [Input("resultType", "The Profile Result Type filter.")]
+        [Output("simulationResults", "A collection of filtered simulation results.")]
         public static List<SimulationResult> FilterResultsByTypeUnitResultType(this List<SimulationResult> results, SimulationResultType simulationType, ProfileResultUnit unit, ProfileResultType resultType)
         {
             results = results.FilterResultsByTypeUnit(simulationType, unit);
             return results.FilterResultsByResultType(resultType);
         }
 
-        [Description("Returns a collection of Environment Simulation Results by Simulation Result Type")]
-        [Input("results", "A collection of Simulation Results")]
-        [Input("type", "The Simulation Result Type filter")]
-        [Output("simulationResults", "A collection of filtered simulation results")]
+        [Description("Returns a collection of Environment Simulation Results by Simulation Result Type.")]
+        [Input("results", "A collection of Simulation Results.")]
+        [Input("type", "The Simulation Result Type filter.")]
+        [Output("simulationResults", "A collection of filtered simulation results.")]
         public static List<SimulationResult> FilterResultsByType(this List<SimulationResult> results, SimulationResultType type)
         {
             return results.Where(x => x.SimulationResultType == type).ToList();
         }
 
-        [Description("Returns a collection of Environment Simulation Results that match both Simulation Result Type and Profile Result Unit")]
-        [Input("results", "A collection of Simulation Results")]
-        [Input("simulationType", "The Simulation Result Type filter")]
-        [Input("unit", "The Profile Result Unit filter")]
-        [Output("simulationResults", "A collection of filtered simulation results")]
+        [Description("Returns a collection of Environment Simulation Results that match both Simulation Result Type and Profile Result Unit.")]
+        [Input("results", "A collection of Simulation Results.")]
+        [Input("simulationType", "The Simulation Result Type filter.")]
+        [Input("unit", "The Profile Result Unit filter.")]
+        [Output("simulationResults", "A collection of filtered simulation results.")]
         public static List<SimulationResult> FilterResultsByTypeUnit(this List<SimulationResult> results, SimulationResultType simulationType, ProfileResultUnit unit)
         {
             results = results.FilterResultsByType(simulationType);
             return results.FilterResultsByUnit(unit);
         }
 
-        [Description("Returns a collection of Environment Simulation Results by Profile Result Unit")]
-        [Input("results", "A collection of Simulation Results")]
-        [Input("unit", "The Profile Result Unit filter")]
-        [Output("simulationResults", "A collection of filtered simulation results")]
+        [Description("Returns a collection of Environment Simulation Results by Profile Result Unit.")]
+        [Input("results", "A collection of Simulation Results.")]
+        [Input("unit", "The Profile Result Unit filter.")]
+        [Output("simulationResults", "A collection of filtered simulation results.")]
         public static List<SimulationResult> FilterResultsByUnit(this List<SimulationResult> results, ProfileResultUnit unit)
         {
             List<SimulationResult> resultList = new List<SimulationResult>();

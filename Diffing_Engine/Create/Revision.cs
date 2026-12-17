@@ -36,8 +36,8 @@ namespace BH.Engine.Diffing
     {
         /***************************************************/
 
-        [Description("Creates new Stream Revision")]
-        [Input("objects", "Objects to be included in the Stream Revision")]
+        [Description("Creates new Stream Revision.")]
+        [Input("objects", "Objects to be included in the Stream Revision.")]
         [Input("streamId", "Input either: a Guid of an existing stream; a previous Revision from which to extract the StreamId; or a StreamPointer object.")]
         [Input("revisionName", "Name of the Revision.")]
         [Input("comment", "Any comment to be added for this Revision. Much like git commit comment.")]

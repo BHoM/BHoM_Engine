@@ -40,9 +40,9 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Removes panels which overlap each other")]
-        [Input("panels", "A collection of Environment Panels")]
-        [Output("panels", "A collection of Environment Panels with no overlaps")]
+        [Description("Removes panels which overlap each other.")]
+        [Input("panels", "A collection of Environment Panels.")]
+        [Output("panels", "A collection of Environment Panels with no overlaps.")]
         public static List<Panel> CullOverlaps(this List<Panel> panels)
         {
             List<Panel> ori = new List<Panel>(panels);

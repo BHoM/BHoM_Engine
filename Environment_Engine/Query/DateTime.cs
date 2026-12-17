@@ -42,9 +42,9 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns the date time object from a Space Time")]
-        [Input("spaceTime", "A space time object defining a point in space and time")]
-        [Output("dateTime", "A C# DateTime object with the values from the SpaceTime object")]
+        [Description("Returns the date time object from a Space Time.")]
+        [Input("spaceTime", "A space time object defining a point in space and time.")]
+        [Output("dateTime", "A C# DateTime object with the values from the SpaceTime object.")]
         public static DateTime DateTime(this SpaceTime spaceTime)
         {
             if(spaceTime == null)
@@ -56,9 +56,9 @@ namespace BH.Engine.Environment
             return spaceTime.Time.DateTime();
         }
 
-        [Description("Returns the date time object from a Time object")]
-        [Input("time", "A Time object defining a point time for Environmental Analysis")]
-        [Output("dateTime", "A C# DateTime object with the values from the Time object")]
+        [Description("Returns the date time object from a Time object.")]
+        [Input("time", "A Time object defining a point time for Environmental Analysis.")]
+        [Output("dateTime", "A C# DateTime object with the values from the Time object.")]
         public static DateTime DateTime(this Time time)
         {
             if(time == null)

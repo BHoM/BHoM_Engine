@@ -41,10 +41,10 @@ namespace BH.Engine.Environment
         /**** Public Methods - Curves                   ****/
         /***************************************************/
 
-        [Description("Returns a collection of Environment Panels that are split by a collection of provided cutting lines")]
-        [Input("panel", "An Environment Panel to split")]
-        [Input("cuttingLines", "A collection of BHoM Geometry Lines to split the panels by")]
-        [Output("panels", "A collection of Environment Panels that have been split")]
+        [Description("Returns a collection of Environment Panels that are split by a collection of provided cutting lines.")]
+        [Input("panel", "An Environment Panel to split.")]
+        [Input("cuttingLines", "A collection of BHoM Geometry Lines to split the panels by.")]
+        [Output("panels", "A collection of Environment Panels that have been split.")]
         public static List<Panel> Split(this Panel panel, List<Line> cuttingLines)
         {
             Panel clone = panel.DeepClone<Panel>();
@@ -86,10 +86,10 @@ namespace BH.Engine.Environment
             return splitElements;
         }
 
-        [Description("Returns a collection of Environment Panels that are split")]
-        [Input("panel", "An Environment Panel to split")]
-        [Input("cuttingPanel", "An Environment Panel to split the first panel by")]
-        [Output("panels", "A collection of Environment Panels that have been split")]
+        [Description("Returns a collection of Environment Panels that are split.")]
+        [Input("panel", "An Environment Panel to split.")]
+        [Input("cuttingPanel", "An Environment Panel to split the first panel by.")]
+        [Output("panels", "A collection of Environment Panels that have been split.")]
         public static List<Panel> Split(this Panel panel, Panel cuttingPanel)
         {
             Panel clone = panel.DeepClone<Panel>();
@@ -125,9 +125,9 @@ namespace BH.Engine.Environment
             return splitElements;
         }
 
-        [Description("Returns a collection of Environment Panels that are split by their overlapping elements")]
-        [Input("panels", "A collection of Environment Panels to split")]
-        [Output("panels", "A collection of Environment Panels that have been split")]
+        [Description("Returns a collection of Environment Panels that are split by their overlapping elements.")]
+        [Input("panels", "A collection of Environment Panels to split.")]
+        [Output("panels", "A collection of Environment Panels that have been split.")]
         public static List<Panel> Split(this List<Panel> panels)
         {
             //Go through all building elements and compare to see if any should be split into smaller building elements

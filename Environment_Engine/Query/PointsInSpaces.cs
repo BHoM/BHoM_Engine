@@ -39,9 +39,9 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns a collection of BHoM Geometry Points that are in each space")]
-        [Input("panelsAsSpaces", "The nested collection of Environment Panels that represent the spaces to points in")]
-        [Output("spacePoints", "A collection of points in each space")]
+        [Description("Returns a collection of BHoM Geometry Points that are in each space.")]
+        [Input("panelsAsSpaces", "The nested collection of Environment Panels that represent the spaces to points in.")]
+        [Output("spacePoints", "A collection of points in each space.")]
         public static List<Point> PointsInSpaces(this List<List<Panel>> panelsAsSpaces)
         {
             List<Point> spacePnts = new List<Point>();

@@ -38,11 +38,11 @@ namespace BH.Engine.Architecture
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Assign new geometry to an Architecture Room. If either geometry is null then original geometry is used")]
-        [Input("room", "An Architecture Room to set the geometry of")]
-        [Input("locationPoint", "A BHoM Geometry Point defining the location of the room, default null")]
-        [Input("perimeterCurve", "A BHoM Geometry ICurve defining the perimeter of the room, default null")]
-        [Output("room", "An Architecture Room with an updated geometry")]
+        [Description("Assign new geometry to an Architecture Room. If either geometry is null then original geometry is used.")]
+        [Input("room", "An Architecture Room to set the geometry of.")]
+        [Input("locationPoint", "A BHoM Geometry Point defining the location of the room, default null.")]
+        [Input("perimeterCurve", "A BHoM Geometry ICurve defining the perimeter of the room, default null.")]
+        [Output("room", "An Architecture Room with an updated geometry.")]
         public static Room SetGeometry(this Room room, Point locationPoint = null, ICurve perimeterCurve = null)
         {
             if (room == null)

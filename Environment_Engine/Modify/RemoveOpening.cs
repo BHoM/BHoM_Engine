@@ -33,9 +33,9 @@ namespace BH.Engine.Environment
 {
     public static partial class Modify
     {
-        [Description("Remove all openings from the provided panels")]
-        [Input("panels", "The Environment Panels to have their openings removed")]
-        [Output("panels", "A collection of Environment Panels with no openings")]
+        [Description("Remove all openings from the provided panels.")]
+        [Input("panels", "The Environment Panels to have their openings removed.")]
+        [Output("panels", "A collection of Environment Panels with no openings.")]
         public static List<Panel> RemoveOpening(this List<Panel> panels)
         {
             List<Panel> rtnPanels = new List<Panel>();

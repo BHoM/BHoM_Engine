@@ -37,8 +37,8 @@ namespace BH.Engine.Data
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Gets all table rows. Values returned as CustomObjects")]
-        [Input("table", "The table to extract values from")]
+        [Description("Gets all table rows. Values returned as CustomObjects.")]
+        [Input("table", "The table to extract values from.")]
         [Output("Data", "All data in the table as CustomObjects.")]
         public static List<CustomObject> Values(this Table table)
         {

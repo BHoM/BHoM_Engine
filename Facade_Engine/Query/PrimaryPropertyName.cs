@@ -45,9 +45,9 @@ namespace BH.Engine.Facade
         /**** Public Methods - Interfaces               ****/
         /***************************************************/
 
-        [Description("Returns the name of an elements primary defining construction property")]
-        [Input("elem", "IElement2d to get construction property name for")]
-        [Output("propName", "The name of the element's construction property")]
+        [Description("Returns the name of an elements primary defining construction property.")]
+        [Input("elem", "IElement2d to get construction property name for.")]
+        [Output("propName", "The name of the element's construction property.")]
         public static string IPrimaryPropertyName(this IElement2D elem)
         {
             if (elem == null)
@@ -56,9 +56,9 @@ namespace BH.Engine.Facade
             return PrimaryPropertyName(elem as dynamic);
         }
 
-        [Description("Returns the name of an elements primary defining property")]
-        [Input("elem", "IElement1d to get construction property name for")]
-        [Output("propName", "The name of the element's construction property")]
+        [Description("Returns the name of an elements primary defining property.")]
+        [Input("elem", "IElement1d to get construction property name for.")]
+        [Output("propName", "The name of the element's construction property.")]
         public static string IPrimaryPropertyName(this IElement1D elem)
         {
             if (elem == null)
@@ -72,9 +72,9 @@ namespace BH.Engine.Facade
         /**** Private Methods                           ****/
         /***************************************************/
 
-        [Description("Returns the name of a frameEdge's primary defining property")]
-        [Input("frameEdge", "FrameEdges to get primary property name for")]
-        [Output("propName", "The name of the element's construction property")]
+        [Description("Returns the name of a frameEdge's primary defining property.")]
+        [Input("frameEdge", "FrameEdges to get primary property name for.")]
+        [Output("propName", "The name of the element's construction property.")]
         public static string PrimaryPropertyName(this FrameEdge frameEdge)
         {
             if (frameEdge == null || frameEdge.FrameEdgeProperty == null)
@@ -83,9 +83,9 @@ namespace BH.Engine.Facade
             return frameEdge.FrameEdgeProperty.Name;
         }
 
-        [Description("Returns the name of a frameEdge's primary defining property")]
-        [Input("edge", "edge to get primary property name for")]
-        [Output("propName", "The name of the element's construction property")]
+        [Description("Returns the name of a frameEdge's primary defining property.")]
+        [Input("edge", "edge to get primary property name for.")]
+        [Output("propName", "The name of the element's construction property.")]
         public static string PrimaryPropertyName(this IEdge edge)
         {
             if (edge == null)
@@ -94,9 +94,9 @@ namespace BH.Engine.Facade
             return edge.Name;
         }
 
-        [Description("Returns the name of a panel's construction property")]
-        [Input("panel", "Panel to get construction property name for")]
-        [Output("propName", "The name of the element's construction property")]
+        [Description("Returns the name of a panel's construction property.")]
+        [Input("panel", "Panel to get construction property name for.")]
+        [Output("propName", "The name of the element's construction property.")]
         public static string PrimaryPropertyName(this Panel panel)
         {
             if (panel == null || panel.Construction == null)
@@ -105,9 +105,9 @@ namespace BH.Engine.Facade
             return panel.Construction.Name;
         }
 
-        [Description("Returns the name of an opening's construction property")]
-        [Input("opening", "Opening to get construction property name for")]
-        [Output("propName", "The name of the element's construction property")]
+        [Description("Returns the name of an opening's construction property.")]
+        [Input("opening", "Opening to get construction property name for.")]
+        [Output("propName", "The name of the element's construction property.")]
         public static string PrimaryPropertyName(this Opening opening)
         {
             if (opening == null || opening.OpeningConstruction == null)

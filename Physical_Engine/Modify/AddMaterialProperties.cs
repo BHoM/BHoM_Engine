@@ -35,9 +35,9 @@ namespace BH.Engine.Physical
 {
     public static partial class Modify
     {
-        [Description("Assign a new set of material properties to a material")]
-        [Input("material", "A material to add properties to")]
-        [Input("newProperties", "The properties to add to the material")]
+        [Description("Assign a new set of material properties to a material.")]
+        [Input("material", "A material to add properties to.")]
+        [Input("newProperties", "The properties to add to the material.")]
         [Output("The updated Material")]
         public static Material AddMaterialProperties(this Material material, IMaterialProperties newProperties)
         {

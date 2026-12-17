@@ -43,8 +43,8 @@ namespace BH.Engine.Diffing
         // ----------------------------------------------- //
 
         [Description("Returns a Delta object with the Diff between the two input Revisions, also called `Diff-based Delta`.")]
-        [Input("pastRevision", "A previous Revision")]
-        [Input("currentRevision", "A new Revision")]
+        [Input("pastRevision", "A previous Revision.")]
+        [Input("currentRevision", "A new Revision.")]
         [Input("diffingConfig", "Sets configs such as properties to be ignored in the diffing, or enable/disable property-by-property diffing.\nBy default it takes the DiffingConfig property of the Revision. This input can be used to override it.")]
         public static Delta Delta(Revision pastRevision, Revision currentRevision, DiffingConfig diffingConfig = null, string comment = null)
         {
@@ -70,7 +70,7 @@ namespace BH.Engine.Diffing
         // ----------------------------------------------- //
 
         [Description("Returns a Delta object containing all the objects of the input Revision, also called `Revision-Based Delta`.")]
-        [Input("revision", "A new Revision")]
+        [Input("revision", "A new Revision.")]
         [Input("diffingConfig", "Sets configs such as properties to be ignored in the diffing, or enable/disable property-by-property diffing.\nBy default it takes the DiffingConfig property of the Revision. This input can be used to override it.")]
         public static Delta Delta(Revision revision, DiffingConfig diffingConfig = null, string comment = null)
         {

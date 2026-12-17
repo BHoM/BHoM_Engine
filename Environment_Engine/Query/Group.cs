@@ -40,18 +40,18 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Groups a collection of Environment Panels by their panel type")]
-        [Input("panels", "A collection of Environment Panels")]
-        [MultiOutput(0, "undefined", "A collection of Environment Panels that match the type: Undefined")]
-        [MultiOutput(1, "air", "A collection of Environment Panels that match the type: Air")]
-        [MultiOutput(2, "ceiling", "A collection of Environment Panels that match the type: Ceiling")]
-        [MultiOutput(3, "curtainWall", "A collection of Environment Panels that match the type: CurtainWall")]
-        [MultiOutput(4, "floor", "A collection of Environment Panels that match the type: Floor, FloorExposed, FloorInternal, FloorRaised or SlabOnGrade")]
-        [MultiOutput(5, "roof", "A collection of Environment Panels that match the type: Roof")]
-        [MultiOutput(6, "shade", "A collection of Environment Panels that match the type: Shade")]
-        [MultiOutput(7, "solarPanel", "A collection of Environment Panels that match the type: SolarPanel")]
-        [MultiOutput(8, "undergroundPanel", "A collection of Environment Panels that match the type: UndergroundCeiling, UndergroundSlab or UndergroundWall")]
-        [MultiOutput(9, "wall", "A collection of Environment Panels that match the type: Wall, WallExternal or WallInternal")]
+        [Description("Groups a collection of Environment Panels by their panel type.")]
+        [Input("panels", "A collection of Environment Panels.")]
+        [MultiOutput(0, "undefined", "A collection of Environment Panels that match the type: Undefined.")]
+        [MultiOutput(1, "air", "A collection of Environment Panels that match the type: Air.")]
+        [MultiOutput(2, "ceiling", "A collection of Environment Panels that match the type: Ceiling.")]
+        [MultiOutput(3, "curtainWall", "A collection of Environment Panels that match the type: CurtainWall.")]
+        [MultiOutput(4, "floor", "A collection of Environment Panels that match the type: Floor, FloorExposed, FloorInternal, FloorRaised or SlabOnGrade.")]
+        [MultiOutput(5, "roof", "A collection of Environment Panels that match the type: Roof.")]
+        [MultiOutput(6, "shade", "A collection of Environment Panels that match the type: Shade.")]
+        [MultiOutput(7, "solarPanel", "A collection of Environment Panels that match the type: SolarPanel.")]
+        [MultiOutput(8, "undergroundPanel", "A collection of Environment Panels that match the type: UndergroundCeiling, UndergroundSlab or UndergroundWall.")]
+        [MultiOutput(9, "wall", "A collection of Environment Panels that match the type: Wall, WallExternal or WallInternal.")]
         public static Output<List<Panel>, List<Panel>, List<Panel>, List<Panel>, List<Panel>, List<Panel>, List<Panel>, List<Panel>, List<Panel>, List<Panel>> Group(this List<Panel> panels)
         {
             List<Panel> undefined = panels.Where(x => x.Type == PanelType.Undefined).ToList();
@@ -80,18 +80,18 @@ namespace BH.Engine.Environment
             };
         }
 
-        [Description("Groups a collection of Openings by their opening type")]
-        [Input("openings", "A collection of Openings")]
-        [MultiOutput(0, "undefined", "A collection of Openings that match the type: Undefined")]
-        [MultiOutput(1, "curtainWall", "A collection of Openings that match the type: CurtainWall")]
-        [MultiOutput(2, "door", "A collection of Openings that match the type: Door")]
-        [MultiOutput(3, "frame", "A collection of Openings that match the type: Frame")]
-        [MultiOutput(4, "glazing", "A collection of Openings that match the type: Glazing")]
-        [MultiOutput(5, "hole", "A collection of Openings that match the type: Hole")]
-        [MultiOutput(6, "openingWithFrame", "A collection of Openings that match the type: RooflightWithFrame or WindowWithFrame")]
-        [MultiOutput(7, "rooflight", "A collection of Openings that match the type: Rooflight")]
-        [MultiOutput(8, "window", "A collection of Openings that match the type: Window")]
-        [MultiOutput(9, "vehicleDoor", "A collection of Openings that match the type: VehicleDoor")]
+        [Description("Groups a collection of Openings by their opening type.")]
+        [Input("openings", "A collection of Openings.")]
+        [MultiOutput(0, "undefined", "A collection of Openings that match the type: Undefined.")]
+        [MultiOutput(1, "curtainWall", "A collection of Openings that match the type: CurtainWall.")]
+        [MultiOutput(2, "door", "A collection of Openings that match the type: Door.")]
+        [MultiOutput(3, "frame", "A collection of Openings that match the type: Frame.")]
+        [MultiOutput(4, "glazing", "A collection of Openings that match the type: Glazing.")]
+        [MultiOutput(5, "hole", "A collection of Openings that match the type: Hole.")]
+        [MultiOutput(6, "openingWithFrame", "A collection of Openings that match the type: RooflightWithFrame or WindowWithFrame.")]
+        [MultiOutput(7, "rooflight", "A collection of Openings that match the type: Rooflight.")]
+        [MultiOutput(8, "window", "A collection of Openings that match the type: Window.")]
+        [MultiOutput(9, "vehicleDoor", "A collection of Openings that match the type: VehicleDoor.")]
         public static Output<List<Opening>, List<Opening>, List<Opening>, List<Opening>, List<Opening>, List<Opening>, List<Opening>, List<Opening>, List<Opening>, List<Opening>> Group(this List<Opening> openings)
         {
             List<Opening> undefined = openings.Where(x => x.Type == OpeningType.Undefined).ToList();

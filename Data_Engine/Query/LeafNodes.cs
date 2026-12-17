@@ -34,9 +34,9 @@ namespace BH.Engine.Data
         /***************************************************/
         /****           Public Methods                  ****/
         /***************************************************/
-        [Description("Extracts a list of leaf nodes from a graph, leaf nodes have no neighbours deeper in the graph")]
-        [Input("graph", "The graph to extract the leaf nodes from")]
-        [Input("startNode", "The graph node used to determine depth in the graph of all nodes")]
+        [Description("Extracts a list of leaf nodes from a graph, leaf nodes have no neighbours deeper in the graph.")]
+        [Input("graph", "The graph to extract the leaf nodes from.")]
+        [Input("startNode", "The graph node used to determine depth in the graph of all nodes.")]
         public static List<GraphNode<T>> LeafNodes<T>(this Graph<T> graph, GraphNode<T> startNode)
         {
             List<GraphNode<T>> leafnodes = new List<GraphNode<T>>();

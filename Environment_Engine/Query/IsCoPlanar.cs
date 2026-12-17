@@ -39,10 +39,10 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Determines whether the two Environment Panels are co-planar")]
-        [Input("panel", "An Environment Panel")]
-        [Input("panelToCompare", "An Environment Panel to compare against")]
-        [Output("isCoPlanar", "True if the two panels are co-planar, false otherwise")]
+        [Description("Determines whether the two Environment Panels are co-planar.")]
+        [Input("panel", "An Environment Panel.")]
+        [Input("panelToCompare", "An Environment Panel to compare against.")]
+        [Output("isCoPlanar", "True if the two panels are co-planar, false otherwise.")]
         public static bool IsCoPlanar(this Panel panel, Panel panelToCompare)
         {
             if(panel == null || panelToCompare == null)

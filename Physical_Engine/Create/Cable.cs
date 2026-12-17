@@ -35,11 +35,11 @@ namespace BH.Engine.Physical
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Creates a physical Cable element. To generate elements compatible with structural packages, have a look at the Bar class")]
-        [Input("location", "The centre line geometry of the Cable")]
-        [Input("property", "The property of the cable, containing its profile, orientation and materiality")]
-        [Input("name", "The name of the cable, default empty string")]
-        [Output("Cable", "The created physical Cable")]
+        [Description("Creates a physical Cable element. To generate elements compatible with structural packages, have a look at the Bar class.")]
+        [Input("location", "The centre line geometry of the Cable.")]
+        [Input("property", "The property of the cable, containing its profile, orientation and materiality.")]
+        [Input("name", "The name of the cable, default empty string.")]
+        [Output("Cable", "The created physical Cable.")]
         public static Cable Cable(ICurve location, IFramingElementProperty property, string name = "")
         {
             return new Cable { Location = location, Property = property, Name = name };

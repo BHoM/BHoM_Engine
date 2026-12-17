@@ -36,7 +36,7 @@ namespace BH.Engine.Verification
         [Description("Creates a property value condition with comparison requirement set to 'greater than'. If the property under given name is not found, other sources are also searched:" +
                      "\n- CustomData for key matching the input name (only for IBHoMObjects)" +
                      "\n- Fragment with type name matching the input name (only for IBHoMObjects)" +
-                     "\n- Parameterless extension method with name matching the input name")]
+                     "\n- Parameterless extension method with name matching the input name.")]
         [Input("propertyName", "Name of the property (or CustomData key or Fragment type name or extension method name) to extract the value from.")]
         [Input("referenceValue", "Value to compare the extracted value against.")]
         [Input("tolerance", "Tolerance value to be applied in comparison.")]

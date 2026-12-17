@@ -33,10 +33,10 @@ namespace BH.Engine.Environment
 {
     public static partial class Modify
     {
-        [Description("Remove all openings which match the given name from a collection of panels")]
-        [Input("panels", "The Environment Panels to have openings filtered")]
-        [Input("openingName", "The name of the opening to be removed from the panels")]
-        [Output("panels", "A collection of Environment Panels with the named opening removed")]
+        [Description("Remove all openings which match the given name from a collection of panels.")]
+        [Input("panels", "The Environment Panels to have openings filtered.")]
+        [Input("openingName", "The name of the opening to be removed from the panels.")]
+        [Output("panels", "A collection of Environment Panels with the named opening removed.")]
         public static List<Panel> RemoveOpeningsByName(this List<Panel> panels, string openingName)
         {
             List<Panel> rtnPanels = new List<Panel>();

@@ -35,10 +35,10 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns the cardinal orientation of a given angle, where that angle is related to north at 0 radians")]
-        [Input("angleFromNorth", "The angle to north in radians (+Ve is interpreted as clockwise from north at 0.0 radians)")]
-        [Input("directions", "The number of cardinal directions into which angles shall be binned (This value should be one of 4, 8, 16 or 32, and is centred about \"north\")")]
-        [Output("cardinality", "The cardinal direction the angle represents")]
+        [Description("Returns the cardinal orientation of a given angle, where that angle is related to north at 0 radians.")]
+        [Input("angleFromNorth", "The angle to north in radians (+Ve is interpreted as clockwise from north at 0.0 radians).")]
+        [Input("directions", "The number of cardinal directions into which angles shall be binned (This value should be one of 4, 8, 16 or 32, and is centred about \"north\").")]
+        [Output("cardinality", "The cardinal direction the angle represents.")]
         public static string Cardinality(double angleFromNorth, int directions = 8)
         {
             if (angleFromNorth > Math.PI * 2 || angleFromNorth < -Math.PI * 2)

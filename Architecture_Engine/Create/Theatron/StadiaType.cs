@@ -34,7 +34,7 @@ namespace BH.Engine.Architecture.Theatron
         /**** Public Methods                            ****/
         /***************************************************/
         [Description("Create an enumerator for predfined stadia types.")]
-        [Input("typeNum", "0 = EightArc, 1 = Orthogonal, 2 = NoCorners, 3 = Circular, 4 = FourArc, 5 = Oblong, 6 = undefined")]
+        [Input("typeNum", "0 = EightArc, 1 = Orthogonal, 2 = NoCorners, 3 = Circular, 4 = FourArc, 5 = Oblong, 6 = undefined.")]
         public static StadiaType StadiaTypeEnum(int typeNum)
         {
             var enumCount = StadiaType.GetNames(typeof(StadiaType)).Length;

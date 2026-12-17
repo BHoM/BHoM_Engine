@@ -35,11 +35,11 @@ namespace BH.Engine.Physical
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Creates a physical Beam element. To generate elements compatible with structural packages, have a look at the Bar class")]
-        [Input("location", "The centre line geometry of the beam")]
-        [Input("property", "The property of the beam, containing its profile, orientation and materiality")]
-        [Input("name", "The name of the beam, default empty string")]
-        [Output("Beam", "The created physical beam")]
+        [Description("Creates a physical Beam element. To generate elements compatible with structural packages, have a look at the Bar class.")]
+        [Input("location", "The centre line geometry of the beam.")]
+        [Input("property", "The property of the beam, containing its profile, orientation and materiality.")]
+        [Input("name", "The name of the beam, default empty string.")]
+        [Output("Beam", "The created physical beam.")]
         public static Beam Beam(ICurve location, IFramingElementProperty property, string name = "")
         {
             return new Beam { Location = location, Property = property, Name = name };

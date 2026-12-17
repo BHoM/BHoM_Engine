@@ -38,9 +38,9 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Copies a Panel into a new object")]
-        [Input("panel", "An Environment Panel to copy from")]
-        [Output("panel", "The copied Environment Panel")]
+        [Description("Copies a Panel into a new object.")]
+        [Input("panel", "An Environment Panel to copy from.")]
+        [Output("panel", "The copied Environment Panel.")]
         public static Panel Copy(this Panel panel)
         {
             if(panel == null)

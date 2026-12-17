@@ -46,7 +46,7 @@ namespace BH.Engine.Facade
         [InputFromProperty("externalEdges")]
         [InputFromProperty("openings")]
         [InputFromProperty("construction")]
-        [Input("panelType", "The type of Panel this is, eg an external wall or spandrel panel." )]
+        [Input("panelType", "The type of Panel this is, eg an external wall or spandrel panel.")]
         [Input("name", "The name of the created Panel.")]
         [Output("panel", "The created Panel.")]
         public static Panel Panel(List<FrameEdge> externalEdges, List<Opening> openings = null, IConstruction construction = null, PanelType panelType = PanelType.Undefined, string name = "")

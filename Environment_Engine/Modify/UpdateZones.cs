@@ -37,7 +37,7 @@ namespace BH.Engine.Environment
         [Description("Updates the zones in a space by replacing or adding to the old zones with a list of new zones.")]
         [Input("space", "The space to update with the zones of.")]
         [Input("zones", "A list of zones to add to the space.")]
-        [Input("replace", "If set to true then any already existing zones will be replaced. If false the new zones will be added to the existing zones. Default false")]
+        [Input("replace", "If set to true then any already existing zones will be replaced. If false the new zones will be added to the existing zones. Default false.")]
         [Output("space", "Space with the updated zones.")]
         public static Space UpdateZones(this Space space, List<string> zones, bool replace = false)
         {

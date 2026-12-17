@@ -36,10 +36,10 @@ namespace BH.Engine.Environment
         /****          Public Methods                   ****/
         /***************************************************/
 
-        [Description("Compute the occupancy from the square meters per person and floor area of the space")]
-        [Input("metersSquaredPerPerson", "The meters squared per person from building code")]
-        [Input("area", "The floor area (in square meters) of the space")]
-        [Output("occupancy", "The calculated occupancy for the space")]
+        [Description("Compute the occupancy from the square meters per person and floor area of the space.")]
+        [Input("metersSquaredPerPerson", "The meters squared per person from building code.")]
+        [Input("area", "The floor area (in square meters) of the space.")]
+        [Output("occupancy", "The calculated occupancy for the space.")]
         public static double Occupancy(double metersSquaredPerPerson, double area)
         {
             return (area / metersSquaredPerPerson);

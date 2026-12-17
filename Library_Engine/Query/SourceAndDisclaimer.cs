@@ -38,7 +38,7 @@ namespace BH.Engine.Library
         /***************************************************/
 
         [Description("Extracts the source information, if available, from a library and returns a compiled version of the source information and a general disclaimer the dataset.")]
-        [Input("libraryName", "The name of the Dataset(s) to extract source information from")]
+        [Input("libraryName", "The name of the Dataset(s) to extract source information from.")]
         [Output("source", "Text representation of the source and general disclaimer of the data.")]
         public static string SourceAndDisclaimer(string libraryName)
         {

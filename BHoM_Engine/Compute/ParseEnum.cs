@@ -37,8 +37,8 @@ namespace BH.Engine.Base
         /**** Public Methods                    ****/
         /*******************************************/
 
-        [Description("Converts a string into its corresponding enum of type T")]
-        [Input("value", "String representation of the enum to be created")]
+        [Description("Converts a string into its corresponding enum of type T.")]
+        [Input("value", "String representation of the enum to be created.")]
         [Output("Enum of type T with a value matching the input string")]
         public static T ParseEnum<T>(string value)
         {
@@ -51,9 +51,9 @@ namespace BH.Engine.Base
 
         /*******************************************/
 
-        [Description("Converts a string into its corresponding enum of type enumType")]
-        [Input("enumType", "Type of enum to be created")]
-        [Input("value", "String representation of the enum to be created")]
+        [Description("Converts a string into its corresponding enum of type enumType.")]
+        [Input("enumType", "Type of enum to be created.")]
+        [Input("value", "String representation of the enum to be created.")]
         [Input("ignoreCase", "Define whether the case of the input string is important. Defaults to false, signifying the string must match the enum value exactly with correct capitalisation.")]
         [Output("Enum of type enumType with a value matching the input string")]
         public static object ParseEnum(Type enumType, string value, bool ignoreCase = false)

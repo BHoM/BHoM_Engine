@@ -42,9 +42,9 @@ namespace BH.Engine.Facade
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns total depth of a frame edge property")]
-        [Input("frameEdgeProp", "FrameEdgeProperty to get total profile width of")]
-        [Output("depth", "Total depth of FrameEdgeProperty")]
+        [Description("Returns total depth of a frame edge property.")]
+        [Input("frameEdgeProp", "FrameEdgeProperty to get total profile width of.")]
+        [Output("depth", "Total depth of FrameEdgeProperty.")]
         public static double Depth(this FrameEdgeProperty frameEdgeProp)
         {
             if(frameEdgeProp == null)

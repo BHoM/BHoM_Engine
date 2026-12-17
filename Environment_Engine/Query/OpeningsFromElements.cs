@@ -49,9 +49,9 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns a collection of Environment Openings from a collection of Environment Panels")]
-        [Input("panels", "A collection of Environment Panels to query for openings")]
-        [Output("openings", "A collection of Environment Opening objects that match the element ID")]
+        [Description("Returns a collection of Environment Openings from a collection of Environment Panels.")]
+        [Input("panels", "A collection of Environment Panels to query for openings.")]
+        [Output("openings", "A collection of Environment Opening objects that match the element ID.")]
         public static List<Opening> OpeningsFromElements(this List<Panel> panels)
         {
             List<Opening> openings = new List<Opening>();

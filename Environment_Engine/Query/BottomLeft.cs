@@ -42,10 +42,10 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Gets the bottom left most point of a panel when looking from within the space to the outside")]
-        [Input("panel", "The Environment Panel to get the bottom left most point of")]
-        [Input("panelsAsSpace", "A collection of Environment Panels representing a single space")]
-        [Output("bottomLeftPoint", "The bottom left most point of the panel")]
+        [Description("Gets the bottom left most point of a panel when looking from within the space to the outside.")]
+        [Input("panel", "The Environment Panel to get the bottom left most point of.")]
+        [Input("panelsAsSpace", "A collection of Environment Panels representing a single space.")]
+        [Output("bottomLeftPoint", "The bottom left most point of the panel.")]
         public static Point BottomLeft(this Panel panel, List<Panel> panelsAsSpace)
         {
             if(panel == null)
@@ -63,10 +63,10 @@ namespace BH.Engine.Environment
             return panel.Polyline().BottomLeft(panelsAsSpace);
         }
 
-        [Description("Gets the bottom left most point of a polyline when looking from within the space to the outside")]
-        [Input("polyline", "The BHoM Geometry Polyline to get the bottom left most point of")]
-        [Input("panelsAsSpace", "A collection of Environment Panels representing a single space")]
-        [Output("bottomRightPoint", "The bottom left most point of the panel")]
+        [Description("Gets the bottom left most point of a polyline when looking from within the space to the outside.")]
+        [Input("polyline", "The BHoM Geometry Polyline to get the bottom left most point of.")]
+        [Input("panelsAsSpace", "A collection of Environment Panels representing a single space.")]
+        [Output("bottomRightPoint", "The bottom left most point of the panel.")]
         public static Point BottomLeft(this Polyline polyline, List<Panel> panelsAsSpace)
         {
             if (polyline == null)

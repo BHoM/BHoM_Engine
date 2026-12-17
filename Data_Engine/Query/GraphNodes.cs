@@ -33,8 +33,8 @@ namespace BH.Engine.Data
         /***************************************************/
         /**** Public Methods                            ****/
         /***************************************************/
-        [Description("Finds the nodes of a graph with value that matches the input value")]
-        [Input("value", "The value to match")]
+        [Description("Finds the nodes of a graph with value that matches the input value.")]
+        [Input("value", "The value to match.")]
         public static List<GraphNode<T>> GraphNodes<T>(this Graph<T> graph, T value)
         {
             return graph.Nodes.FindAll(x => x.Value.Equals(value));

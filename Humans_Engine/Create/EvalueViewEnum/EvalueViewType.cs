@@ -30,8 +30,8 @@ namespace BH.Engine.Humans.ViewQuality
         /***************************************************/
         /**** Public Methods                            ****/
         /***************************************************/
-        [Description("Define the method used to set the Spectator view direction")]
-        [Input("typeNum", "0 = ToPoint,1 = PerpendicularToRow,2  = Undefined")]
+        [Description("Define the method used to set the Spectator view direction.")]
+        [Input("typeNum", "0 = ToPoint,1 = PerpendicularToRow,2  = Undefined.")]
         public static EvalueViewEnum EvalueViewType(int typeNum)
         {
             var enumCount = EvalueViewEnum.GetNames(typeof(EvalueViewEnum)).Length;

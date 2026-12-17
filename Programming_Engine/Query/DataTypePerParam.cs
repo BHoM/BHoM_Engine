@@ -39,7 +39,7 @@ namespace BH.Engine.Programming
         /***************************************************/
 
         [Description("Collect the data type for each parameter in the input syntax node.")]
-        [Input("node", "syntax node to extract data types from")]
+        [Input("node", "syntax node to extract data types from.")]
         [Output("Dictionary with parameter ids as keys and their type as value")]
         public static Dictionary<Guid, Type> IDataTypePerParam(this INode node)
         {
@@ -52,7 +52,7 @@ namespace BH.Engine.Programming
         /***************************************************/
 
         [Description("Collect the data type for each parameter of each syntax node inside the cluster.")]
-        [Input("content", "cluster content to extract data types from")]
+        [Input("content", "cluster content to extract data types from.")]
         [Output("Dictionary with parameter ids as keys and their type as value")]
         public static Dictionary<Guid, Type> DataTypePerParam(this ClusterContent content)
         {

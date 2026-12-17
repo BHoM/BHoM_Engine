@@ -44,10 +44,10 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns a collection of Environment Spaces that match the given element ID")]
-        [Input("spaces", "A collection of Environment Spaces")]
-        [Input("elementID", "The Element ID to filter by")]
-        [Output("spaces", "A collection of Environment Space objects that match the element ID")]
+        [Description("Returns a collection of Environment Spaces that match the given element ID.")]
+        [Input("spaces", "A collection of Environment Spaces.")]
+        [Input("elementID", "The Element ID to filter by.")]
+        [Output("spaces", "A collection of Environment Space objects that match the element ID.")]
         public static List<Space> SpacesByElementID(this List<Space> spaces, string elementID)
         {
             List<IEnvironmentObject> envObjects = new List<IEnvironmentObject>();

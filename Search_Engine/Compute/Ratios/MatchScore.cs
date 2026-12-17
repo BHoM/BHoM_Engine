@@ -82,7 +82,7 @@ namespace BH.Engine.Search
         /***************************************************/
 
         [Description("Returns the scorer method to be used in FuzzyMatching methods.")]
-        [Input("scorer", "The scorer input type")]
+        [Input("scorer", "The scorer input type.")]
         [Output("o", "The scorer method.")]
         private static IRatioScorer GetScorer(Scorer scorer)
         {

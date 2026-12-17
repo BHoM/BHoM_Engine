@@ -35,7 +35,7 @@ namespace BH.Engine.Base
         /**** Interface Methods                         ****/
         /***************************************************/
 
-        [Description("Return the path of the assembly containing this item")]
+        [Description("Return the path of the assembly containing this item.")]
         public static string IAssemblyPath(this object item)
         {
             return AssemblyPath(item as dynamic);
@@ -45,7 +45,7 @@ namespace BH.Engine.Base
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Return the path of the assembly containing this method")]
+        [Description("Return the path of the assembly containing this method.")]
         public static string AssemblyPath(this MethodBase method)
         {
             return method.DeclaringType.Assembly.Location;
@@ -53,7 +53,7 @@ namespace BH.Engine.Base
 
         /***************************************************/
 
-        [Description("Return the path of the assembly containing this type")]
+        [Description("Return the path of the assembly containing this type.")]
         public static string AssemblyPath(this Type type)
         {
             return type.Assembly.Location;
@@ -61,7 +61,7 @@ namespace BH.Engine.Base
 
         /***************************************************/
 
-        [Description("Return the path of the assembly containing this type of object")]
+        [Description("Return the path of the assembly containing this type of object.")]
         public static string AssemblyPath(object item)
         {
             return item.GetType().AssemblyPath();

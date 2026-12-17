@@ -36,12 +36,12 @@ namespace BH.Engine.Environment
 {
     public static partial class Compute
     {
-        [Description("Generates the cylindrical farfield for a collection of Environment Panels")]
-        [Input("panels", "A collection of Environment Panel which will define the extents of the farfield geometry")]
-        [Input("resolution", "Fineness of the cylindrical shape")]
-        [Input("offsetDistance", "Set the distance for expanding the radius")]
-        [Input("addedHeight", "Set the distance for expansion in the positive z-direction")]
-        [Output("farfield", "The cylindrical farfield represented as a collection of Environment Panels")]
+        [Description("Generates the cylindrical farfield for a collection of Environment Panels.")]
+        [Input("panels", "A collection of Environment Panel which will define the extents of the farfield geometry.")]
+        [Input("resolution", "Fineness of the cylindrical shape.")]
+        [Input("offsetDistance", "Set the distance for expanding the radius.")]
+        [Input("addedHeight", "Set the distance for expansion in the positive z-direction.")]
+        [Output("farfield", "The cylindrical farfield represented as a collection of Environment Panels.")]
         public static List<Panel> GenerateCylindricalFarfield(List<Panel> panels, int resolution, double offsetDistance = 0, double addedHeight = 0)
         {
             if (resolution < 3)

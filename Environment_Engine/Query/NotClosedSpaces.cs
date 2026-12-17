@@ -44,9 +44,9 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns a nested collection of Environment Panels that represent spaces which aren't fully closed")]
-        [Input("panelsAsSpaces", "A nested collection of Environment Panels representing spaces")]
-        [Output("panelsAsSpaces", "A nested collection of Environment Panels that represent spaces which aren't fully closed")]
+        [Description("Returns a nested collection of Environment Panels that represent spaces which aren't fully closed.")]
+        [Input("panelsAsSpaces", "A nested collection of Environment Panels representing spaces.")]
+        [Output("panelsAsSpaces", "A nested collection of Environment Panels that represent spaces which aren't fully closed.")]
         public static List<List<Panel>> NotClosedSpaces(this List<List<Panel>> panelsAsSpaces)
         {
             List<List<Panel>> spacesNotClosed = new List<List<Panel>>();

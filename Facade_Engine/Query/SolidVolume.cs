@@ -48,8 +48,8 @@ namespace BH.Engine.Facade
         /***************************************************/
 
         [Description("Returns a CurtainWall's solid volume.")]
-        [Input("curtainWall", "The curtainWall to get the volume from")]
-        [Output("volume", "The CurtainWall's solid volume", typeof(Volume))]
+        [Input("curtainWall", "The curtainWall to get the volume from.")]
+        [Output("volume", "The CurtainWall's solid volume.", typeof(Volume))]
         public static double SolidVolume(this CurtainWall curtainWall)
         {
             if (curtainWall == null || curtainWall.Openings == null)
@@ -75,9 +75,9 @@ namespace BH.Engine.Facade
 
         /***************************************************/
 
-        [Description("Returns an Openings solid volume based on its area, and construction thickness")]
-        [Input("panel", "The Panel to get the volume from")]
-        [Output("volume", "The Panel solid volume", typeof(Volume))]
+        [Description("Returns an Openings solid volume based on its area, and construction thickness.")]
+        [Input("panel", "The Panel to get the volume from.")]
+        [Output("volume", "The Panel solid volume.", typeof(Volume))]
         public static double SolidVolume(this Panel panel)
         {
             if(panel == null)
@@ -97,9 +97,9 @@ namespace BH.Engine.Facade
 
         /***************************************************/
 
-        [Description("Returns an Openings solid volume based on its area, and construction thickness")]
-        [Input("opening", "The Opening to get the volume from")]
-        [Output("volume", "The Opening solid volume", typeof(Volume))]
+        [Description("Returns an Openings solid volume based on its area, and construction thickness.")]
+        [Input("opening", "The Opening to get the volume from.")]
+        [Output("volume", "The Opening solid volume.", typeof(Volume))]
         public static double SolidVolume(this Opening opening)
         {
             if(opening == null)
@@ -134,9 +134,9 @@ namespace BH.Engine.Facade
 
         /***************************************************/
 
-        [Description("Returns a FrameEdges solid volume based on its length and applied section properties")]
-        [Input("frameEdge", "The FrameEdge to get the volume from")]
-        [Output("volume", "The Opening solid volume", typeof(Volume))]
+        [Description("Returns a FrameEdges solid volume based on its length and applied section properties.")]
+        [Input("frameEdge", "The FrameEdge to get the volume from.")]
+        [Output("volume", "The Opening solid volume.", typeof(Volume))]
         public static double SolidVolume(this FrameEdge frameEdge)
         {
             if(frameEdge == null)

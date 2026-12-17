@@ -42,9 +42,9 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns a collection of Environment Edges from a BHoM Geomtry Polyline")]
-        [Input("polyline", "A BHoM Geometry Polyline to be split into Environment Edges")]
-        [Output("edges", "A collection of Environment Edges")]
+        [Description("Returns a collection of Environment Edges from a BHoM Geomtry Polyline.")]
+        [Input("polyline", "A BHoM Geometry Polyline to be split into Environment Edges.")]
+        [Output("edges", "A collection of Environment Edges.")]
         public static List<Edge> ToEdges(this Polyline polyline)
         {
             if (polyline == null)
@@ -63,9 +63,9 @@ namespace BH.Engine.Environment
             return edges;
         }
 
-        [Description("Returns a collection of Environment Edges from a collection of BHoM Geomtry Polylines")]
-        [Input("polylines", "A collection of BHoM Geometry Polylines to be split into Environment Edges")]
-        [Output("edges", "A collection of Environment Edges")]
+        [Description("Returns a collection of Environment Edges from a collection of BHoM Geomtry Polylines.")]
+        [Input("polylines", "A collection of BHoM Geometry Polylines to be split into Environment Edges.")]
+        [Output("edges", "A collection of Environment Edges.")]
         public static List<Edge> ToEdges(this List<Polyline> polylines)
         {
             if (polylines == null)

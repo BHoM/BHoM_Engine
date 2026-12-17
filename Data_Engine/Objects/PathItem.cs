@@ -28,7 +28,7 @@ using System.Text;
 
 namespace BH.Engine.Data
 {
-    [Description("Helper class used by the Path algorithm for Graph")]
+    [Description("Helper class used by the Path algorithm for Graph.")]
     public class PathItem<T> : IComparable<PathItem<T>>
     {
         /***************************************************/

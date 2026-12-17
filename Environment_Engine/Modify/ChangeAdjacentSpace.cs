@@ -37,11 +37,11 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns a single Environment Panel with an updated connected space name")]
-        [Input("panel", "A single Environment Panel to change the connected space name of")]
-        [Input("spaceNameToChange", "The space name to replace")]
-        [Input("replacementSpaceName", "The new space name to use")]
-        [Output("panel", "A modified Environment Panel with the changed connected space name")]
+        [Description("Returns a single Environment Panel with an updated connected space name.")]
+        [Input("panel", "A single Environment Panel to change the connected space name of.")]
+        [Input("spaceNameToChange", "The space name to replace.")]
+        [Input("replacementSpaceName", "The new space name to use.")]
+        [Output("panel", "A modified Environment Panel with the changed connected space name.")]
         public static Panel ChangeAdjacentSpace(this Panel panel, string spaceNameToChange, string replacementSpaceName)
         {
             if(panel == null)
@@ -60,11 +60,11 @@ namespace BH.Engine.Environment
             return clonedPanel;
         }
 
-        [Description("Returns a collection of Environment Panels where any connected spaces which are detailed within the spaceNamesToChange are replaced by a replacementSpaceName. The spaceNamesToChange and replacementSpaceNames should match length to provide a 1:1 change")]
-        [Input("panels", "A collection of Environment Panels to update the connected space names of")]
-        [Input("spaceNamesToChange", "A collection of space names which should be updated")]
-        [Input("replacementSpaceNames", "A collection of space names to replace with")]
-        [Output("panels", "A collection of Environment Panels modified so that space names are changed as appropriate")]
+        [Description("Returns a collection of Environment Panels where any connected spaces which are detailed within the spaceNamesToChange are replaced by a replacementSpaceName. The spaceNamesToChange and replacementSpaceNames should match length to provide a 1:1 change.")]
+        [Input("panels", "A collection of Environment Panels to update the connected space names of.")]
+        [Input("spaceNamesToChange", "A collection of space names which should be updated.")]
+        [Input("replacementSpaceNames", "A collection of space names to replace with.")]
+        [Output("panels", "A collection of Environment Panels modified so that space names are changed as appropriate.")]
         public static List<Panel> ChangeAdjacentSpaces(this List<Panel> panels, List<string> spaceNamesToChange, List<string> replacementSpaceNames)
         {
             if(panels == null)
