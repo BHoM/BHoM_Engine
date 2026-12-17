@@ -45,6 +45,7 @@ namespace BH.Engine.Analytical
             "\nHere you can specify a list of property names. Only the properties with a name matching any of this list will be considered." +
             "\nWorks only for top-level properties." +
             "\nE.g., if you input 'Name' only the differences in terms of name will be returned.")]
+        [Output("comparisonConfig", "The created ComparisonConfig.")]
         public static ComparisonConfig ComparisonConfig(double numericTolerance = oM.Geometry.Tolerance.Distance, List<string> propertyNamesToConsider = null)
         {
             ComparisonConfig cc = new ComparisonConfig()

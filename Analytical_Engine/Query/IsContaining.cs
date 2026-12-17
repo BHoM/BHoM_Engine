@@ -32,6 +32,7 @@ using BH.Engine.Geometry;
 using BH.oM.Base;
 using BH.oM.Base.Attributes;
 using BH.oM.Dimensional;
+using BH.oM.Quantities.Attributes;
 using BH.Engine.Spatial;
 using System.ComponentModel;
 
@@ -86,7 +87,7 @@ namespace BH.Engine.Analytical
 
         [Description("Defines whether an Environment Space contains each of a provided list of points.")]
         [Input("region", "An Environment Space object defining a perimeter to build a 3D volume from and check if the volume contains the provided point.")]
-        [Input("regionHeight", "The height of the region.", typeof(BH.oM.Quantities.Attributes.Length))]
+        [Input("regionHeight", "The height of the region.", typeof(Length))]
         [Input("points", "The points being checked to see if it is contained within the bounds of the 3D volume.")]
         [Input("acceptOnEdges", "Decide whether to allow the point to sit on the edge of the region, default false.")]
         [Output("isContaining", "True if the point is contained within the region, false if it is not.")]
@@ -98,7 +99,7 @@ namespace BH.Engine.Analytical
 
         [Description("Defines whether an Environment Space contains a provided Element.")]
         [Input("region", "An Environment Space object defining a perimeter to build a 3D volume from and check if the volume contains the provided element.")]
-        [Input("regionHeight", "The height of the region.", typeof(BH.oM.Quantities.Attributes.Length))]
+        [Input("regionHeight", "The height of the region.", typeof(Length))]
         [Input("elements", "The elements being checked to see if they are contained within the bounds of the 3D volume.")]
         [Input("acceptOnEdges", "Decide whether to allow the element's point to sit on the edge of the region, default false.")]
         [Input("acceptPartialContainment", "Decide whether to count elements overlapping the region as contained.")]

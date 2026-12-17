@@ -34,6 +34,7 @@ using System.ComponentModel;
 
 using BH.oM.Analytical.Elements;
 using BH.oM.Dimensional;
+using BH.oM.Quantities.Attributes;
 
 namespace BH.Engine.Analytical
 {
@@ -41,7 +42,7 @@ namespace BH.Engine.Analytical
     {
         [Description("Gets the elements that lie within the provided space.")]
         [Input("region", "An Environment Space object defining a perimeter to build a 3D volume from and check if the volume contains the provided point.")]
-        [Input("regionHeight", "The height of the space.", typeof(BH.oM.Quantities.Attributes.Length))]
+        [Input("regionHeight", "The height of the space.", typeof(Length))]
         [Input("elements", "The elements being checked to see if they are contained within the bounds of the 3D volume.")]
         [Input("acceptOnEdges", "Decide whether to allow elements which sit on the edge of the space, default false.")]
         [Input("acceptPartial", "Decide whether to include elements only partially within the space, default false.")]
