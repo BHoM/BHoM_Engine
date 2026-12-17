@@ -24,8 +24,10 @@ using BH.Engine.Geometry;
 using BH.oM.Dimensional;
 using BH.oM.Geometry;
 using BH.oM.Base.Attributes;
+using BH.oM.Quantities.Attributes;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 
 namespace BH.Engine.Spatial
@@ -36,6 +38,11 @@ namespace BH.Engine.Spatial
         /****            IElement2D            ****/
         /******************************************/
 
+        [Description("Sorts a set of closed outlines into panel outlines and openings based on how they are contained within each other, and groups each panel outline with its openings. Outlines inside an opening are treated as new panels if canCutOpenings is true, otherwise only the outlines directly inside the largest outline are used as openings.")]
+        [Input("outlines", "The closed outlines to sort, each defined by a list of elements.")]
+        [Input("canCutOpenings", "If true, outlines inside openings are treated as new panels.")]
+        [Input("tolerance", "Distance tolerance to be used in the method.", typeof(Length))]
+        [Output("outlines", "The outlines grouped by panel, where the first outline in each group is the panel outline and the others are its openings.")]
         public static List<List<List<IElement1D>>> DistributeOutlines(this List<List<IElement1D>> outlines, bool canCutOpenings = true, double tolerance = Tolerance.Distance)
         {
             List<Tuple<PolyCurve, List<IElement1D>>> outlineCurves = new List<Tuple<PolyCurve, List<IElement1D>>>();

@@ -24,6 +24,7 @@ using BH.oM.Dimensional;
 using BH.oM.Geometry;
 using BH.oM.Spatial.ShapeProfiles;
 using BH.oM.Base.Attributes;
+using BH.oM.Quantities.Attributes;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -38,6 +39,7 @@ namespace BH.Engine.Spatial
         
         [Description("Queries the centre of weight for the homogeneous geometrical representation of an IElement0D. Always returns the point location due to zero-dimensionality of an IElement0D.")]
         [Input("element0D", "The IElement0D with the geometry to get the centre of weight of.")]
+        [Input("tolerance", "Distance tolerance to be used in the method. Not used for 0-dimensional elements.", typeof(Length))]
         [Output("centroid", "The Point at the centre of weight for the homogeneous geometrical representation of the IElement0D.")]
         public static Point Centroid(this IElement0D element0D, double tolerance = Tolerance.Distance)
         {

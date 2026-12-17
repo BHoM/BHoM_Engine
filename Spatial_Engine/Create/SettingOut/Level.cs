@@ -33,6 +33,8 @@ namespace BH.Engine.Spatial
         /***************************************************/
 
         [Description("Creates a Level object based on a provided elevation.")]
+        [InputFromProperty("elevation")]
+        [Output("level", "The created Level.")]
         public static Level Level(double elevation)
         {
             return new Level
@@ -44,6 +46,9 @@ namespace BH.Engine.Spatial
         /***************************************************/
 
         [Description("Creates a Level object based on a provided elevation and name.")]
+        [InputFromProperty("elevation")]
+        [InputFromProperty("name")]
+        [Output("level", "The created Level.")]
         public static Level Level(double elevation, string name)
         {
             return new Level

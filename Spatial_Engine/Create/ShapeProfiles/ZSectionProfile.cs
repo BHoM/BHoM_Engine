@@ -39,6 +39,14 @@ namespace BH.Engine.Spatial
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates a Z-shaped profile based on input dimensions. This method is not yet implemented.")]
+        [InputFromProperty("height")]
+        [InputFromProperty("width", "FlangeWidth")]
+        [InputFromProperty("webthickness", "WebThickness")]
+        [InputFromProperty("flangeThickness")]
+        [InputFromProperty("rootRadius")]
+        [InputFromProperty("toeRadius")]
+        [Output("zSection", "The created ZSectionProfile.")]
         [NotImplemented]
         public static ZSectionProfile ZSectionProfile(double height, double width, double webthickness, double flangeThickness, double rootRadius, double toeRadius)
         {

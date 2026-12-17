@@ -29,6 +29,7 @@ using BH.oM.Geometry;
 using BH.oM.Spatial.Layouts;
 using BH.Engine.Base;
 using BH.Engine.Geometry;
+using BH.oM.Quantities.Attributes;
 using BH.oM.Spatial.ShapeProfiles;
 using SP = BH.oM.Spatial.ShapeProfiles;
 
@@ -42,6 +43,7 @@ namespace BH.Engine.Spatial
 
         [Description("Determines the symmetry of the given IProfile about the X-Axis and Y-Axis.")]
         [Input("profile", "The layout object to query the points from.")]
+        [Input("tolerance", "Distance tolerance to be used in the method.", typeof(Length))]
         [Output("s", "The level of symmetry.")]
         public static SP.Symmetry ISymmetry(this IProfile profile, double tolerance = Tolerance.Distance)
         {

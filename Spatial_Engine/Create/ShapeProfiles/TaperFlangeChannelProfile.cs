@@ -37,7 +37,7 @@ namespace BH.Engine.Spatial
 
         [Description("Creates a C-shaped profile based on input dimensions. Method generates edge curves based on the inputs.")]
         [InputFromProperty("height")]
-        [InputFromProperty("width")]
+        [InputFromProperty("width", "FlangeWidth")]
         [InputFromProperty("webThickness")]
         [InputFromProperty("flangeThickness")]
         [InputFromProperty("flangeSlope")]
