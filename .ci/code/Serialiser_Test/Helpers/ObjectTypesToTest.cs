@@ -26,6 +26,7 @@ using BH.Engine.Test;
 using BH.oM.Base;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -38,6 +39,7 @@ namespace BH.Test.Serialiser
         /**** Public Methods              ****/
         /*************************************/
 
+        [Description("Gets all concrete, non-deprecated BHoM object types that only have properties of BHoM or System types.")]
         public static List<Type> ObjectTypesToTest()
         {
             Engine.Base.Compute.LoadAllAssemblies();
