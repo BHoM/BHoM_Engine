@@ -20,8 +20,10 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using BH.oM.Base.Attributes;
 using BH.oM.Planning;
 using System;
+using System.ComponentModel;
 
 namespace BH.Engine.Planning
 {
@@ -31,6 +33,11 @@ namespace BH.Engine.Planning
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates a Milestone from its name, due date and state.")]
+        [InputFromProperty("name")]
+        [InputFromProperty("dueOn")]
+        [InputFromProperty("state")]
+        [Output("milestone", "The created Milestone.")]
         public static Milestone Milestone(string name, DateTimeOffset dueOn, ItemState state)
         {
             return new Milestone
@@ -43,6 +50,14 @@ namespace BH.Engine.Planning
 
         /***************************************************/
 
+        [Description("Creates a Milestone from its name, description, state and the year, month and day it is due. The due time is set to the end of that day.")]
+        [InputFromProperty("name")]
+        [Input("year", "The year the milestone is due.")]
+        [Input("month", "The month the milestone is due, from 1 to 12.")]
+        [Input("day", "The day of the month the milestone is due.")]
+        [InputFromProperty("description")]
+        [InputFromProperty("state")]
+        [Output("milestone", "The created Milestone.")]
         public static Milestone Milestone(string name, int year, int month, int day, string description = "", ItemState state = ItemState.Open)
         {
             DateTimeOffset dueOn = new DateTimeOffset(year, month, day, 23, 59, 59, TimeSpan.Zero);

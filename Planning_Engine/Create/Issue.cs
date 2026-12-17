@@ -22,10 +22,12 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Reflection;
+using BH.oM.Base.Attributes;
 using BH.oM.Planning;
 
 namespace BH.Engine.Planning
@@ -36,6 +38,12 @@ namespace BH.Engine.Planning
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates an Issue from its repository, number, title and labels. The url is generated from the repository name and issue number.")]
+        [InputFromProperty("repoName")]
+        [InputFromProperty("number")]
+        [InputFromProperty("title")]
+        [InputFromProperty("labels")]
+        [Output("issue", "The created Issue.")]
         public static Issue Issue(string repoName, int number, string title = "", List<string> labels = null)
         {
             return new Issue
@@ -50,6 +58,15 @@ namespace BH.Engine.Planning
 
         /***************************************************/
 
+        [Description("Creates an Issue from its repository, number, title, labels, milestone, creator and assignees. The url is generated from the repository name and issue number.")]
+        [InputFromProperty("repoName")]
+        [InputFromProperty("number")]
+        [InputFromProperty("title")]
+        [InputFromProperty("labels")]
+        [InputFromProperty("milestone", "MilestoneName")]
+        [InputFromProperty("creator")]
+        [InputFromProperty("assignees")]
+        [Output("issue", "The created Issue.")]
         public static Issue Issue(string repoName, int number, string title = "", List<string> labels = null, string milestone = "", string creator = "", List<string> assignees = null)
         {
             return new Issue

@@ -20,6 +20,8 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using System.ComponentModel;
+using BH.oM.Base.Attributes;
 using BH.oM.Planning;
 
 namespace BH.Engine.Planning
@@ -30,6 +32,10 @@ namespace BH.Engine.Planning
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates a CodeAssembly from its name and the repository it belongs to.")]
+        [InputFromProperty("name")]
+        [InputFromProperty("repo", "Repository")]
+        [Output("codeAssembly", "The created CodeAssembly.")]
         public static CodeAssembly CodeAssembly(string name, string repo)
         {
             return new CodeAssembly { Repository = repo, Name = name };

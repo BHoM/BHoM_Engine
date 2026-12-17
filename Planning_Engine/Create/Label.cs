@@ -20,6 +20,8 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using System.ComponentModel;
+using BH.oM.Base.Attributes;
 using BH.oM.Planning;
 
 namespace BH.Engine.Planning
@@ -30,6 +32,10 @@ namespace BH.Engine.Planning
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates a Label from a name and a colour.")]
+        [InputFromProperty("name")]
+        [InputFromProperty("colour")]
+        [Output("label", "The created Label.")]
         public static Label Label(string name, string colour)
         {
             return new Label
