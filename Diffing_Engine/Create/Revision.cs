@@ -42,6 +42,7 @@ namespace BH.Engine.Diffing
         [Input("revisionName", "Name of the Revision.")]
         [Input("comment", "Any comment to be added for this Revision. Much like git commit comment.")]
         [Input("diffConfig", "Diffing settings for this Stream Revision. Hashes of objects contained in this stream will be computed based on these configs.")]
+        [Output("revision", "The created Revision.")]
         public static Revision Revision(IEnumerable<IBHoMObject> objects, object streamId, string revisionName = null, string comment = null, DiffingConfig diffConfig = null)
         {
             if(objects == null)

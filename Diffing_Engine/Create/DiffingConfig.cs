@@ -45,6 +45,7 @@ namespace BH.Engine.Diffing
         [Description("Defines configurations for the diffing.")]
         [Input("enablePropertyDiffing", "Enables the property-level diffing: differences in object properties are stored in the `ModifiedPropsPerObject` dictionary.")]
         [Input("storeUnchangedObjects", "If enabled, the Diff stores also the objects that did not change (`Unchanged` property).")]
+        [Output("diffingConfig", "The created DiffingConfig.")]
         public static DiffingConfig DiffingConfig(bool enablePropertyDiffing, bool storeUnchangedObjects)
         {
             return Create.DiffingConfig(enablePropertyDiffing, storeUnchangedObjects, null);
@@ -53,6 +54,8 @@ namespace BH.Engine.Diffing
         [Description("Defines configurations for the diffing.")]
         [Input("enablePropertyDiffing", "Enables the property-level diffing: differences in object properties are stored in the `ModifiedPropsPerObject` dictionary.")]
         [Input("storeUnchangedObjects", "If enabled, the Diff stores also the objects that did not change (`Unchanged` property).")]
+        [Input("propertyNamesToConsider", "The names of the properties to consider when comparing objects. All properties are considered if not provided.")]
+        [Output("diffingConfig", "The created DiffingConfig.")]
         public static DiffingConfig DiffingConfig(bool enablePropertyDiffing = false, bool storeUnchangedObjects = true, List<string> propertyNamesToConsider = null)
         {
             return new DiffingConfig()

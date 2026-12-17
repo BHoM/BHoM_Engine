@@ -46,6 +46,8 @@ namespace BH.Engine.Diffing
         [Input("pastRevision", "A previous Revision.")]
         [Input("currentRevision", "A new Revision.")]
         [Input("diffingConfig", "Sets configs such as properties to be ignored in the diffing, or enable/disable property-by-property diffing.\nBy default it takes the DiffingConfig property of the Revision. This input can be used to override it.")]
+        [InputFromProperty("comment")]
+        [Output("delta", "The created Delta.")]
         public static Delta Delta(Revision pastRevision, Revision currentRevision, DiffingConfig diffingConfig = null, string comment = null)
         {
             if(pastRevision == null)
@@ -72,6 +74,8 @@ namespace BH.Engine.Diffing
         [Description("Returns a Delta object containing all the objects of the input Revision, also called `Revision-Based Delta`.")]
         [Input("revision", "A new Revision.")]
         [Input("diffingConfig", "Sets configs such as properties to be ignored in the diffing, or enable/disable property-by-property diffing.\nBy default it takes the DiffingConfig property of the Revision. This input can be used to override it.")]
+        [InputFromProperty("comment")]
+        [Output("delta", "The created Delta.")]
         public static Delta Delta(Revision revision, DiffingConfig diffingConfig = null, string comment = null)
         {
             if(revision == null)
@@ -92,6 +96,7 @@ namespace BH.Engine.Diffing
         [Input("revisionName", "Name to be assigned to the Revision that this Delta will produce.")]
         [Input("comment", "Comment to be stored along the Revision that this Delta will produce.")]
         [Input("diffingConfig", "Sets configs such as properties to be ignored in the diffing, or enable/disable property-by-property diffing.\nBy default it takes the DiffingConfig property of the Revision. This input can be used to override it.")]
+        [Output("delta", "The created Delta.")]
         public static Delta Delta(List<IBHoMObject> objects, object streamID, string revisionName = null,
              string comment = null, DiffingConfig diffingConfig = null)
         {
@@ -105,6 +110,7 @@ namespace BH.Engine.Diffing
         [Input("revisionFrom", "ID of revision this delta is going from..")]
         [Input("comment", "Comment to be stored along the Revision that this Delta will produce.")]
         [Input("diffingConfig", "Sets configs such as properties to be ignored in the diffing, or enable/disable property-by-property diffing.\nBy default it takes the DiffingConfig property of the Revision. This input can be used to override it.")]
+        [Output("delta", "The created Delta.")]
         public static Delta Delta(Diff diff, object streamID, Guid revisionFrom, string comment = null, DiffingConfig diffingConfig = null)
         {
             return new Delta(ProcessStreamId(streamID), diff, revisionFrom, new Guid(), DateTime.UtcNow.Ticks, m_Author, comment);

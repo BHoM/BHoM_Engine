@@ -37,6 +37,9 @@ namespace BH.Engine.Diffing
         /***************************************************/
 
         [Description("Creates new Stream Pointer, generating a new StreamId.")]
+        [InputFromProperty("name", "StreamName")]
+        [InputFromProperty("description")]
+        [Output("streamPointer", "The created StreamPointer.")]
         public static StreamPointer StreamPointer(string name = null, string description = null)
         {
             return new StreamPointer(Guid.NewGuid(), name, description, DateTime.UtcNow.Ticks);

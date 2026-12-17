@@ -22,9 +22,11 @@
 
 using BH.oM.Base;
 using BH.Engine.Base;
+using BH.oM.Base.Attributes;
 using BH.oM.Diffing;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -33,6 +35,9 @@ namespace BH.Engine.Diffing
 {
     public static partial class Query
     {
+        [Description("Gets the RevisionFragment stored on an object. Returns null if the object does not have one.")]
+        [Input("obj", "The object to get the RevisionFragment from.")]
+        [Output("fragment", "The RevisionFragment stored on the object.")]
         public static RevisionFragment RevisionFragment(this IBHoMObject obj)
         {
             if(obj == null)

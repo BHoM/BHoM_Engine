@@ -41,6 +41,9 @@ namespace BH.Engine.Diffing
     {
         [Description("Clones the IBHoMObjects, computes their hash and stores it in a RevisionFragment. " +
             "If the object already has a RevisionFragment, it computes the current one and keeps the old one in the `previousHash` of the RevisionFragment.")]
+        [Input("objs", "The objects to compute the hash for.")]
+        [Input("diffingConfig", "Settings controlling how the hash is computed. Default settings are used if not provided.")]
+        [Output("objects", "Clones of the objects with a RevisionFragment containing their hash.")]
         public static List<T> SetRevisionFragment<T>(this IEnumerable<T> objs, DiffingConfig diffingConfig = null) where T : IBHoMObject
         {
             if (!objs?.Any() ?? true)
@@ -63,6 +66,9 @@ namespace BH.Engine.Diffing
 
         [Description("Clones the IBHoMObject, computes their hash and stores it in a RevisionFragment. " +
             "If the object already has a RevisionFragment, it computes the current one and keeps the old one in the `previousHash` of the RevisionFragment.")]
+        [Input("obj", "The object to compute the hash for.")]
+        [Input("diffingConfig", "Settings controlling how the hash is computed. Default settings are used if not provided.")]
+        [Output("object", "A clone of the object with a RevisionFragment containing its hash.")]
         public static T SetRevisionFragment<T>(this T obj, DiffingConfig diffingConfig = null) where T : IBHoMObject
         {
             if (obj == null)
@@ -86,6 +92,9 @@ namespace BH.Engine.Diffing
 
         [Description("Clones the IBHoMObject, computes their hash and stores it in a RevisionFragment. " +
             "If the object already has a RevisionFragment, it computes the current one and keeps the old one in the `previousHash` of the RevisionFragment.")]
+        [Input("obj", "The object to store the hash on.")]
+        [Input("hash", "The hash to store in the RevisionFragment.")]
+        [Output("object", "A clone of the object with a RevisionFragment containing the hash.")]
         public static T SetRevisionFragment<T>(this T obj, string hash) where T : IBHoMObject
         {
             if (obj == null)
