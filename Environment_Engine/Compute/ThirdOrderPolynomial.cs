@@ -43,6 +43,11 @@ namespace BH.Engine.Environment
         /***************************************************/
 
         [Description("Calculate the Third Order Polynomial for the numbers provided. The equation is: ((a * x + b) * x + c) * x + d.")]
+        [Input("a", "The coefficient of the cubic term.")]
+        [Input("b", "The coefficient of the quadratic term.")]
+        [Input("c", "The coefficient of the linear term.")]
+        [Input("d", "The constant term.")]
+        [Input("x", "The value to evaluate the polynomial for.")]
         [Output("thirdOrderPolynomial", "The calculated Third Order Polynomial.")]
         public static double ThirdOrderPolynomial(double a, double b, double c, double d, double x)
         {

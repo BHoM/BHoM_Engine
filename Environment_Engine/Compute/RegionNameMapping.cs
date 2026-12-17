@@ -31,6 +31,7 @@ using BH.oM.Geometry;
 using BH.Engine.Geometry;
 
 using BH.oM.Base.Attributes;
+using BH.oM.Quantities.Attributes;
 using System.ComponentModel;
 
 namespace BH.Engine.Environment
@@ -45,6 +46,7 @@ namespace BH.Engine.Environment
         [Input("regions", "A collection of regions.")]
         [Input("points", "A collection of points connected to the space names and located within the region perimeters.")]
         [Input("names", "A collection of names to map to the regions.")]
+        [Input("tolerance", "Distance tolerance used when checking whether the points are contained within the regions.", typeof(Length))]
         [Output("regions", "The regions with the mapped names.")]
         public static List<IRegion> RegionNameMapping(List<IRegion> regions, List<Point> points, List<string> names, double tolerance = Tolerance.Distance)
         {

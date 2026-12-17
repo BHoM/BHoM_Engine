@@ -38,6 +38,9 @@ namespace BH.Engine.Environment
         /***************************************************/
         /**** Public Methods                            ****/
         /***************************************************/
+        [Description("Checks whether the latitude and longitude of a location are within their valid ranges.")]
+        [Input("location", "The location to check.")]
+        [Output("isValid", "True if both the latitude and longitude are within their valid ranges.")]
         public static bool IsValidLocation(this Location location)
         {
             if(location == null)
