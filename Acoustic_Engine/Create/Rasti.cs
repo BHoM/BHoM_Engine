@@ -20,7 +20,9 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using System.ComponentModel;
 using BH.oM.Acoustic;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Acoustic
 {
@@ -30,6 +32,10 @@ namespace BH.Engine.Acoustic
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates a Rasti (Rapid Speech Transmission Index) result for a receiver.")]
+        [InputFromProperty("value")]
+        [InputFromProperty("receiverID")]
+        [Output("rasti", "The created Rasti result.")]
         public static Rasti Rasti(double value, int receiverID)
         {
             return new Rasti()

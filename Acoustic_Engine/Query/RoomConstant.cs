@@ -21,7 +21,10 @@
  */
 
 using BH.oM.Acoustic;
+using BH.oM.Base.Attributes;
+using BH.oM.Quantities.Attributes;
 using System;
+using System.ComponentModel;
 
 namespace BH.Engine.Acoustic
 {
@@ -31,6 +34,10 @@ namespace BH.Engine.Acoustic
         /**** Public  Methods                           ****/
         /***************************************************/
 
+        [Description("Calculates the room constant from the Sabine reverberation time and the volume and area of the room. Returns infinity if the reverberation time is close to zero.")]
+        [Input("room", "The room to calculate the room constant for.")]
+        [Input("sabineTime", "The Sabine reverberation time of the room.", typeof(Time))]
+        [Output("roomConstant", "The room constant, expressed as an equivalent absorption area.", typeof(Area))]
         public static double RoomConstant(this Room room, double sabineTime)
         {
             if (sabineTime < 0.01) { return Double.PositiveInfinity; }

@@ -20,7 +20,9 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using System.ComponentModel;
 using BH.oM.Acoustic;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Acoustic
 {
@@ -30,6 +32,9 @@ namespace BH.Engine.Acoustic
         /**** Public  Methods                           ****/
         /***************************************************/
 
+        [Description("Gets the order of an acoustic ray, i.e. the number of panels it bounces off between the speaker and the receiver.")]
+        [Input("ray", "The ray to get the order of.")]
+        [Output("order", "The number of panels the ray bounces off.")]
         public static int Order(this Ray ray)
         {
             if(ray == null)

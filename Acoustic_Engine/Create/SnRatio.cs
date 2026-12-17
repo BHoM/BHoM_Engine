@@ -20,7 +20,9 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using System.ComponentModel;
 using BH.oM.Acoustic;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Acoustic
 {
@@ -30,6 +32,12 @@ namespace BH.Engine.Acoustic
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates a signal to noise ratio result for a receiver and speaker at a given frequency.")]
+        [InputFromProperty("value")]
+        [InputFromProperty("receiverID")]
+        [InputFromProperty("speakerID")]
+        [InputFromProperty("frequency")]
+        [Output("snRatio", "The created signal to noise ratio result.")]
         public static SnRatio SnRatio(double value, int receiverID, int speakerID, Frequency frequency)
         {
             return new SnRatio()

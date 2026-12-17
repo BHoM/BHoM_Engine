@@ -20,7 +20,9 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using System.ComponentModel;
 using BH.oM.Acoustic;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Acoustic
 {
@@ -30,6 +32,11 @@ namespace BH.Engine.Acoustic
         /**** Public  Methods                           ****/
         /***************************************************/
 
+        [Description("Gets the gain factor of a speaker for a given angle from its direction. The factor varies linearly with the angle, at a rate that depends on the frequency.")]
+        [Input("speaker", "The speaker to get the gain factor for.")]
+        [Input("angle", "Angle from the direction of the speaker. Note that this is expected in degrees, not radians.")]
+        [Input("frequency", "The frequency to get the gain factor for.")]
+        [Output("gainFactor", "The gain factor of the speaker for the given angle and frequency.")]
         public static double GainFactor(this Speaker speaker, double angle, Frequency frequency)
         {
             if(speaker == null)

@@ -21,7 +21,9 @@
  */
 
 using BH.oM.Acoustic;
+using BH.oM.Base.Attributes;
 using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace BH.Engine.Acoustic
 {
@@ -31,6 +33,10 @@ namespace BH.Engine.Acoustic
         /**** Public  Methods                           ****/
         /***************************************************/
 
+        [Description("Checks whether a ray is obstructed by any of the panels.")]
+        [Input("ray", "The ray to check for obstructions.")]
+        [Input("panels", "The panels that could be obstructing the ray.")]
+        [Output("isObstructed", "True if the ray is obstructed by any of the panels.")]
         public static bool IsObstructed(this Ray ray, List<Panel> panels)
         {
             for (int i = 0; i < panels.Count; i++)

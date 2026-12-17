@@ -21,7 +21,11 @@
  */
 
 using System.Collections.Generic;
+using System.ComponentModel;
 using BH.oM.Acoustic;
+using BH.oM.Base.Attributes;
+using BH.oM.Quantities.Attributes;
+using Frequency = BH.oM.Acoustic.Frequency;
 
 namespace BH.Engine.Acoustic
 {
@@ -31,6 +35,13 @@ namespace BH.Engine.Acoustic
         /**** Public  Methods                           ****/
         /***************************************************/
 
+        [Description("Calculates the Rasti (Rapid Speech Transmission Index) at a receiver as a weighted average of the signal to noise ratios at 500 Hz and 2000 Hz.")]
+        [Input("receiver", "The receiver to calculate the Rasti for.")]
+        [Input("speakers", "The speakers emitting the sound.")]
+        [Input("room", "The room containing the receiver and speakers.")]
+        [Input("sabineTime", "The Sabine reverberation time of the room.", typeof(Time))]
+        [Input("envNoise", "The level of background noise in the room.", typeof(SoundPressureLevel))]
+        [Output("rasti", "The Rasti result for the receiver.")]
         public static Rasti Rasti(this Receiver receiver, List<Speaker> speakers, Room room, double sabineTime, double envNoise)
         {
             SnRatio apparentSn500 = receiver.SignalToNoise(speakers, room, sabineTime, envNoise, Frequency.Hz500);

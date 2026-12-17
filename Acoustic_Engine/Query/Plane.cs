@@ -21,8 +21,10 @@
  */
 
 using BH.oM.Acoustic;
+using BH.oM.Base.Attributes;
 using BH.oM.Geometry;
 using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace BH.Engine.Acoustic
 {
@@ -32,6 +34,9 @@ namespace BH.Engine.Acoustic
         /**** Public  Methods                           ****/
         /***************************************************/
 
+        [Description("Gets the plane of an acoustic panel, defined by the first three vertices of its surface mesh.")]
+        [Input("panel", "The acoustic panel to get the plane of.")]
+        [Output("plane", "The plane defined by the first three vertices of the surface mesh of the panel.")]
         public static Plane Plane(this Panel panel)
         {
             if(panel == null)

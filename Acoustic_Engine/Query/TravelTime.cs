@@ -20,7 +20,10 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using System.ComponentModel;
 using BH.oM.Acoustic;
+using BH.oM.Base.Attributes;
+using BH.oM.Quantities.Attributes;
 
 namespace BH.Engine.Acoustic
 {
@@ -30,6 +33,9 @@ namespace BH.Engine.Acoustic
         /**** Public  Methods                           ****/
         /***************************************************/
 
+        [Description("Calculates the time it takes for sound to travel along the full path of an acoustic ray.")]
+        [Input("ray", "The ray to calculate the travel time for.")]
+        [Output("travelTime", "The time it takes for sound to travel along the path of the ray.", typeof(Time))]
         public static double TravelTime(this Ray ray)
         {
             if(ray == null)

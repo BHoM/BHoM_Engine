@@ -20,7 +20,10 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using System.ComponentModel;
 using BH.oM.Acoustic;
+using BH.oM.Base.Attributes;
+using BH.oM.Quantities.Attributes;
 
 namespace BH.Engine.Acoustic
 {
@@ -30,6 +33,9 @@ namespace BH.Engine.Acoustic
         /**** Public  Methods                           ****/
         /***************************************************/
 
+        [Description("Gets the total length of the path of an acoustic ray.")]
+        [Input("ray", "The ray to get the length of.")]
+        [Output("length", "The total length of the path of the ray.", typeof(Length))]
         public static double Length(this Ray ray)
         {
             if(ray == null)

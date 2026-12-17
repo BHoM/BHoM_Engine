@@ -22,9 +22,11 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using BH.oM.Acoustic;
 using BH.oM.Geometry;
 using BH.Engine.Geometry;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Acoustic
 {
@@ -34,6 +36,10 @@ namespace BH.Engine.Acoustic
         /**** Public  Methods                           ****/
         /***************************************************/
 
+        [Description("Calculates the sound level of an acoustic ray from the lengths of the segments of its path.")]
+        [Input("ray", "The ray to calculate the sound level for.")]
+        [Input("frequency", "The frequency to assign to the resulting sound level.")]
+        [Output("soundLevel", "The sound level of the ray.")]
         public static SoundLevel SoundLevel(this Ray ray, Frequency frequency = Frequency.Sum)
         {
             if(ray == null)

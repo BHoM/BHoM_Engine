@@ -20,7 +20,10 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using System.ComponentModel;
 using BH.oM.Acoustic;
+using BH.oM.Base.Attributes;
+using BH.oM.Quantities.Attributes;
 
 namespace BH.Engine.Acoustic
 {
@@ -30,6 +33,10 @@ namespace BH.Engine.Acoustic
         /**** Public  Methods                           ****/
         /***************************************************/
 
+        [Description("Calculates the reverberation time of a room from its volume and total absorption, using Sabine's formula.")]
+        [Input("room", "The room to calculate the reverberation time for.")]
+        [Input("roomAbsorbtion", "The total absorption of the room, expressed as an equivalent absorption area.", typeof(Area))]
+        [Output("sabineTime", "The Sabine reverberation time of the room.", typeof(Time))]
         public static double SabineTime(this Room room, double roomAbsorbtion)
         {
             if(room == null)

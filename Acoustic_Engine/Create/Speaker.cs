@@ -21,8 +21,10 @@
  */
 
 using BH.oM.Acoustic;
+using BH.oM.Base.Attributes;
 using BH.oM.Geometry;
 using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace BH.Engine.Acoustic
 {
@@ -32,6 +34,12 @@ namespace BH.Engine.Acoustic
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates an acoustic Speaker from its location, direction and emissive level, using default gains for the 500 Hz and 2000 Hz frequencies.")]
+        [InputFromProperty("location")]
+        [InputFromProperty("direction")]
+        [InputFromProperty("emissiveLevel")]
+        [InputFromProperty("category")]
+        [Output("speaker", "The created acoustic Speaker.")]
         public static Speaker Speaker(Point location, Vector direction = null, double emissiveLevel = 100, string category = "Omni")
         {
             return new Speaker()
@@ -46,6 +54,13 @@ namespace BH.Engine.Acoustic
 
         /***************************************************/
 
+        [Description("Creates an acoustic Speaker from its location, direction and category, with optional gains and directivity per frequency.")]
+        [InputFromProperty("location")]
+        [InputFromProperty("direction")]
+        [InputFromProperty("category")]
+        [InputFromProperty("gains")]
+        [InputFromProperty("directivity")]
+        [Output("speaker", "The created acoustic Speaker.")]
         public static Speaker Speaker(Point location, Vector direction, string category, Dictionary<Frequency, double> gains = null, Dictionary<Frequency, double[,]> directivity = null)
         {
             return new Speaker()

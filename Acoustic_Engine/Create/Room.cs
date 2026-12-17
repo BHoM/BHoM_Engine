@@ -21,8 +21,10 @@
  */
 
 using BH.oM.Acoustic;
+using BH.oM.Base.Attributes;
 using BH.oM.Geometry;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 
 namespace BH.Engine.Acoustic
@@ -33,6 +35,11 @@ namespace BH.Engine.Acoustic
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates an acoustic Room from its area, its volume and a set of sample points. A Receiver is created at each of the points.")]
+        [Input("points", "Positions of the sample points in the room. A Receiver is created at each of them.")]
+        [InputFromProperty("area")]
+        [InputFromProperty("volume")]
+        [Output("room", "The created acoustic Room.")]
         public static Room Room(List<Point> points, double area, double volume)
         {
             return new Room()
@@ -45,6 +52,11 @@ namespace BH.Engine.Acoustic
 
         /***************************************************/
 
+        [Description("Creates an acoustic Room from its area, its volume and the receivers used as samples.")]
+        [InputFromProperty("receivers", "Samples")]
+        [InputFromProperty("area")]
+        [InputFromProperty("volume")]
+        [Output("room", "The created acoustic Room.")]
         public static Room Room(List<Receiver> receivers, double area, double volume)
         {
             return new Room()

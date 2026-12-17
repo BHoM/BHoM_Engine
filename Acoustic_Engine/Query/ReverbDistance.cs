@@ -21,7 +21,10 @@
  */
 
 using BH.oM.Acoustic;
+using BH.oM.Base.Attributes;
+using BH.oM.Quantities.Attributes;
 using System;
+using System.ComponentModel;
 
 namespace BH.Engine.Acoustic
 {
@@ -31,6 +34,10 @@ namespace BH.Engine.Acoustic
         /**** Public  Methods                           ****/
         /***************************************************/
 
+        [Description("Calculates the reverberation distance of a room from its volume and reverberation time, using an approximation of Sabine's reverberation formula.")]
+        [Input("room", "The room to calculate the reverberation distance for.")]
+        [Input("revTime", "The reverberation time of the room.", typeof(Time))]
+        [Output("reverbDistance", "The reverberation distance of the room.", typeof(Length))]
         public static double ReverbDistance(this Room room, double revTime)
         {
             if(room == null)
