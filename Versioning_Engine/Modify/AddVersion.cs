@@ -22,7 +22,9 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using BH.oM.Base;
+using BH.oM.Base.Attributes;
 using MongoDB.Bson;
 using MongoDB.Bson.IO;
 
@@ -34,6 +36,8 @@ namespace BH.Engine.Versioning
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Adds the current BHoM version to a BSON document.")]
+        [Input("document", "The BSON document to add the version to.")]
         public static void AddVersion(this BsonDocument document)
         {
             if (document != null)
@@ -42,6 +46,8 @@ namespace BH.Engine.Versioning
 
         /***************************************************/
 
+        [Description("Writes the current BHoM version to the document being created by a BSON writer.")]
+        [Input("writer", "The BSON writer to write the version with.")]
         public static void AddVersion(this IBsonWriter writer)
         {
             if (writer != null)

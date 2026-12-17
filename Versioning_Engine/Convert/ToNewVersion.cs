@@ -72,6 +72,7 @@ namespace BH.Engine.Versioning
 
         [Description("Upgrades the input Bson document so it aligns with the current version of the BHoM.")]
         [Input("document", "Bson document that needs to be upgraded.")]
+        [Input("version", "The BHoM version the document was created with. If not provided, it is extracted from the document.")]
         [Output("upgraded", "Upgraded Bson document that is compatible with the current version of the BHoM.")]
         public static BsonDocument ToNewVersion(this BsonDocument document, string version = "")
         {

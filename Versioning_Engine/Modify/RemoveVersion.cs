@@ -22,7 +22,9 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using BH.oM.Base;
+using BH.oM.Base.Attributes;
 using MongoDB.Bson;
 
 namespace BH.Engine.Versioning
@@ -34,6 +36,8 @@ namespace BH.Engine.Versioning
         /***************************************************/
         /***************************************************/
 
+        [Description("Removes the BHoM version from a BSON document.")]
+        [Input("document", "The BSON document to remove the version from.")]
         public static void RemoveVersion(this BsonDocument document)
         {
             if (document != null)
