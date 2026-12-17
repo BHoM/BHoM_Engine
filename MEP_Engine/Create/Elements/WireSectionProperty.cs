@@ -39,6 +39,7 @@ namespace BH.Engine.MEP
         [Input("sectionProfile", "A base ShapeProfile upon which to base the composite section.")]
         [Input("conductiveMaterial", "Material properties for the Wire object.")]
         [Input("insulationMaterial", "Material properties for the insulation material, or material that wraps the exterior of the Wire object.")]
+        [InputFromProperty("name")]
         [Output("wireSectionProperty", "Wire Section property used to provide accurate wire assembly and capacities.")]
         public static WireSectionProperty WireSectionProperty(SectionProfile sectionProfile, Material conductiveMaterial = null, Material insulationMaterial = null, string name = "")
         {

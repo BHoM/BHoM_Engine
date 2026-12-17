@@ -39,6 +39,7 @@ namespace BH.Engine.MEP
         [Input("sectionProfile", "A base ShapeProfile upon which to base the composite section.")]
         [Input("pipeMaterial", "Material properties for the Pipe object.")]
         [Input("insulationMaterial", "Material properties for the insulation material, or material that wraps the exterior of the Pipe object.")]
+        [InputFromProperty("name")]
         [Output("pipeSectionProperty", "Pipe Section property used to provide accurate pipe assembly and capacities.")]
         public static PipeSectionProperty PipeSectionProperty(SectionProfile sectionProfile, Material pipeMaterial = null, Material insulationMaterial = null, string name = "")
         {

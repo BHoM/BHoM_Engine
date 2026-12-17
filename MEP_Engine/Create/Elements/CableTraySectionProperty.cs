@@ -38,6 +38,7 @@ namespace BH.Engine.MEP
         [Description("Creates a composite Cable Tray sectionProfile.")]
         [Input("material", "A base ShapeProfile upon which to base the composite section.")]
         [Input("sectionProfile", "A base ShapeProfile upon which to base the composite section.")]
+        [InputFromProperty("name")]
         [Output("cableTraySectionProperty", "Cable Tray Section property used to provide accurate Cable Tray assembly and capacities.")]
         public static CableTraySectionProperty CableTraySectionProperty(Material material, SectionProfile sectionProfile, string name = "")
         {
