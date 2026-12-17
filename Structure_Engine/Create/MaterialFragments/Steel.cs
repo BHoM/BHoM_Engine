@@ -44,6 +44,8 @@ namespace BH.Engine.Structure
         [InputFromProperty("thermalExpansionCoeff")]
         [InputFromProperty("density")]
         [InputFromProperty("dampingRatio")]
+        [InputFromProperty("yieldStress")]
+        [InputFromProperty("ultimateStress")]
         [Output("steel", "The created structural Steel material fragment.")]
         public static Steel Steel(string name, double youngsModulus = 210000000000, double poissonsRatio = 0.3, double thermalExpansionCoeff = 0.000012, double density = 7850, double dampingRatio = 0, double yieldStress = 0, double ultimateStress = 0)
         {

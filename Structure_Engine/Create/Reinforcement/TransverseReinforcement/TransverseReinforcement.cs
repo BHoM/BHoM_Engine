@@ -40,7 +40,7 @@ namespace BH.Engine.Structure
         /***************************************************/
 
         [Description("Creates a TransverseReinforcement placing rebars across a straight line along the ConcreteSection.")]
-        [InputFromProperty("curveLayout")]
+        [InputFromProperty("curveLayout", "CenterlineLayout")]
         [InputFromProperty("diameter")]
         [InputFromProperty("spacing")]
         [InputFromProperty("adjustSpacingToFit")]

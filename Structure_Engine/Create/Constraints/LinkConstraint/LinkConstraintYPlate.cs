@@ -36,6 +36,9 @@ namespace BH.Engine.Structure
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates a LinkConstraint where only the translation in the y-direction and the rotations about the x- and z-axes are linked.")]
+        [InputFromProperty("name")]
+        [Output("linkConstraint", "The created LinkConstraint.")]
         public static LinkConstraint LinkConstraintYPlate(string name = "y-Plate")
         {
             LinkConstraint constr = new LinkConstraint();

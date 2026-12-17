@@ -43,6 +43,7 @@ namespace BH.Engine.Structure
                      "The resulting properties are oriented to the XY-Plane.")]
         [Input("curves", "Non-intersecting edge curves that make up the section.")]
         [Input("tolerance", "The angleTolerance for dividing the section curves.")]
+        [Input("computeShearArea", "If true, the shear areas are calculated as well.")]
         [Output("V", "Dictionary containing the section properties for the X and Y axis.")]
         public static Dictionary<string, double> IntegrateSection(List<ICurve> curves, double tolerance = 0.04, bool computeShearArea = true)
         {

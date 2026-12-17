@@ -24,6 +24,7 @@ using BH.oM.Structure.Elements;
 using System.Collections.Generic;
 using BH.oM.Base.Attributes;
 using System;
+using System.ComponentModel;
 
 namespace BH.Engine.Structure
 {
@@ -33,6 +34,10 @@ namespace BH.Engine.Structure
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets the average of a list of nodes, optionally weighted. This method is not yet implemented.")]
+        [Input("nodes", "The nodes to average.")]
+        [Input("weights", "The weight of each node, in the same order as the nodes.")]
+        [Output("node", "The average node.")]
         [NotImplemented]
         public static Node AverageElement(this List<Node> nodes, List<double> weights = null)
         {

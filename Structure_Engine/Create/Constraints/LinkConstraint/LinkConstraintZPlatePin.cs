@@ -36,6 +36,9 @@ namespace BH.Engine.Structure
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates a LinkConstraint where only the translation in the z-direction is linked, and the rotations of the secondary nodes are not linked to the primary.")]
+        [InputFromProperty("name")]
+        [Output("linkConstraint", "The created LinkConstraint.")]
         public static LinkConstraint LinkConstraintZPlatePin(string name = "z-Plate Pin")
         {
             LinkConstraint constr = new LinkConstraint();
