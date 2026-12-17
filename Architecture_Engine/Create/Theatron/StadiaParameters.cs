@@ -34,6 +34,7 @@ namespace BH.Engine.Architecture.Theatron
         /***************************************************/
         [Description("Create a default set of stadia parameters.")]
         [Input("scale", "Optional input to scale from default values.")]
+        [Output("stadiaParameters", "The created default StadiaParameters.")]
         public static StadiaParameters StadiaParameters(double scale = 1.0)
         {
             return new StadiaParameters
@@ -82,6 +83,7 @@ namespace BH.Engine.Architecture.Theatron
         [Input("activityArea", "ActivityArea defines playing area and a focal point.")]
         [Input("pitchLength", "Length of the pitch.")]
         [Input("pitchWidth", "Width of the pitch.")]
+        [Output("stadiaParameters", "The created StadiaParameters.")]
         public static StadiaParameters StadiaParameters(double structBayWidth = 7.5,double cornerRadius = 10.0,double sideBound = 6.7,
             double endBound = 7.8,double sideRadius = 240.0,double endRadius = 200.0,double theatronRadius = 100.0,int numCornerBays = 7,
             StadiaType typeOfBowl = StadiaType.EightArc, double cornerFraction = 0.5,ActivityArea activityArea = null, double pitchLength = 90, double pitchWidth =45)

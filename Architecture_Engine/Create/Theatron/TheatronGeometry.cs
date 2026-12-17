@@ -40,6 +40,7 @@ namespace BH.Engine.Architecture.Theatron
         [Input("profile", "The TheatronFullProfile used in defining the plan.")]
         [Input("sParams", "The StadiaParameters.")]
         [Input("pParams", "List of the ProfileParameters.")]
+        [Output("theatronGeometry", "The created TheatronGeometry for the full stadium.")]
         public static TheatronGeometry TheatronGeometry(TheatronPlan planFull, TheatronFullProfile profile, StadiaParameters sParams, List<ProfileParameters> pParams)
         {
             if(planFull == null)
@@ -72,6 +73,7 @@ namespace BH.Engine.Architecture.Theatron
         [Input("structuralOrigins", "List of ProfileOrigins to orientate of the structural sections.")]
         [Input("profile", "The TheatronFullProfile.")]
         [Input("pParams", "List of the ProfileParameters.")]
+        [Output("theatronGeometry", "The created partial TheatronGeometry.")]
         public static TheatronGeometry TheatronGeometry(List<ProfileOrigin> structuralOrigins, TheatronFullProfile profile, List<ProfileParameters> pParams)
         {
             if(structuralOrigins == null)
@@ -106,6 +108,7 @@ namespace BH.Engine.Architecture.Theatron
         [Input("planPart", "The partial TheatronPlan.")]
         [Input("profile", "The TheatronFullProfile.")]
         [Input("pParams", "List of the ProfileParameters.")]
+        [Output("theatronGeometry", "The created partial TheatronGeometry.")]
         public static TheatronGeometry TheatronGeometry(TheatronPlan planPart, TheatronFullProfile profile, List<ProfileParameters> pParams)
         {
             if (planPart == null)

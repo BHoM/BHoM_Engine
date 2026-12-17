@@ -38,6 +38,7 @@ namespace BH.Engine.Architecture.Theatron
         /***************************************************/
         [Description("Create an activityArea rectangle with width: 60 and length: 90, focal point is at 0,0,0.")]
         [Input("scale", "Optional input to scale from default values.")]
+        [Output("activityArea", "The created ActivityArea.")]
         public static ActivityArea ActivityArea(double scale = 1.0)
         {
             var p1 = Geometry.Create.Point(30*scale, 45 * scale, 0);
@@ -55,6 +56,7 @@ namespace BH.Engine.Architecture.Theatron
         [Description("Create an activityArea rectangle, focal point is at 0,0,0.")]
         [Input("width", "Optional, width default is 60.")]
         [Input("length", "Optional, length default is 90.")]
+        [Output("activityArea", "The created ActivityArea.")]
         public static ActivityArea ActivityArea(double width = 60, double length = 90)
         {
             var p1 = Geometry.Create.Point(width/2, length/2, 0);
@@ -72,6 +74,7 @@ namespace BH.Engine.Architecture.Theatron
         [Description("Create an ActivityArea from any closed polyline and a focal point.")]
         [Input("activityArea", "Closed polyline defining the activity area.")]
         [Input("activityFocalPoint", "Point defining the centre of attention for the activity area.")]
+        [Output("activityArea", "The created ActivityArea.")]
         public static ActivityArea ActivityArea(Polyline activityArea, Point activityFocalPoint)
         {
             if(activityArea == null)

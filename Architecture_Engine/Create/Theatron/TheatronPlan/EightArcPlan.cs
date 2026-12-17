@@ -22,9 +22,11 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using BH.oM.Geometry;
 using BH.oM.Geometry.CoordinateSystem;
 using BH.oM.Architecture.Theatron;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Architecture.Theatron
 {
@@ -33,6 +35,9 @@ namespace BH.Engine.Architecture.Theatron
         /***************************************************/
         /**** Public Methods                            ****/
         /***************************************************/
+        [Description("Creates a theatron plan made up of eight arcs, with separate radii for the sides, ends and corners, from the stadia parameters.")]
+        [Input("parameters", "The stadia parameters defining the pitch, radii, corners and structural bays of the plan.")]
+        [Output("theatronPlan", "The created eight arc TheatronPlan.")]
         public static TheatronPlan EightArcPlan(StadiaParameters parameters)
         {
             if (parameters == null)

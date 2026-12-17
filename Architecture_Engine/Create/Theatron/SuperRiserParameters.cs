@@ -34,6 +34,7 @@ namespace BH.Engine.Architecture.Theatron
         /***************************************************/
         [Description("Create a default set of super riser parameters.")]
         [Input("scale", "Optional input to scale from default values.")]
+        [Output("superRiserParameters", "The created default SuperRiserParameters.")]
         public static SuperRiserParameters SuperRiserParameters(double scale = 1.0)
         {
             return new SuperRiserParameters
@@ -53,6 +54,7 @@ namespace BH.Engine.Architecture.Theatron
         [Input("superRiser", "Is there a super riser (accessible row)?")]
         [Input("superRiserStart", "What row does the super riser start?")]
         [Input("superRiserKerbWidth", "Optional scale if working units are not metres.")]
+        [Output("superRiserParameters", "The created SuperRiserParameters.")]
 
         public static SuperRiserParameters SuperRiserParameters(bool superRiser = false, int superRiserStart = 10, double superRiserKerbWidth = 0.15)
 

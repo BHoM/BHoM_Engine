@@ -34,6 +34,7 @@ namespace BH.Engine.Architecture.Theatron
         /***************************************************/
         [Description("Create a default set of vomitory parameters.")]
         [Input("scale", "Optional input to scale from default values.")]
+        [Output("vomitoryParameters", "The created default VomitoryParameters.")]
         public static VomitoryParameters VomitoryParameters(double scale = 1.0)
         {
             return new VomitoryParameters
@@ -52,6 +53,7 @@ namespace BH.Engine.Architecture.Theatron
         [Input("vomitory", "Is there a vomitory?")]
         [Input("vomitoryStartRow", "What row does the vomitory start? (If there is a super riser the vomitory will start at the same row as the super riser).")]
         [Input("vomitoryWidth", "Width of aisle at vomitory.")]
+        [Output("vomitoryParameters", "The created VomitoryParameters.")]
         
         public static VomitoryParameters VomitoryParameters(bool vomitory = false, int vomitoryStartRow = 10, double vomitoryWidth = 1.2)
         {

@@ -38,6 +38,7 @@ namespace BH.Engine.Architecture.Theatron
         [Description("Create a ProfileOrigin for a structural section, comprised of origin and section direction.")]
         [Input("origin", "Origin point for the section.")]
         [Input("direction", "Horizontal Vector defining the direction of the section.")]
+        [Output("profileOrigin", "The created ProfileOrigin.")]
         public static ProfileOrigin ProfileOrigin(Point origin, Vector direction)
         {
             if(direction == null)

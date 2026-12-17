@@ -46,6 +46,7 @@ namespace BH.Engine.Architecture.Theatron
         [Input("t", "SeatingBlockType.")]
         [Input("seatWidth", "Width of seats.")]
         [Input("aisleWidth", "Width of asile at vomitory.")]
+        [Output("seatingBlock", "The created SeatingBlock.")]
         public static SeatingBlock SeatingBlock(ProfileOrigin start, ProfileOrigin vom, ProfileOrigin end, SeatingBlockType t, double seatWidth, double aisleWidth)
         {
             if(start == null)

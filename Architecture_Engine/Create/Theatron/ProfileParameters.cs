@@ -36,6 +36,7 @@ namespace BH.Engine.Architecture.Theatron
         /***************************************************/
         [Description("Create a default set of profile parameters.")]
         [Input("scale", "Optional scale if working units are not metres.")]
+        [Output("profileParameters", "The created default ProfileParameters.")]
         
         public static ProfileParameters ProfileParameters(double scale = 1.0)
         {
@@ -77,6 +78,10 @@ namespace BH.Engine.Architecture.Theatron
         [Input("numRows", "Number of rows.")]
         [Input("boardHeight", "Height of advertising signage infront of seating.")]
         [Input("riserRounding", "Round riser heights are rounded to multiples of this value.")]
+        [Input("eyePositionParameters", "Parameters defining the position of the eyes of the spectators. Default parameters are used if not provided.")]
+        [Input("vomitoryParameters", "Parameters defining the vomitory. Default parameters are used if not provided.")]
+        [Input("superRiserParameters", "Parameters defining the super riser. Default parameters are used if not provided.")]
+        [Output("profileParameters", "The created ProfileParameters.")]
         
        
         public static ProfileParameters ProfileParameters(double startX=5.0,double startZ=1.0,double rowWidth=0.8,double targetC =0.09,
