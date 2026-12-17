@@ -37,6 +37,8 @@ namespace BH.Engine.Library
         /***************************************************/
 
         [Description("Determines whether if the Dataset is a prototype Dataset.")]
+        [Input("libraryName", "The name of the library to check.")]
+        [Output("isPrototype", "True if the Dataset is a prototype.")]
         public static bool IsPrototype(this string libraryName)
         {
             if (m_CoreDatasetNames == null)

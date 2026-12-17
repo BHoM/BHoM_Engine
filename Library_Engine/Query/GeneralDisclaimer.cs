@@ -36,6 +36,7 @@ namespace BH.Engine.Library
         /***************************************************/
 
         [Description("General disclaimer for all BHoM Datasets.")]
+        [Output("disclaimer", "The text of the general disclaimer.")]
         public static string GeneralDisclaimer()
         {
             return "Although care has taken to reasonably endeavour that all information contained herein is accurate, the BHoM contributors assume no responsibility for any errors in or misinterpretations of such information or any loss or damage arising from or related to its use or reliance on the contents.";

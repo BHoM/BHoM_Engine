@@ -39,6 +39,8 @@ namespace BH.Engine.Library
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets a Tree of all available libraries, organised by their folder structure.")]
+        [Output("tree", "The tree of available libraries.")]
         public static Tree<string> LibraryTree()
         {
             if (m_dbTree == null || m_dbTree.Count() == 0 || m_dbTree.Children.Count == 0)

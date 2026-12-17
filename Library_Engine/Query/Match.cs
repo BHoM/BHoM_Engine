@@ -22,11 +22,13 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using BH.oM.Base;
 using BH.Engine.Reflection;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Library
 {
@@ -36,6 +38,12 @@ namespace BH.Engine.Library
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets the first object with a given name from a library, optionally ignoring white space and casing.")]
+        [Input("libraryName", "The name of the library to search.")]
+        [Input("objectName", "The name of the object to find.")]
+        [Input("removeWhiteSpace", "If true, white space is ignored when comparing names.")]
+        [Input("ignoreCase", "If true, casing is ignored when comparing names.")]
+        [Output("object", "The first object with a matching name. Null if no match is found.")]
         public static IBHoMObject Match(string libraryName, string objectName, bool removeWhiteSpace = true, bool ignoreCase = true)
         {
             objectName = removeWhiteSpace ? objectName.Replace(" ", "") : objectName;
@@ -54,6 +62,11 @@ namespace BH.Engine.Library
 
         /***************************************************/
 
+        [Description("Gets all objects from a library where the given property matches the given value.")]
+        [Input("libraryName", "The name of the library to search.")]
+        [Input("propertyName", "The name of the property to compare.")]
+        [Input("value", "The text representation of the value the property needs to have.")]
+        [Output("objects", "The objects with a matching property value.")]
         public static List<IBHoMObject> Match(string libraryName, string propertyName, string value)
         {
             return Library(libraryName).StringMatch(propertyName, value);

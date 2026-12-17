@@ -22,9 +22,11 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Library
 {
@@ -34,6 +36,9 @@ namespace BH.Engine.Library
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets the names of all objects in a library.")]
+        [Input("libraryName", "The name of the library to get the object names from.")]
+        [Output("names", "The names of all objects in the library.")]
         public static List<string> Names(string libraryName)
         {
             return Library(libraryName).Select(x => x.Name).ToList();

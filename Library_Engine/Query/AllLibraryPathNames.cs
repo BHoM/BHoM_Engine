@@ -22,9 +22,11 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Library
 {
@@ -34,6 +36,8 @@ namespace BH.Engine.Library
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets all names that can be used to access the available libraries, including library names, folder names and full paths.")]
+        [Output("names", "All names that can be used to access the available libraries.")]
         public static List<string> AllLibraryPathNames()
         {
             return LibraryPaths().Keys.ToList();

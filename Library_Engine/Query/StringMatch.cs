@@ -22,11 +22,13 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using BH.oM.Base;
 using BH.Engine.Base;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Library
 {
@@ -37,6 +39,11 @@ namespace BH.Engine.Library
         /***************************************************/
 
         //TODO: Move this extension method to somewhere else. Reflection_Engine/BHoM_Engine
+        [Description("Filters a list of objects, keeping only those where the text representation of the given property matches the given value.")]
+        [Input("objects", "The objects to filter.")]
+        [Input("propertyName", "The name of the property to compare.")]
+        [Input("value", "The text representation of the value the property needs to have.")]
+        [Output("objects", "The objects with a matching property value.")]
         public static List<IBHoMObject> StringMatch(this List<IBHoMObject> objects, string propertyName, string value)
         {
             return objects.Where(x => x.PropertyValue(propertyName).ToString() == value).ToList();
