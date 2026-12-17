@@ -37,7 +37,7 @@ namespace BH.Engine.Geometry
         /***************************************************/
 
         [Description("Creates a Polyline based on a collection of points.")]
-        [InputFromProperty("points")]
+        [InputFromProperty("points", "ControlPoints")]
         [Output("pLine", "The created Polyline.")]
         public static Polyline Polyline(IEnumerable<Point> points)
         {
