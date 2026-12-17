@@ -93,7 +93,12 @@ namespace BH.Engine.Graphics
 
         /***************************************************/
 
-        public static List<ICurve> Marker(this IMarker markerr, Point end, Vector direction)
+        [Description("Fallback for marker types that are not supported. Returns an empty list of curves.")]
+        [Input("marker", "The marker to query the curves from.")]
+        [Input("end", "Point where the marker is attached.")]
+        [Input("direction", "Vector representing the direction of the marker.")]
+        [Output("marker curves", "Empty collection of curves.")]
+        public static List<ICurve> Marker(this IMarker marker, Point end, Vector direction)
         {
             return new List<ICurve>();
         }

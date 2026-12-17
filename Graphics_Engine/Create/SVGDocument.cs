@@ -20,9 +20,11 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using BH.oM.Base.Attributes;
 using BH.oM.Geometry;
 using BH.oM.Graphics;
 using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace BH.Engine.Graphics
 {
@@ -32,6 +34,9 @@ namespace BH.Engine.Graphics
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates an SVGDocument from a list of SVGObjects, with the canvas set to the bounds of the objects.")]
+        [InputFromProperty("svgObjects", "SVGObjects")]
+        [Output("svgDocument", "The created SVGDocument.")]
         public static SVGDocument SVGDocument(this List<SVGObject> svgObjects)
         {
             return new SVGDocument { SVGObjects = svgObjects, Canvas = Query.Bounds(svgObjects) };
@@ -39,6 +44,10 @@ namespace BH.Engine.Graphics
 
         /***************************************************/
 
+        [Description("Creates an SVGDocument from a list of SVGObjects and a bounding box defining the canvas.")]
+        [InputFromProperty("svgObjects", "SVGObjects")]
+        [InputFromProperty("canvas")]
+        [Output("svgDocument", "The created SVGDocument.")]
         public static SVGDocument SVGDocument(List<SVGObject> svgObjects, BoundingBox canvas)
         {
             return new SVGDocument { SVGObjects = svgObjects, Canvas = canvas };

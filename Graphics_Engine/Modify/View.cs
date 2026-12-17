@@ -75,6 +75,9 @@ namespace BH.Engine.Graphics
         /**** Fallback Methods                          ****/
         /***************************************************/
 
+        [Description("Fallback for view types that are not supported. Leaves the dataset unchanged.")]
+        [Input("view", "The configuration properties for the view representation.")]
+        [Input("dataset", "Dataset to generate a view of.")]
         public static void View(this IView view, Dataset dataset)
         {
 

@@ -33,6 +33,7 @@ namespace BH.Engine.Graphics
     public static partial class Query
     {
         [Description("Query and object to see if it is a numeric type.")]
+        [Input("o", "The object to check.")]
         [Output("numeric", "Boolean indicating if the object is numeric.")]
         public static bool IsNumericType(this object o)
         {

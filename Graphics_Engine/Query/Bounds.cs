@@ -24,6 +24,7 @@ using BH.oM.Geometry;
 using BH.oM.Graphics;
 using System.Collections.Generic;
 using BH.Engine.Geometry;
+using BH.oM.Base.Attributes;
 using System.Linq;
 using System.ComponentModel;
 
@@ -36,6 +37,8 @@ namespace BH.Engine.Graphics
         /***************************************************/
 
         [Description("Computes and returns the BoundingBox of the SVGObject which is the concatenated BoundingBox of all Shapes contained within the object.")]
+        [Input("svg", "The SVGObject to get the bounds of.")]
+        [Output("bounds", "The BoundingBox of the object.")]
         public static BoundingBox Bounds(this SVGObject svg)
         {
             if(svg == null)
@@ -56,6 +59,8 @@ namespace BH.Engine.Graphics
         /***************************************************/
 
         [Description("Computes and returns the full BoundingBox of all SVGObject in the provided list.")]
+        [Input("svg", "The SVGObjects to get the bounds of.")]
+        [Output("bounds", "The BoundingBox enclosing all of the objects.")]
         public static BoundingBox Bounds(this List<SVGObject> svg)
         {
             if (svg == null)
@@ -75,6 +80,8 @@ namespace BH.Engine.Graphics
         /***************************************************/
 
         [Description("Returns the BoundingBox of the SVGDocument which is the Canvas.")]
+        [Input("svg", "The SVGDocument to get the bounds of.")]
+        [Output("bounds", "The canvas of the document.")]
         public static BoundingBox Bounds(this SVGDocument svg)
         {
             if (svg == null)
@@ -89,6 +96,8 @@ namespace BH.Engine.Graphics
         /***************************************************/
 
         [Description("Computes and returns the full BoundingBox of all SVGDocuments in the provided list.")]
+        [Input("svg", "The SVGDocuments to get the bounds of.")]
+        [Output("bounds", "The BoundingBox enclosing all of the documents.")]
         public static BoundingBox Bounds(this List<SVGDocument> svg)
         {
             if (svg == null)
@@ -108,6 +117,8 @@ namespace BH.Engine.Graphics
         /***************************************************/
 
         [Description("Computes and returns the BoundingBox of the RenderMesh as the bounding box of all Vertices.")]
+        [Input("renderMesh", "The RenderMesh to get the bounds of.")]
+        [Output("bounds", "The BoundingBox of the mesh.")]
         public static BoundingBox Bounds(this RenderMesh renderMesh)
         {
             if(renderMesh == null)
@@ -122,6 +133,8 @@ namespace BH.Engine.Graphics
         /***************************************************/
 
         [Description("Computes and returns the BoundingBox of the RenderPoint as the bounding box of its Point.")]
+        [Input("renderPoint", "The RenderPoint to get the bounds of.")]
+        [Output("bounds", "The BoundingBox of the point.")]
         public static BoundingBox Bounds(this RenderPoint renderPoint)
         {
             if (renderPoint == null)
@@ -136,6 +149,8 @@ namespace BH.Engine.Graphics
         /***************************************************/
 
         [Description("Computes and returns the BoundingBox of the RenderGeometry as the bounding box of its Geometry.")]
+        [Input("renderGeometry", "The RenderGeometry to get the bounds of.")]
+        [Output("bounds", "The BoundingBox of the geometry.")]
         public static BoundingBox Bounds(this RenderGeometry renderGeometry)
         {
             if (renderGeometry == null)
@@ -152,6 +167,8 @@ namespace BH.Engine.Graphics
         /***************************************************/
 
         [Description("Computes and returns the BoundingBox of the IRender.")]
+        [Input("render", "The render object to get the bounds of.")]
+        [Output("bounds", "The BoundingBox of the render object.")]
         public static BoundingBox IBounds(this IRender render)
         {
             if (render == null)
