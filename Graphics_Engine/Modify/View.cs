@@ -52,7 +52,25 @@ namespace BH.Engine.Graphics
 
             View(view as dynamic, dataset);
         }
-        
+
+        /***************************************************/
+
+        [Description("Modifies a dataset by adding representation fragments to define a view of the data.")]
+        [Input("view", "The configuration properties for the view representation.")]
+        [Input("dataset", "Dataset of a BH.oM.Analytical.Elements.Graph where Graph.Entities are one element of type BHoMGroup in Dataset.Data and Graph.Relations are another element of type BHoMGroup in Dataset.Data.")]
+        public static void View(this DependencyChart view, Dataset dataset)
+        {
+            if (view == null || dataset == null)
+            {
+                BH.Engine.Base.Compute.RecordError("Cannot modify a view if the view or dataset are null.");
+                return;
+            }
+
+            view.Boxes.IRepresentationFragment(dataset, view.ViewConfig);
+
+            view.Links.IRepresentationFragment(dataset, view.ViewConfig);
+        }
+
         /***************************************************/
         /**** Fallback Methods                          ****/
         /***************************************************/
