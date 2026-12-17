@@ -51,6 +51,7 @@ namespace BH.Engine.Matter
 
         [Description("Calculates an aggregate MaterialComposition from a collection of elements.")]
         [Input("elements", "The elements to iterate over in generation of the MaterialCombination.")]
+        [Input("comparisonConfig", "Settings used for deciding whether two materials are the same. Default settings are used if not provided.")]
         [Output("materialComposition", "A MaterialComposition containing the unique materials across all elements and their relative proportions.")]
         public static MaterialComposition AggregateMaterialComposition(IEnumerable<IElementM> elements, BaseComparisonConfig comparisonConfig = null)
         {
@@ -62,6 +63,7 @@ namespace BH.Engine.Matter
         [Description("Calculates an aggregate MaterialComposition from a collection individual MaterialCompositions and their relative ratios.")]
         [Input("materialCompositions", "The individual MaterialCompositions to aggregate together.")]
         [Input("ratios", "The relative volumetric based ratios of each MaterialComposition. The number of ratios must match the number of MaterialCompositions.", typeof(Ratio))]
+        [Input("comparisonConfig", "Settings used for deciding whether two materials are the same. Default settings are used if not provided.")]
         [Output("materialComposition", "A MaterialComposition incorporating the provided materials from each individual MaterialComposition and newly calculated ratios, factoring both the input ratio values and the individual Material ratios in the existing MaterialCompositions.")]
         public static MaterialComposition AggregateMaterialComposition(IEnumerable<MaterialComposition> materialCompositions, IEnumerable<double> ratios, BaseComparisonConfig comparisonConfig = null)
         {
