@@ -72,8 +72,8 @@ namespace BH.Engine.Structure
 
         [Description("Creates a point load to be applied to Bar elements.")]
         [InputFromProperty("loadcase")]
-        [Input("objects", "The collection of Bars the load should be applied to.")]
         [InputFromProperty("distFromA")]
+        [Input("objects", "The collection of Bars the load should be applied to.")]
         [InputFromProperty("force")]
         [InputFromProperty("moment")]
         [InputFromProperty("axis")]

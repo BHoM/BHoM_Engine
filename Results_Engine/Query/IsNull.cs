@@ -38,8 +38,8 @@ namespace BH.Engine.Results
 
         [Description("Checks if a Result is null and outputs relevant error message.")]
         [Input("result", "The Result to test for null.")]
-        [Input("methodName", "The name of the method to reference in the error message.")]
         [Input("msg", "Optional message to be returned in addition to the generated error message.")]
+        [Input("methodName", "The name of the method to reference in the error message.")]
         [Output("isNull", "True if the Result or its defining properties are null.")]
         public static bool IsNull<T>(this T result, string msg = "", [CallerMemberName] string methodName = "Method") where T : IResult
         {

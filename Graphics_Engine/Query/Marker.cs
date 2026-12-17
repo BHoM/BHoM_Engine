@@ -39,6 +39,7 @@ namespace BH.Engine.Graphics
         /**** Public Methods                            ****/
         /***************************************************/
         [Description("Queries a set of Marker curves from the provided marker as well as endpoint and direction.")]
+        [Input("marker", "The marker to query the curves from.")]
         [Input("end", "Point where the marker is attached.")]
         [Input("direction", "Vector representing the direction of the marker.")]
         [Output("marker curves", "Colection of curves to represent the marker.")]
@@ -56,6 +57,7 @@ namespace BH.Engine.Graphics
         /***************************************************/
 
         [Description("Queries a set of Marker arrows from the provided marker as well as endpoint and direction.")]
+        [Input("marker", "The arrow marker to query the curves from.")]
         [Input("end", "Point where the marker is attached.")]
         [Input("direction", "Vector representing the direction of the marker.")]
         [Output("marker curves", "Collection of curves to represent the marker.")]

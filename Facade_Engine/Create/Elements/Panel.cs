@@ -99,7 +99,10 @@ namespace BH.Engine.Facade
         [Description("Creates a Panel from a PlanarSurface, creating external edges from the ExternalBoundary and openings from the InternalBoundaries of the PlanarSurface.")]
         [Input("surface", "A planar surface used to define the geometry of the panel, i.e. the external edges and the openings.")]
         [InputFromProperty("construction")]
+        [Input("frameEdgeProperty", "The FrameEdgeProperty to apply to all edges of the panel.")]
         [Input("panelType", "The type of Panel this is, eg an external wall or spandrel panel.")]
+        [Input("openingConstruction", "The construction to apply to all openings of the panel.")]
+        [Input("openingFrameEdgeProperty", "The FrameEdgeProperty to apply to all edges of the openings.")]
         [Input("name", "The name of the created Panel.")]
         [Output("panel", "The created Panel.")]
         public static Panel Panel(PlanarSurface surface, Construction construction = null, FrameEdgeProperty frameEdgeProperty = null, PanelType panelType = PanelType.Undefined, IConstruction openingConstruction = null, FrameEdgeProperty openingFrameEdgeProperty = null, string name = "")
