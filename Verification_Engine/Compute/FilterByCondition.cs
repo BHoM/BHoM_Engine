@@ -21,8 +21,10 @@
  */
 
 using BH.oM.Base;
+using BH.oM.Base.Attributes;
 using BH.oM.Verification.Conditions;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 
 namespace BH.Engine.Verification
@@ -33,6 +35,10 @@ namespace BH.Engine.Verification
         /****              Public Methods               ****/
         /***************************************************/
 
+        [Description("Filters a collection of objects, keeping only those that pass the given condition.")]
+        [Input("bHoMObjects", "The objects to filter.")]
+        [Input("condition", "The condition the objects need to pass.")]
+        [Output("objects", "The objects passing the condition.")]
         public static IEnumerable<IBHoMObject> FilterByCondition(this IEnumerable<IBHoMObject> bHoMObjects, ICondition condition)
         {
             return bHoMObjects.Where(x => x?.IPasses(condition) == true);
