@@ -38,6 +38,12 @@ namespace BH.Engine.Physical
 
         [NotImplemented]
         [Description("Creates a ShapeCode object using the parameters provided. Refer to the object descriptions for alignment.")]
+        [InputFromProperty("a")]
+        [InputFromProperty("b")]
+        [InputFromProperty("c")]
+        [InputFromProperty("e")]
+        [InputFromProperty("diameter")]
+        [InputFromProperty("bendRadius")]
         [Output("shapeCode", "A ShapeCode to be used with Reinforcement objects.")]
         public static ShapeCode56 ShapeCode56(double a, double b, double c, double e, double diameter, double bendRadius)
         {
