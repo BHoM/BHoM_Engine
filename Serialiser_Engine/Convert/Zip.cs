@@ -24,6 +24,8 @@ using System.IO.Compression;
 using System.Text;
 using System.IO;
 using System;
+using System.ComponentModel;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Serialiser
 {
@@ -33,6 +35,9 @@ namespace BH.Engine.Serialiser
         /**** Public Methods                    ****/
         /*******************************************/
 
+        [Description("Compresses a text using GZip. The result is returned as a Base64 string and can be decompressed with the FromZip method.")]
+        [Input("text", "The text to compress.")]
+        [Output("compressedText", "The compressed text as a Base64 string.")]
         public static string ToZip(this string text)
         {
             byte[] buffer = Encoding.UTF8.GetBytes(text);
@@ -56,6 +61,9 @@ namespace BH.Engine.Serialiser
 
         /*******************************************/
 
+        [Description("Decompresses a text that was compressed with the ToZip method.")]
+        [Input("compressedText", "The compressed text as a Base64 string.")]
+        [Output("text", "The decompressed text.")]
         public static string FromZip(string compressedText)
         {
             byte[] gzBuffer = System.Convert.FromBase64String(compressedText);

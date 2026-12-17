@@ -25,11 +25,13 @@ using MongoDB.Bson.IO;
 using MongoDB.Bson.Serialization;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Serialiser
 {
@@ -39,6 +41,10 @@ namespace BH.Engine.Serialiser
         /**** Public Methods                    ****/
         /*******************************************/
 
+        [Description("Writes a list of objects to a stream in BSON format. Returns true if successful.")]
+        [Input("objects", "The objects to write.")]
+        [Input("stream", "The stream to write to.")]
+        [Output("success", "True if the objects were successfully written to the stream.")]
         public static bool WriteToStream<T>(this List<T> objects, Stream stream)
         {
             try

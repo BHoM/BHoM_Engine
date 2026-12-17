@@ -25,11 +25,13 @@ using MongoDB.Bson.IO;
 using MongoDB.Bson.Serialization;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Serialiser
 {
@@ -39,6 +41,9 @@ namespace BH.Engine.Serialiser
         /**** Public Methods                    ****/
         /*******************************************/
 
+        [Description("Reads a list of objects in BSON format from a stream.")]
+        [Input("stream", "The stream to read from.")]
+        [Output("objects", "The objects read from the stream. Empty if the stream could not be read.")]
         public static List<T> ReadFromStream<T>(Stream stream)
         {
             try

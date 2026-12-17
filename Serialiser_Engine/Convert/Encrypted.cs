@@ -20,10 +20,12 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using System.ComponentModel;
 using System.Text;
 using System.Security.Cryptography;
 using System.IO;
 using System.Linq;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Serialiser
 {
@@ -33,6 +35,10 @@ namespace BH.Engine.Serialiser
         /**** Public Methods                    ****/
         /*******************************************/
 
+        [Description("Encrypts a text using a pass phrase. The result can be decrypted with the FromEncrypted method using the same pass phrase.")]
+        [Input("plainText", "The text to encrypt.")]
+        [Input("passPhrase", "The pass phrase to encrypt the text with. The same pass phrase is needed to decrypt the text.")]
+        [Output("cipherText", "The encrypted text.")]
         public static string ToEncrypted(this string plainText, string passPhrase)
         {
             // Salt and IV is randomly generated each time, but is preprended to encrypted cipher text
@@ -72,6 +78,10 @@ namespace BH.Engine.Serialiser
 
         /*******************************************/
 
+        [Description("Decrypts a text that was encrypted with the ToEncrypted method, using the same pass phrase.")]
+        [Input("cipherText", "The text to decrypt.")]
+        [Input("passPhrase", "The pass phrase that was used to encrypt the text.")]
+        [Output("plainText", "The decrypted text.")]
         public static string FromEncrypted(string cipherText, string passPhrase)
         {
             // Get the complete stream of bytes that represent:

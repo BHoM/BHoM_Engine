@@ -28,6 +28,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using BH.Engine.Versioning;
+using BH.oM.Base.Attributes;
 using System.ComponentModel;
 
 namespace BH.Engine.Serialiser
@@ -39,6 +40,8 @@ namespace BH.Engine.Serialiser
         /*******************************************/
 
         [Description("Used to support FromJson, not recommended to be used in isolation.")]
+        [Input("bson", "The BSON value to deserialise.")]
+        [Output("object", "The deserialised object.")]
         public static object IDeserialise(this BsonValue bson)
         {
             return IDeserialise(bson, "", false);

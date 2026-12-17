@@ -20,7 +20,9 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using System.ComponentModel;
 using BH.oM.Base;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Serialiser
 {
@@ -30,6 +32,9 @@ namespace BH.Engine.Serialiser
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets the tagged name of an object, i.e. a text combining its name and tags.")]
+        [Input("obj", "The object to get the tagged name of.")]
+        [Output("taggedName", "The text combining the name and tags of the object.")]
         public static string TaggedName(this IBHoMObject obj)
         {
             if(obj == null)
