@@ -36,6 +36,8 @@ namespace BH.Engine.Base
         /***************************************************/
 
         [Description("Converts the provided MethodBase into a compiled Func.")]
+        [Input("method", "The method or constructor to convert.")]
+        [Output("func", "Function calling the method with its inputs provided as an array. Null if the method could not be converted.")]
         public static Func<object[], object> ToFunc(this MethodBase method)
         {
             if (method is MethodInfo)
@@ -48,6 +50,8 @@ namespace BH.Engine.Base
         /***************************************************/
 
         [Description("Converts the provided MethodInfo into a compiled Func by creation and compilation of the expression tree corresponding to the method. Methods returning void will return a boolean value, always true.")]
+        [Input("method", "The method to convert. For methods that are not static, the instance to call the method on is expected as the first input.")]
+        [Output("func", "Function calling the method with its inputs provided as an array.")]
         public static Func<object[], object> ToFunc(this MethodInfo method)
         {
             if(method == null)
@@ -94,6 +98,8 @@ namespace BH.Engine.Base
         /***************************************************/
 
         [Description("Converts the provided ConstructorInfo into a compiled Func by creation and compilation of the expression tree corresponding to the method.")]
+        [Input("ctor", "The constructor to convert.")]
+        [Output("func", "Function calling the constructor with its inputs provided as an array.")]
         public static Func<object[], object> ToFunc(this ConstructorInfo ctor)
         {
             if(ctor == null)
@@ -111,6 +117,8 @@ namespace BH.Engine.Base
         /***************************************************/
 
         [Description("Converts the Action into a Func that calls the Action and returns true.")]
+        [Input("act", "The action to convert.")]
+        [Output("func", "Function calling the action and returning true.")]
         public static Func<object[], object> ToFunc(this Action<object[]> act)
         {
             return inputs => { act(inputs); return true; };
@@ -119,6 +127,8 @@ namespace BH.Engine.Base
         /***************************************************/
 
         [Description("Converts the provided Func into a new Func where the inputs have been simplified into a single array.")]
+        [Input("func", "The function to convert, taking an instance as first input and an array of arguments as second.")]
+        [Output("func", "Function taking a single array as input, where the first item is the instance and the others are the arguments.")]
         public static Func<object[], object> ToFunc(this Func<object, object[], object> func)
         {
             return inputs => { return func(inputs[0], inputs.Skip(1).ToArray()); };
@@ -127,6 +137,8 @@ namespace BH.Engine.Base
         /***************************************************/
 
         [Description("Converts the provided Action into a  Func where the inputs have been simplified into a single array. Function will call the Action and return true.")]
+        [Input("act", "The action to convert, taking an instance as first input and an array of arguments as second.")]
+        [Output("func", "Function taking a single array as input, where the first item is the instance and the others are the arguments. Always returns true.")]
         public static Func<object[], object> ToFunc(this Action<object, object[]> act)
         {
             return inputs => { act(inputs[0], inputs.Skip(1).ToArray()); return true; };
@@ -135,6 +147,8 @@ namespace BH.Engine.Base
         /***************************************************/
 
         [Description("Compiles only the getter of the PropertyInfo into a callable `Func<object, object>`. This is a delegate of the getter method, which can be invoked like a property selector by providing an instance of the property owner type. No Type match checking will be done by the function; an exception will be thrown if the Func is used with a type that is not compatible with the PropertyInfo.")]
+        [Input("prop", "The property to convert the getter of.")]
+        [Output("func", "Function returning the value of the property for a given object.")]
         public static Func<object, object> ToFunc(this PropertyInfo prop)
         {
             if (prop == null)

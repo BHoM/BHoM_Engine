@@ -45,6 +45,7 @@ namespace BH.Engine.Base
             "\nand so on.")]
         [Input("number", "Number to be rounded.")]
         [Input("tolerance", "Tolerance to use for rounding.")]
+        [Output("number", "The rounded number.")]
         public static double RoundToFloor(this double number, double tolerance)
         {
             if (tolerance < 0)
@@ -74,6 +75,7 @@ namespace BH.Engine.Base
             "\nand so on.")]
         [Input("number", "Number to be rounded.")]
         [Input("tolerance", "Tolerance to use for rounding.")]
+        [Output("number", "The rounded number.")]
         public static int RoundToFloor(this int number, double tolerance)
         {
             if (tolerance < 0)

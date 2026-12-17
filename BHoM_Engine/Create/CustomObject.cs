@@ -21,7 +21,9 @@
  */
 
 using BH.oM.Base;
+using BH.oM.Base.Attributes;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 
 namespace BH.Engine.Base
@@ -32,6 +34,10 @@ namespace BH.Engine.Base
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates a CustomObject from a dictionary of property names and values.")]
+        [InputFromProperty("data", "CustomData")]
+        [InputFromProperty("name")]
+        [Output("customObject", "The created CustomObject.")]
         public static CustomObject CustomObject(Dictionary<string, object> data, string name = "")
         {
             return new CustomObject
@@ -43,6 +49,11 @@ namespace BH.Engine.Base
 
         /***************************************************/
 
+        [Description("Creates a CustomObject from matching lists of property names and values. Name, BHoM_Guid, Tags and Fragments are assigned to the corresponding properties of the object, all other values are stored as custom data.")]
+        [Input("propertyNames", "The names of the properties of the object.")]
+        [Input("propertyValues", "The values of the properties, in the same order as the names. The number of values must match the number of names.")]
+        [Input("name", "The name of the object. Takes precedence over any name provided among the properties.")]
+        [Output("customObject", "The created CustomObject.")]
         public static CustomObject CustomObject(List<string> propertyNames, List<object> propertyValues, string name = "")
         {
             CustomObject result = new CustomObject();

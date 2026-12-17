@@ -22,6 +22,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -36,6 +37,9 @@ namespace BH.Engine.Base
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Checks whether a method is a BHoM interface method based on its name, i.e. that the name starts with an I followed by another character that is not lower case.")]
+        [Input("method", "The method to check.")]
+        [Output("isInterfaceMethod", "True if the name of the method follows the convention for interface methods.")]
         public static bool IsInterfaceMethod(this MethodBase method)
         {
             if (method == null || method is ConstructorInfo)

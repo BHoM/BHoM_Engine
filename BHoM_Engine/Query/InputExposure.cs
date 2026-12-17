@@ -37,6 +37,7 @@ namespace BH.Engine.Base
         /***************************************************/
 
         [Description("Return a dictionary indicating the level of UI Exposure an input should have.")]
+        [Input("method", "The method to get the exposure of the inputs of.")]
         [Output("Dictionary where the keys are the names of the inputs, and the values their exposure levels.")]
         public static Dictionary<string, UIExposure> InputExposure(this MethodBase method)
         {

@@ -25,6 +25,7 @@ using BH.oM.Base.Attributes;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Reflection;
 
@@ -36,6 +37,10 @@ namespace BH.Engine.Base
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Makes a generic method concrete by matching its generic arguments to the types of the inputs. Methods that are not generic are returned unchanged.")]
+        [Input("method", "The generic method to make concrete.")]
+        [Input("inputTypes", "The types of the inputs of the method, in the same order as its parameters.")]
+        [Output("method", "The method with its generic arguments replaced by concrete types.")]
         public static MethodInfo MakeGenericFromInputs(this MethodInfo method, List<Type> inputTypes)
         {
             if(method == null)

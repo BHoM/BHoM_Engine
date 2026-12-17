@@ -40,6 +40,7 @@ namespace BH.Engine.Base
         [Description("Check if the input fragment can be added to an object of the input type.")]
         [Input("fragment", "The fragment object you want to add to an object.")]
         [Input("targetType", "The type of object you want to apply the fragment to.")]
+        [Output("canTarget", "True if the fragment can be added to objects of the given type.")]
         public static bool CanTarget(this IFragment fragment, Type targetType)
         {
             if (fragment == null)
@@ -57,6 +58,7 @@ namespace BH.Engine.Base
         [Description("Check if the input fragment can be added to a specific object.")]
         [Input("fragment", "The fragment object you want to add to that object.")]
         [Input("target", "The object you want to apply the fragment to.")]
+        [Output("canTarget", "True if the fragment can be added to the object.")]
         public static bool CanTarget(this IFragment fragment, object target)
         {
             if (target == null)

@@ -45,6 +45,7 @@ namespace BH.Engine.Base
         [Description("Performs the rounding to significant figures.")]
         [Input("number", "Number to be rounded.")]
         [Input("figures", "Significant figures to be considered.")]
+        [Output("number", "The rounded number.")]
         public static double RoundToSignificantFigures(this double number, int figures)
         {
             if (number == 0.0 || Double.IsNaN(number) || Double.IsInfinity(number) || figures == int.MaxValue)
@@ -71,6 +72,7 @@ namespace BH.Engine.Base
         [Description("Performs the rounding to significant figures.")]
         [Input("number", "Number to be rounded.")]
         [Input("figures", "Significant figures to be considered.")]
+        [Output("number", "The rounded number.")]
         public static int RoundToSignificantFigures(this int number, int figures)
         {
             if (number == 0 || figures == int.MaxValue)

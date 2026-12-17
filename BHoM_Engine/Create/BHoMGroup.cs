@@ -21,10 +21,12 @@
  */
 
 using BH.oM.Base;
+using BH.oM.Base.Attributes;
 using System.Collections.Generic;
 using System.Collections;
 using System.Linq;
 using System;
+using System.ComponentModel;
 using System.Reflection;
 
 namespace BH.Engine.Base
@@ -35,6 +37,11 @@ namespace BH.Engine.Base
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates a BHoMGroup from a collection of elements. If downCast is true and all elements are of the same type, the group will be of that type rather than the type of the collection.")]
+        [Input("elements", "The elements to add to the group.")]
+        [Input("downCast", "If true, the type of the elements is used as the type of the group when all elements are of the same type.")]
+        [Input("name", "The name of the group.")]
+        [Output("group", "The created BHoMGroup.")]
         public static IBHoMGroup BHoMGroup<T>(IEnumerable<T> elements, bool downCast = true, string name = "") where T : IBHoMObject
         {
             if (downCast)
@@ -74,6 +81,11 @@ namespace BH.Engine.Base
 
         /***************************************************/
 
+        [Description("Creates a BHoMGroup of a specific element type from a collection of elements.")]
+        [Input("elements", "The elements to add to the group. All elements need to be of the given type.")]
+        [Input("type", "The type of elements the group contains.")]
+        [Input("name", "The name of the group.")]
+        [Output("group", "The created BHoMGroup.")]
         public static IBHoMGroup BHoMGroup<T>(IEnumerable<T> elements, Type type, string name = "") where T: IBHoMObject
         {
 

@@ -40,6 +40,7 @@ namespace BH.Engine.Base
             "If no match is found, return the most sensitive tolerance (double.MinValue).")]
         [Input("comparisonConfig", "Comparison Config from where tolerance information should be extracted.")]
         [Input("propertyFullName", "Full name (path) of the property for which we want to extract the numerical Tolerance.")]
+        [Output("tolerance", "The numeric tolerance to use for the property.")]
         public static double NumericTolerance(this BaseComparisonConfig comparisonConfig, string propertyFullName)
         {
             comparisonConfig = comparisonConfig ?? new ComparisonConfig();
@@ -57,6 +58,7 @@ namespace BH.Engine.Base
         [Input("globalNumericTolerance", "Fallback numeric tolerance to be used when no named match is found.")]
         [Input("fullName", "Full name of the property or object for which we want to extract the numerical Tolerance. This name will be seeked in the `namedNumericTolerances` input.")]
         [Input("getGlobalSmallest", "(Optional, defaults to false) If true, extract the smallest (most precise) tolerance amongst all PropertyNumericTolerances for all properties. Setting this to true makes `propertyFullName` irrelevant.")]
+        [Output("tolerance", "The numeric tolerance to use for the property.")]
         public static double NumericTolerance(this HashSet<NamedNumericTolerance> namedNumericTolerances, double globalNumericTolerance, string fullName = null, bool getGlobalSmallest = false)
         {
             // Initially set the result to an arbitrarily large number to perform the search for a smaller number, see loop.

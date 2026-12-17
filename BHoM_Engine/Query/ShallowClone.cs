@@ -22,7 +22,9 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using BH.oM.Base;
+using BH.oM.Base.Attributes;
 using Force.DeepCloner;
 
 namespace BH.Engine.Base
@@ -33,6 +35,9 @@ namespace BH.Engine.Base
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates a shallow clone of an object, i.e. a copy that still references the same nested objects as the original.")]
+        [Input("obj", "The object to clone.")]
+        [Output("clone", "The shallow clone of the object.")]
         public static T ShallowClone<T>(this T obj)
         {
             return (T)CreateShallowClone(obj as dynamic);
@@ -40,6 +45,10 @@ namespace BH.Engine.Base
 
         /***************************************************/
 
+        [Description("Creates a shallow clone of a BHoMObject, optionally with a new BHoM_Guid. The CustomData, Tags and Fragments collections are copied, while all other nested objects are shared with the original.")]
+        [Input("obj", "The object to clone.")]
+        [Input("newGuid", "If true, the clone is given a new BHoM_Guid. If false, the BHoM_Guid of the original is kept.")]
+        [Output("clone", "The shallow clone of the object.")]
         public static T ShallowClone<T>(this T obj, bool newGuid = false) where T : IBHoMObject
         {
             return (T)CreateShallowClone(obj, newGuid);

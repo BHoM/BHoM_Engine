@@ -22,6 +22,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using BH.oM.Base.Attributes;
 
@@ -33,6 +34,8 @@ namespace BH.Engine.Base
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets all the enum types defined in the loaded BHoM assemblies.")]
+        [Output("types", "All the enum types defined in the loaded BHoM assemblies.")]
         public static List<Type> BHoMEnumList()
         {
             return BHoMTypeList().Where(x => x.IsEnum).ToList();

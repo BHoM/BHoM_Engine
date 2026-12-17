@@ -22,6 +22,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Reflection;
 using BH.oM.Base.Attributes;
@@ -34,6 +35,8 @@ namespace BH.Engine.Base
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets the version of the BHoM currently in use, in the format major.minor.")]
+        [Output("version", "The current version of the BHoM, in the format major.minor.")]
         public static string BHoMVersion()
         {
             if (m_BHoMVersion.Length > 0)

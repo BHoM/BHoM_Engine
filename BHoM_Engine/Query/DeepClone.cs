@@ -20,6 +20,7 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using System.ComponentModel;
 using BH.oM.Base;
 using BH.oM.Base.Attributes;
 using Force.DeepCloner;
@@ -32,6 +33,9 @@ namespace BH.Engine.Base
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates a deep clone of an object, i.e. a copy where all nested objects are copied as well.")]
+        [Input("obj", "The object to clone.")]
+        [Output("clone", "The deep clone of the object.")]
         public static T DeepClone<T>(this T obj)
         {
             return DeepClonerExtensions.DeepClone(obj);

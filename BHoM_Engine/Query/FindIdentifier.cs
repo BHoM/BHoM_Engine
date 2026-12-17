@@ -62,6 +62,8 @@ namespace BH.Engine.Base
         /***************************************************/
 
         [Description("Tries to find a AdapterIdType on the object if no input is provided.")]
+        [Input("o", "The object to find the identifier type on.")]
+        [Input("adapterIdType", "The type of adapter id to use. If not provided, it is extracted from the fragments of the object.")]
         [Output("adapterIdType", "First plausible identifier present on the object or provided.")]
         public static Type FindIdentifier(this IBHoMObject o, Type adapterIdType)
         {

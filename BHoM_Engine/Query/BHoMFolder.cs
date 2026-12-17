@@ -34,6 +34,7 @@ namespace BH.Engine.Base
         /***************************************************/
 
         [Description("Returns the folder path for the top level assemblies directory, for example for the C: drive it will return C:/ProgramData/BHoM/Assemblies.")]
+        [Output("folder", "The path of the assemblies folder.")]
         public static string BHoMFolder()
         {
             return System.IO.Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.CommonApplicationData), "BHoM", "Assemblies");
@@ -42,6 +43,7 @@ namespace BH.Engine.Base
         /***************************************************/
 
         [Description("Returns the folder path for the top level datasets directory, for example for the C: drive it will return C:/ProgramData/BHoM/Datasets.")]
+        [Output("folder", "The path of the datasets folder.")]
         public static string BHoMFolderDatasets()
         {
             return System.IO.Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.CommonApplicationData), "BHoM", "Datasets");
@@ -50,6 +52,7 @@ namespace BH.Engine.Base
         /***************************************************/
 
         [Description("Returns the folder path for the top level extensions directory, for example for the C: drive it will return C:/ProgramData/BHoM/Extensions.")]
+        [Output("folder", "The path of the extensions folder.")]
         public static string BHoMFolderExtensions()
         {
             return System.IO.Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.CommonApplicationData), "BHoM", "Extensions");
@@ -58,6 +61,7 @@ namespace BH.Engine.Base
         /***************************************************/
 
         [Description("Returns the folder path for the top level logs directory, for example for the C: drive it will return C:/ProgramData/BHoM/Logs.")]
+        [Output("folder", "The path of the logs folder.")]
         public static string BHoMFolderLogs()
         {
             return System.IO.Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.CommonApplicationData), "BHoM", "Logs");
@@ -66,6 +70,7 @@ namespace BH.Engine.Base
         /***************************************************/
 
         [Description("Returns the folder path for the top level resources directory, for example for the C: drive it will return C:/ProgramData/BHoM/Resources.")]
+        [Output("folder", "The path of the resources folder.")]
         public static string BHoMFolderResources()
         {
             return System.IO.Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.CommonApplicationData), "BHoM", "Resources");
@@ -74,6 +79,7 @@ namespace BH.Engine.Base
         /***************************************************/
 
         [Description("Returns the folder path for the top level settings directory, for example for the C: drive it will return C:/ProgramData/BHoM/Settings.")]
+        [Output("folder", "The path of the settings folder.")]
         public static string BHoMFolderSettings()
         {
             return System.IO.Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.CommonApplicationData), "BHoM", "Settings");
@@ -82,6 +88,7 @@ namespace BH.Engine.Base
         /***************************************************/
 
         [Description("Returns the folder path for the top level upgrades directory, which houses sub-directories for upgraders for different BHoM versions. For example for the C: drive it will return C:/ProgramData/BHoM/Upgrades.")]
+        [Output("folder", "The path of the upgrades folder.")]
         public static string BHoMFolderUpgrades()
         {
             return System.IO.Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.CommonApplicationData), "BHoM", "Upgrades");

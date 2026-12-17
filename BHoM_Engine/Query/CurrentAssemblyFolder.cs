@@ -22,6 +22,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Reflection;
 using BH.oM.Base.Attributes;
 
@@ -33,6 +34,8 @@ namespace BH.Engine.Base
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets the path of the folder containing the BHoM_Engine assembly that is currently running.")]
+        [Output("folder", "The path of the folder containing the BHoM_Engine assembly.")]
         public static string CurrentAssemblyFolder()
         {
             return System.IO.Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
