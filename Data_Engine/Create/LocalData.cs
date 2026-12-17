@@ -20,6 +20,8 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using System.ComponentModel;
+using BH.oM.Base.Attributes;
 using BH.oM.Data.Collections;
 using BH.oM.Geometry;
 
@@ -31,6 +33,10 @@ namespace BH.Engine.Data
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates a LocalData, which links a piece of data to a position in space.")]
+        [InputFromProperty("position")]
+        [InputFromProperty("data")]
+        [Output("localData", "The created LocalData.")]
         public static LocalData<T> LocalData<T>(Point position, T data)
         {
             return new LocalData<T> { Position = position, Data = data };

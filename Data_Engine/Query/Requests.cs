@@ -25,6 +25,7 @@ using BH.oM.Data.Requests;
 using BH.oM.Base.Attributes;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace BH.Engine.Data
 {
@@ -34,6 +35,9 @@ namespace BH.Engine.Data
         /****            Interface methods              ****/
         /***************************************************/
 
+        [Description("Gets the requests that are combined by a logical request.")]
+        [Input("request", "The logical request to get the requests from.")]
+        [Output("requests", "The requests that are combined by the logical request.")]
         public static List<IRequest> IRequests(this ILogicalRequest request)
         {
             return Requests(request as dynamic);
@@ -44,6 +48,9 @@ namespace BH.Engine.Data
         /****              Public methods               ****/
         /***************************************************/
 
+        [Description("Gets the requests that are combined by a LogicalAndRequest.")]
+        [Input("request", "The logical request to get the requests from.")]
+        [Output("requests", "The requests that are combined by the logical request.")]
         public static List<IRequest> Requests(this LogicalAndRequest request)
         {
             if(request == null)
@@ -57,6 +64,9 @@ namespace BH.Engine.Data
 
         /***************************************************/
 
+        [Description("Gets the requests that are combined by a LogicalOrRequest.")]
+        [Input("request", "The logical request to get the requests from.")]
+        [Output("requests", "The requests that are combined by the logical request.")]
         public static List<IRequest> Requests(this LogicalOrRequest request)
         {
             if (request == null)
@@ -70,6 +80,9 @@ namespace BH.Engine.Data
 
         /***************************************************/
 
+        [Description("Gets the request that is negated by a LogicalNotRequest, returned as a list. The list is empty if no request is set.")]
+        [Input("request", "The logical request to get the requests from.")]
+        [Output("requests", "A list containing the request that is negated.")]
         public static List<IRequest> Requests(this LogicalNotRequest request)
         {
             if (request == null)

@@ -23,6 +23,7 @@
 using BH.oM.Base.Attributes;
 using BH.oM.Data.Collections;
 using System;
+using System.ComponentModel;
 
 namespace BH.Engine.Data
 {
@@ -32,6 +33,9 @@ namespace BH.Engine.Data
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets the item at the front of a PriorityQueue without removing it. The queue must not be empty.")]
+        [Input("queue", "The queue to get the item from.")]
+        [Output("item", "The item at the front of the queue.")]
         public static T Peek<T>(this PriorityQueue<T> queue) where T : IComparable<T>
         {
             T frontItem = queue.Data[0];

@@ -20,9 +20,12 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using BH.oM.Base.Attributes;
 using BH.oM.Data.Collections;
 using BH.oM.Geometry;
+using BH.oM.Quantities.Attributes;
 using System;
+using System.ComponentModel;
 
 namespace BH.Engine.Data
 {
@@ -32,6 +35,11 @@ namespace BH.Engine.Data
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates a DiscretePoint from its integer coordinates.")]
+        [InputFromProperty("x")]
+        [InputFromProperty("y")]
+        [InputFromProperty("z")]
+        [Output("point", "The created DiscretePoint.")]
         public static DiscretePoint DiscretePoint(int x, int y, int z)
         {
             return new DiscretePoint { X = x, Y = y, Z = z };
@@ -39,6 +47,10 @@ namespace BH.Engine.Data
 
         /***************************************************/
 
+        [Description("Creates a DiscretePoint from a geometrical point by finding the cell it belongs to in a grid with the given step size.")]
+        [Input("point", "The geometrical point to find the cell for.")]
+        [Input("step", "The size of the cells in the grid.", typeof(Length))]
+        [Output("point", "The created DiscretePoint.")]
         public static DiscretePoint DiscretePoint(Point point, double step = 1.0)
         {
             if(point == null)

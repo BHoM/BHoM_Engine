@@ -20,9 +20,12 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
  
+using BH.oM.Base.Attributes;
 using BH.oM.Data.Collections;
+using BH.oM.Quantities.Attributes;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace BH.Engine.Data
 {
@@ -32,6 +35,11 @@ namespace BH.Engine.Data
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Finds all pairs of data in a PointMatrix that are between a minimum and maximum distance from each other.")]
+        [Input("matrix", "The matrix containing the data to pair up.")]
+        [Input("minDist", "The minimum distance between the positions of the data in a pair.", typeof(Length))]
+        [Input("maxDist", "The maximum distance between the positions of the data in a pair.", typeof(Length))]
+        [Output("pairs", "The pairs of data within the given distance range.")]
         public static List<Tuple<LocalData<T>, LocalData<T>>> RelatedPairs<T>(this PointMatrix<T> matrix, double minDist, double maxDist)
         {
             int range = (int)Math.Ceiling(maxDist / matrix.CellSize);

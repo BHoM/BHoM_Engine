@@ -20,8 +20,10 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using BH.oM.Base.Attributes;
 using BH.oM.Data.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace BH.Engine.Data
 {
@@ -31,6 +33,11 @@ namespace BH.Engine.Data
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets all the data in the cells of a PointMatrix between a minimum and a maximum cell.")]
+        [Input("matrix", "The matrix to get the data from.")]
+        [Input("minCell", "The cell with the lowest coordinates to include.")]
+        [Input("maxCell", "The cell with the highest coordinates to include.")]
+        [Output("data", "The data in the cells within the given range.")]
         public static List<LocalData<T>> SubMatrixData<T>(this PointMatrix<T> matrix, DiscretePoint minCell, DiscretePoint maxCell)
         {
             Dictionary<DiscretePoint, List<LocalData<T>>> data = matrix.Data;

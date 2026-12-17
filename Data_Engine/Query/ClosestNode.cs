@@ -20,8 +20,10 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using BH.oM.Base.Attributes;
 using BH.oM.Data.Collections;
 using System;
+using System.ComponentModel;
 
 namespace BH.Engine.Data
 {
@@ -31,6 +33,11 @@ namespace BH.Engine.Data
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Finds the node of a Graph with the value closest to the given value, based on the provided distance function.")]
+        [Input("graph", "The graph to search.")]
+        [Input("value", "The value to find the closest node to.")]
+        [Input("nodeDist", "Function returning the distance between two node values.")]
+        [Output("node", "The node with the closest value. Null if the graph does not contain any nodes.")]
         public static GraphNode<T> ClosestNode<T>(this Graph<T> graph, T value, Func<T, T, double> nodeDist)
         {
             double minDist = 1e10;

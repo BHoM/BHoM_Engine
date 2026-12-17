@@ -20,9 +20,12 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
  
+using BH.oM.Base.Attributes;
 using BH.oM.Data.Collections;
 using BH.oM.Geometry;
+using BH.oM.Quantities.Attributes;
 using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace BH.Engine.Data
 {
@@ -32,6 +35,11 @@ namespace BH.Engine.Data
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets all data in a PointMatrix that is within a maximum distance from a reference point.")]
+        [Input("matrix", "The matrix containing the data to search.")]
+        [Input("refPt", "The point to search around.")]
+        [Input("maxDist", "The maximum distance from the reference point.", typeof(Length))]
+        [Output("data", "The data within the maximum distance from the reference point.")]
         public static List<LocalData<T>> CloseToPoint<T>(this PointMatrix<T> matrix, Point refPt, double maxDist)
         {
             // Collect all the points within cells in range

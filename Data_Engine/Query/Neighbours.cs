@@ -20,9 +20,11 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using BH.oM.Base.Attributes;
 using BH.oM.Data;
 using BH.oM.Data.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 
 namespace BH.Engine.Data
@@ -33,6 +35,11 @@ namespace BH.Engine.Data
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets the nodes of a Graph that are directly linked to the given node, considering outgoing links, incoming links or both.")]
+        [Input("graph", "The graph containing the node.")]
+        [Input("node", "The node to find the neighbours of.")]
+        [Input("graphLinkDirection", "The direction of the links to consider.")]
+        [Output("neighbours", "The nodes directly linked to the given node.")]
         public static List<GraphNode<T>> Neighbours<T>(this Graph<T> graph, GraphNode<T> node,GraphLinkDirection graphLinkDirection = GraphLinkDirection.Outgoing)
         {
             List<GraphNode<T>> neighbours = new List<GraphNode<T>>();

@@ -20,8 +20,10 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using BH.oM.Base.Attributes;
 using BH.oM.Data.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace BH.Engine.Data
 {
@@ -31,6 +33,9 @@ namespace BH.Engine.Data
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates an empty PointMatrix with the given cell size.")]
+        [InputFromProperty("cellSize")]
+        [Output("matrix", "The created PointMatrix.")]
         public static PointMatrix<T> PointMatrix<T>(double cellSize)
         {
             return new PointMatrix<T> { CellSize = cellSize };
@@ -38,6 +43,10 @@ namespace BH.Engine.Data
 
         /***************************************************/
 
+        [Description("Creates a PointMatrix with the given cell size and sorts the data into its cells based on position.")]
+        [Input("data", "The data to add to the matrix.")]
+        [InputFromProperty("cellSize")]
+        [Output("matrix", "The created PointMatrix.")]
         public static PointMatrix<T> PointMatrix<T>(List<LocalData<T>> data, double cellSize = 1.0)
         {
             PointMatrix<T> matrix = new PointMatrix<T> { CellSize = cellSize };

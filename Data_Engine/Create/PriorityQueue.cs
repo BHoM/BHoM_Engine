@@ -22,7 +22,9 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
+using BH.oM.Base.Attributes;
 using BH.oM.Data.Collections;
 
 namespace BH.Engine.Data
@@ -33,6 +35,9 @@ namespace BH.Engine.Data
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates a PriorityQueue, optionally populated with a list of data that gets sorted by priority.")]
+        [Input("data", "The items to add to the queue. An empty queue is created if not provided.")]
+        [Output("queue", "The created PriorityQueue.")]
         public static PriorityQueue<T> PriorityQueue<T>(List<T> data = null) where T : IComparable<T>
         {
             PriorityQueue<T> queue = new PriorityQueue<T>();

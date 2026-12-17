@@ -20,8 +20,10 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using BH.oM.Base.Attributes;
 using BH.oM.Data.Requests;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 
 namespace BH.Engine.Data
@@ -32,6 +34,9 @@ namespace BH.Engine.Data
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates a BatchRequest from a collection of requests.")]
+        [Input("requests", "The requests to include in the batch.")]
+        [Output("request", "The created BatchRequest.")]
         public static BatchRequest BatchRequest(IEnumerable<IRequest> requests)
         {
             return new BatchRequest { Requests = requests.ToList() };

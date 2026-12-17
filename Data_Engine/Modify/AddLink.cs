@@ -20,6 +20,8 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using System.ComponentModel;
+using BH.oM.Base.Attributes;
 using BH.oM.Data.Collections;
 
 namespace BH.Engine.Data
@@ -31,6 +33,12 @@ namespace BH.Engine.Data
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Adds a link between two nodes to a Graph, optionally in both directions.")]
+        [Input("graph", "The graph to add the link to.")]
+        [Input("from", "The node the link starts from.")]
+        [Input("to", "The node the link ends at.")]
+        [Input("weight", "The weight of the link, i.e. the cost of travelling along it.")]
+        [Input("bothDirection", "If true, a link in the opposite direction is added as well.")]
         public static void AddLink<T>(this Graph<T> graph, GraphNode<T> from, GraphNode<T> to, double weight = 1, bool bothDirection = false)
         {
             graph.Links.Add(new GraphLink<T> { StartNode = from, EndNode = to, Weight = weight });
@@ -40,6 +48,9 @@ namespace BH.Engine.Data
 
         /***************************************************/
 
+        [Description("Adds an existing link to a Graph.")]
+        [Input("graph", "The graph to add the link to.")]
+        [Input("link", "The link to add.")]
         public static void AddLink<T>(this Graph<T> graph, GraphLink<T> link)
         {
             graph.Links.Add(link);

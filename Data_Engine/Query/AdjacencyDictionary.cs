@@ -36,6 +36,7 @@ namespace BH.Engine.Data
         /***************************************************/
         [Description("Gets the adjacency dictionary of a graph, each key value pair in the resulting dictionary is in the form <node, neighbours>.")]
         [Input("graph", "The graph to extract the adjacency dictionary from.")]
+        [Output("adjacency", "The neighbours of each node in the graph.")]
         public static Dictionary<GraphNode<T>, List<GraphNode<T>>> AdjacencyDictionary<T>(this Graph<T> graph)
         {
             Dictionary<GraphNode<T>, List<GraphNode<T>>> adjacency = new Dictionary<GraphNode<T>, List<GraphNode<T>>>();

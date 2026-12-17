@@ -20,8 +20,10 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using BH.oM.Base.Attributes;
 using BH.oM.Data.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace BH.Engine.Data
 {
@@ -31,6 +33,10 @@ namespace BH.Engine.Data
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates a GraphNode from a value and an optional set of attributes.")]
+        [InputFromProperty("value")]
+        [InputFromProperty("attributes")]
+        [Output("node", "The created GraphNode.")]
         public static GraphNode<T> GraphNode<T>(T value = default(T), Dictionary<string,object> attributes = null)
         {
             return new GraphNode<T>

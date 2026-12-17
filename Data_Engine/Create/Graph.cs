@@ -21,6 +21,8 @@
  */
 
 using System.Collections.Generic;
+using System.ComponentModel;
+using BH.oM.Base.Attributes;
 using BH.oM.Data.Collections;
 
 namespace BH.Engine.Data
@@ -31,6 +33,10 @@ namespace BH.Engine.Data
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates a Graph from a list of nodes and a list of the links between them.")]
+        [InputFromProperty("nodes")]
+        [InputFromProperty("links")]
+        [Output("graph", "The created Graph.")]
         public static Graph<T> Graph<T>(List<GraphNode<T>> nodes = null, List<GraphLink<T>> links = null)
         {
             Graph<T> graph = new Graph<T>();

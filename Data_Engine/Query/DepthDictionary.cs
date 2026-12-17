@@ -37,6 +37,7 @@ namespace BH.Engine.Data
         [Description("Gets the depth dictionary of a graph using breadth first search, each key value pair in the resulting dictionary is in the form <graph node, depth>.")]
         [Input("adjacency", "The adjacency dictionary to extract the depth dictionary from.")]
         [Input("startNode", "The graph node from which the depth dictionary is created.")]
+        [Output("depths", "The depth of each node reached from the start node.")]
         public static Dictionary<GraphNode<T>, int> DepthDictionary<T>(this Dictionary<GraphNode<T>, List<GraphNode<T>>> adjacency, GraphNode<T> startNode)
         {
             //https://www.geeksforgeeks.org/level-node-tree-source-node-using-bfs/
@@ -84,6 +85,7 @@ namespace BH.Engine.Data
         [Description("Gets the depth dictionary of a graph using breadth first search, each key value pair in the resulting dictionary is in the form <graph node, depth>.")]
         [Input("graph", "The graph to extract the depth dictionary from.")]
         [Input("startNode", "The graph node from which the depth dictionary is created.")]
+        [Output("depths", "The depth of each node reached from the start node.")]
         public static Dictionary<GraphNode<T>, int> DepthDictionary<T>(this Graph<T> graph, GraphNode<T> startNode)
         {
             Dictionary<GraphNode<T>, List<GraphNode<T>>> adjacency = graph.AdjacencyDictionary();

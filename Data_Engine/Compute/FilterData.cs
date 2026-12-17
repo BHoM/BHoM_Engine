@@ -24,6 +24,7 @@ using BH.oM.Base;
 using BH.oM.Base.Attributes;
 using BH.oM.Data.Requests;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 
 namespace BH.Engine.Data
@@ -34,6 +35,10 @@ namespace BH.Engine.Data
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Filters a collection of objects by the tag and type of a FilterRequest. The equalities of the request are currently not taken into account.")]
+        [Input("request", "The request defining the type and tag to filter by.")]
+        [Input("objects", "The objects to filter.")]
+        [Output("objects", "The objects matching the type and tag of the request.")]
         public static IEnumerable<IBHoMObject> FilterData(this FilterRequest request, IEnumerable<IBHoMObject> objects)
         {
             if(request == null)

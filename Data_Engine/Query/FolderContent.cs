@@ -21,7 +21,9 @@
  */
 
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Data
 {
@@ -31,6 +33,11 @@ namespace BH.Engine.Data
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets the paths of all files in a folder and its subfolders down to a given depth. The files are grouped by the depth they were found at.")]
+        [Input("directory", "The path of the folder to search.")]
+        [Input("searchKey", "The pattern the file names need to match. Supports the wildcards * and ?.")]
+        [Input("depth", "The number of folder levels to search. A value of 1 only includes files directly in the folder.")]
+        [Output("files", "The paths of the files found, grouped by folder level.")]
         public static Dictionary<int, List<string>> FolderContent(string directory, string searchKey = "*", int depth = 1)
         {
             Dictionary<int, List<string>> tree = new Dictionary<int, List<string>>();

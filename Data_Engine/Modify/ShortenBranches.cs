@@ -20,9 +20,11 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using BH.oM.Base.Attributes;
 using BH.oM.Data.Collections;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 
 namespace BH.Engine.Data
@@ -33,6 +35,9 @@ namespace BH.Engine.Data
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Simplifies a Tree by removing levels that only contain a single branch.")]
+        [Input("tree", "The tree to simplify.")]
+        [Output("tree", "The simplified tree.")]
         public static Tree<T> ShortenBranches<T>(this Tree<T> tree)
         {
             foreach (Tree<T> child in tree.Children.Values)

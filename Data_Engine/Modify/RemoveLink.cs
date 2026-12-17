@@ -20,6 +20,8 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using System.ComponentModel;
+using BH.oM.Base.Attributes;
 using BH.oM.Data.Collections;
 
 namespace BH.Engine.Data
@@ -31,6 +33,11 @@ namespace BH.Engine.Data
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Removes all links from one node to another from a Graph, optionally in both directions.")]
+        [Input("graph", "The graph to remove the links from.")]
+        [Input("from", "The node the links start from.")]
+        [Input("to", "The node the links end at.")]
+        [Input("bothDirection", "If true, links in the opposite direction are removed as well.")]
         public static void RemoveLink<T>(this Graph<T> graph, GraphNode<T> from, GraphNode<T> to, bool bothDirection = false)
         {
             graph.Links.RemoveAll(x => x.StartNode == from && x.EndNode == to);
@@ -41,6 +48,9 @@ namespace BH.Engine.Data
 
         /***************************************************/
 
+        [Description("Removes a link from a Graph.")]
+        [Input("graph", "The graph to remove the link from.")]
+        [Input("link", "The link to remove.")]
         public static void RemoveLink<T>(this Graph<T> graph, GraphLink<T> link)
         {
             graph.Links.Remove(link);

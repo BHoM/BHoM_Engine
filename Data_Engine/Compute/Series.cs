@@ -21,8 +21,10 @@
  */
 
 using BH.oM.Base;
+using BH.oM.Base.Attributes;
 using BH.oM.Data.Requests;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 
 namespace BH.Engine.Data
@@ -33,6 +35,11 @@ namespace BH.Engine.Data
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates a series of evenly spaced numbers from a start value, a step size and a count.")]
+        [Input("count", "The number of values in the series.")]
+        [Input("start", "The first value of the series.")]
+        [Input("step", "The difference between consecutive values.")]
+        [Output("series", "The created series of numbers.")]
         public static List<double> Series(int count, double start = 0, double step = 1)
         {
             return Enumerable.Range(0, count).Select(x => start + step * x).ToList();
