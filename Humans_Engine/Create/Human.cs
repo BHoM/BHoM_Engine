@@ -20,6 +20,8 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using System.ComponentModel;
+using BH.oM.Base.Attributes;
 using BH.oM.Humans;
 
 namespace BH.Engine.Humans
@@ -30,6 +32,9 @@ namespace BH.Engine.Humans
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates a Human with the given name.")]
+        [InputFromProperty("name")]
+        [Output("human", "The created Human.")]
         public static Human Human(string name)
         {
             return new Human { Name = name };

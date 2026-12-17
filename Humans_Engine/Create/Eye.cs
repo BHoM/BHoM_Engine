@@ -21,6 +21,8 @@
  */
 
 
+using System.ComponentModel;
+using BH.oM.Base.Attributes;
 using BH.oM.Geometry;
 using BH.oM.Humans.BodyParts;
 
@@ -32,6 +34,8 @@ namespace BH.Engine.Humans
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates an Eye with default properties.")]
+        [Output("eye", "The created Eye.")]
         public static Eye Eye()
         {
             return new Eye

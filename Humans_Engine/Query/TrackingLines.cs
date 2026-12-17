@@ -20,9 +20,11 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using BH.oM.Base.Attributes;
 using BH.oM.Geometry;
 using BH.oM.Humans;
 using System.Collections.Generic;
+using System.ComponentModel;
 
 
 namespace BH.Engine.Humans
@@ -33,6 +35,9 @@ namespace BH.Engine.Humans
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets the tracking lines of a skeleton, with the name of the corresponding body part as key.")]
+        [Input("skeleton", "The skeleton to get the tracking lines from.")]
+        [Output("trackingLines", "The tracking line of each body part, with the name of the body part as key.")]
         public static Dictionary<string, Line> TrackingLines(this Skeleton skeleton)
         {
             if(skeleton == null)

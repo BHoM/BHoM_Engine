@@ -32,6 +32,7 @@ namespace BH.Engine.Humans.ViewQuality
         /***************************************************/
         [Description("Define the method used to find Cvalue focal points.")]
         [Input("typeNum", "0 = OffsetThroughCorners,1 = Closest,2 = Perpendicular,3 = Undefined.")]
+        [Output("focalMethod", "The method for finding Cvalue focal points corresponding to the given number.")]
         public static CvalueFocalMethodEnum CvalueFocalMethod(int typeNum)
         {
             var enumCount = CvalueFocalMethodEnum.GetNames(typeof(CvalueFocalMethodEnum)).Length;

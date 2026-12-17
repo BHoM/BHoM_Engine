@@ -21,6 +21,8 @@
  */
 
 
+using System.ComponentModel;
+using BH.oM.Base.Attributes;
 using BH.oM.Geometry;
 using BH.oM.Humans.BodyParts;
 
@@ -32,6 +34,10 @@ namespace BH.Engine.Humans
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates a Head from the reference location of the eyes and the direction of view.")]
+        [Input("eyeRefLocation", "The reference location of the pair of eyes.")]
+        [Input("viewDirection", "The direction the eyes are looking in.")]
+        [Output("head", "The created Head.")]
         public static Head Head(Point eyeRefLocation, Vector viewDirection)
         {
             return new Head

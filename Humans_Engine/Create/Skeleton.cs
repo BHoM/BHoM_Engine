@@ -20,10 +20,12 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using BH.oM.Base.Attributes;
 using BH.oM.Geometry;
 using BH.oM.Humans;
 using BH.oM.Humans.BodyParts;
 using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace BH.Engine.Humans
 {
@@ -33,6 +35,9 @@ namespace BH.Engine.Humans
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates a Skeleton from the tracked positions of its joints. Only the body parts for which all the required joints are provided are set.")]
+        [Input("trackingPoints", "The tracked position of each joint.")]
+        [Output("skeleton", "The created Skeleton.")]
         public static Skeleton Skeleton(Dictionary<JointName, Point> trackingPoints)
         {
             Skeleton skeleton = new Skeleton();

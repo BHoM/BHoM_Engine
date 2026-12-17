@@ -35,6 +35,7 @@ namespace BH.Engine.Humans.ViewQuality
         /***************************************************/
         [Description("Create a default set of eye position parameters.")]
         [Input("scale", "Optional input to scale from default values.")]
+        [Output("eyePositionParameters", "The created default EyePositionParameters.")]
 
         public static EyePositionParameters EyePositionParameters(double scale =1.0)
         {
@@ -63,6 +64,7 @@ namespace BH.Engine.Humans.ViewQuality
         [Input("eyePositionZ", "Vertical seated eye postion on standard row.")]
         [Input("standingEyePositionX", "Horizontal standing eye postion on standard row.")]
         [Input("standingEyePositionZ", "Vertical standing eye postion on standard row.")]
+        [Output("eyePositionParameters", "The created EyePositionParameters.")]
         public static EyePositionParameters EyePositionParameters(double wheelChairEyePositionX = 1.1, double wheelChairEyePositionZ = 1.1,
             double eyePositionX = 0.15, double eyePositionZ = 1.2, double standingEyePositionX = 0.4, double standingEyePositionZ = 1.4)
         {

@@ -21,6 +21,7 @@
  */
 
 
+using System.ComponentModel;
 using BH.oM.Base.Attributes;
 using BH.oM.Geometry;
 using BH.oM.Humans.BodyParts;
@@ -33,6 +34,10 @@ namespace BH.Engine.Humans
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates a PairOfEyes from a reference location and the direction of view.")]
+        [InputFromProperty("location", "ReferenceLocation")]
+        [InputFromProperty("viewDirection")]
+        [Output("pairOfEyes", "The created PairOfEyes.")]
         public static PairOfEyes PairOfEyes(Point location, Vector viewDirection)
         {
             return new PairOfEyes
