@@ -42,6 +42,7 @@ namespace BH.Engine.Programming
         [Description("Returns a LoopNode to be used in a BHoM Syntax Tree.")]
         [Input("content", "List of syntax nodes to include in the loop.")]
         [Input("description", "Description of what this loop is doing.")]
+        [Output("loopNode", "The created LoopNode.")]
         public static LoopNode LoopNode(List<INode> content, string description = "")
         {
             List<ReceiverParam> receivers = content.SelectMany(n => n.Inputs.Where(x => x.SourceId != Guid.Empty)).ToList();

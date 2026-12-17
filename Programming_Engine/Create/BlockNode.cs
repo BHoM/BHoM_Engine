@@ -42,6 +42,7 @@ namespace BH.Engine.Programming
         [Description("Returns a BlockNode to be used in a BHoM Syntax Tree.")]
         [Input("content", "List of syntax nodes to include in the group.")]
         [Input("description", "Description covering the set of nodes including in this block.")]
+        [Output("blockNode", "The created BlockNode.")]
         public static BlockNode BlockNode(List<INode> content, string description = "")
         {
             List<ReceiverParam> receivers = content.SelectMany(n => n.Inputs.Where(x => x.SourceId != Guid.Empty)).ToList();
