@@ -21,7 +21,9 @@
  */
 
 using System;
+using System.ComponentModel;
 using System.Reflection;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Reflection
 {
@@ -31,6 +33,8 @@ namespace BH.Engine.Reflection
         /**** Public Methods                    ****/
         /*******************************************/
 
+        [Description("Opens the help page of a type or method in the default browser. Does nothing for other objects.")]
+        [Input("obj", "The type or method to open the help page for.")]
         public static void IOpenHelpPage(object obj)
         {
             if (obj == null)
@@ -53,6 +57,8 @@ namespace BH.Engine.Reflection
 
         /*******************************************/
 
+        [Description("Opens the help page of a type in the default browser. The BHoM website is opened if no page is found for the type.")]
+        [Input("type", "The type to open the help page for.")]
         public static void OpenHelpPage(Type type)
         {
             string url = Base.Query.BHoMWebsiteURL();
@@ -66,6 +72,8 @@ namespace BH.Engine.Reflection
 
         /*******************************************/
 
+        [Description("Opens the help page of a method in the default browser. The BHoM website is opened if no page is found for the method.")]
+        [Input("method", "The method to open the help page for.")]
         public static void OpenHelpPage(MethodBase method)
         {
             string url = Base.Query.BHoMWebsiteURL();

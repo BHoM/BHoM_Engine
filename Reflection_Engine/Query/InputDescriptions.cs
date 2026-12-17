@@ -36,6 +36,7 @@ namespace BH.Engine.Reflection
         /***************************************************/
 
         [Description("Return the custom description of all inputs of a C# method.")]
+        [Input("method", "The method to get the input descriptions of.")]
         [Output("Dictionary where the keys are the names of the inputs, and the values their descriptions.")]
         public static Dictionary<string,string> InputDescriptions(this MethodBase method)
         {

@@ -23,10 +23,12 @@
  
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using BH.oM.Base;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Reflection
 {
@@ -37,6 +39,9 @@ namespace BH.Engine.Reflection
         /**** public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets the number of items contained in an Output.")]
+        [Input("output", "The Output to count the items of.")]
+        [Output("count", "The number of items in the Output.")]
         public static int OutputCount(this IOutput output)
         {
             if (output == null)

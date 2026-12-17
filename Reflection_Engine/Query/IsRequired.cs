@@ -22,6 +22,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -36,6 +37,9 @@ namespace BH.Engine.Reflection
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Checks whether a property is marked as required.")]
+        [Input("property", "The property to check.")]
+        [Output("isRequired", "True if the property is marked as required.")]
         public static bool IsRequired(this PropertyInfo property)
         {
             if (property == null)

@@ -38,6 +38,8 @@ namespace BH.Engine.Reflection
         /***************************************************/
 
         [Description("Return names and descriptions of the multiple outputs of a C# method.")]
+        [Input("method", "The method to get the output attributes of.")]
+        [Output("attributes", "The attributes describing each of the outputs of the method.")]
         public static List<OutputAttribute> OutputAttributes(this MethodBase method)
         {
             if (method == null)

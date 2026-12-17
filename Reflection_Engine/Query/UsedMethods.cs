@@ -22,11 +22,13 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Reflection;
 using System.Linq;
 using Mono.Cecil;
 using Mono.Reflection;
 using BH.Engine.Base;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Reflection
 {
@@ -36,6 +38,10 @@ namespace BH.Engine.Reflection
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets all the methods called from within a method, optionally limited to BHoM methods.")]
+        [Input("method", "The method to find the used methods of.")]
+        [Input("onlyBHoM", "If true, only BHoM methods are returned.")]
+        [Output("methods", "The methods called from within the method.")]
         public static List<MethodBase> UsedMethods(this MethodBase method, bool onlyBHoM = false)
         {
             if(method == null)

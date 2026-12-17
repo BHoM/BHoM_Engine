@@ -22,11 +22,13 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Reflection;
 using System.Linq;
 using Mono.Cecil;
 using Mono.Reflection;
 using BH.Engine.Base;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Reflection
 {
@@ -36,6 +38,10 @@ namespace BH.Engine.Reflection
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets all the types used by a method, optionally limited to BHoM types.")]
+        [Input("method", "The method to find the used types of.")]
+        [Input("onlyBHoM", "If true, only BHoM types are returned.")]
+        [Output("types", "The types used by the method.")]
         public static List<Type> UsedTypes(this MethodBase method, bool onlyBHoM = false)
         {
             if(method == null)
@@ -69,6 +75,11 @@ namespace BH.Engine.Reflection
 
         /***************************************************/
 
+        [Description("Gets all the types used by the fields, properties and methods of a type, optionally including inherited types and optionally limited to BHoM types.")]
+        [Input("type", "The type to find the used types of.")]
+        [Input("onlyBHoM", "If true, only BHoM types are returned.")]
+        [Input("inheritedTypes", "If true, the base type and interfaces of the type are included.")]
+        [Output("types", "The types used by the type.")]
         public static List<Type> UsedTypes(this Type type, bool onlyBHoM = false, bool inheritedTypes = true)
         {
             if(type == null)

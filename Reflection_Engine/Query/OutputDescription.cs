@@ -37,6 +37,8 @@ namespace BH.Engine.Reflection
         /***************************************************/
 
         [Description("Return the custom description of the output of a C# method.")]
+        [Input("method", "The method to get the output description of.")]
+        [Output("description", "The description of the output of the method.")]
         public static string OutputDescription(this MethodBase method)
         {
             if (method == null)

@@ -22,10 +22,12 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Reflection;
 using System.Linq;
 using Mono.Cecil;
 using Mono.Reflection;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Reflection
 {
@@ -35,6 +37,10 @@ namespace BH.Engine.Reflection
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets the base type of a type and all the interfaces it implements, optionally limited to BHoM types.")]
+        [Input("type", "The type to get the inherited types of.")]
+        [Input("onlyBHoM", "If true, only BHoM types are returned.")]
+        [Output("types", "The base type and interfaces of the type.")]
         public static List<Type> InheritedTypes(this Type type, bool onlyBHoM = false)
         {
             if(type == null)

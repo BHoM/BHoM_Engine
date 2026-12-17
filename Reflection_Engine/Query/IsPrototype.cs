@@ -38,6 +38,8 @@ namespace BH.Engine.Reflection
         /***************************************************/
 
         [Description("Determines whether the assembly the item is housed in is part of a prototype assembly.")]
+        [Input("item", "The item to check, such as a method, a type or an object.")]
+        [Output("isPrototype", "True if the item belongs to a prototype assembly.")]
         public static bool IsPrototype(this object item)
         {
             if (m_CoreAssemblyPaths == null)

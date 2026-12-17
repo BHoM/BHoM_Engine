@@ -22,12 +22,14 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Reflection
 {
@@ -37,6 +39,10 @@ namespace BH.Engine.Reflection
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Finds the BHoM methods that a list of methods depend on, directly or indirectly. The result is grouped by the depth at which each method is first used.")]
+        [Input("methods", "The methods to find the dependencies of.")]
+        [Input("maxDepth", "The maximum number of levels of dependencies to search through.")]
+        [Output("dependencies", "The methods depended on, grouped by the depth at which they are first used.")]
         public static List<List<MethodBase>> DeepDependencies(List<MethodBase> methods, int maxDepth = 10)
         {
             if (methods == null)

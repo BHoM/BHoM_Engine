@@ -22,6 +22,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -36,6 +37,9 @@ namespace BH.Engine.Reflection
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Checks whether a method is marked as not implemented. Returns true if the method is null.")]
+        [Input("method", "The method to check.")]
+        [Output("isNotImplemented", "True if the method is marked as not implemented.")]
         public static bool IsNotImplemented(this MethodBase method)
         {
             if (method == null)
@@ -48,6 +52,9 @@ namespace BH.Engine.Reflection
 
         /***************************************************/
 
+        [Description("Checks whether a type is marked as not implemented. Returns true if the type is null.")]
+        [Input("type", "The type to check.")]
+        [Output("isNotImplemented", "True if the type is marked as not implemented.")]
         public static bool IsNotImplemented(this Type type) 
         {
             if (type == null)

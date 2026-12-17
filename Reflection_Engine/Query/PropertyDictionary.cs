@@ -21,7 +21,9 @@
  */
 
 using BH.oM.Base;
+using BH.oM.Base.Attributes;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 
 namespace BH.Engine.Reflection
@@ -32,6 +34,9 @@ namespace BH.Engine.Reflection
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets the names and values of all the properties of an object as a dictionary.")]
+        [Input("obj", "The object to get the properties of.")]
+        [Output("properties", "The names and values of the properties.")]
         public static Dictionary<string, object> PropertyDictionary(this object obj)
         {
             if(obj == null)
@@ -56,6 +61,9 @@ namespace BH.Engine.Reflection
 
         /***************************************************/
 
+        [Description("Gets the names and values of all the properties of a CustomObject as a dictionary, including its custom data.")]
+        [Input("obj", "The CustomObject to get the properties of.")]
+        [Output("properties", "The names and values of the properties.")]
         public static Dictionary<string, object> PropertyDictionary(this CustomObject obj)
         {
             if(obj == null)

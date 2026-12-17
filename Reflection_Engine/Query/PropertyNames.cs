@@ -28,6 +28,7 @@ using BH.oM.Quantities.Attributes;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Dynamic;
 using System.Linq;
 using System.Reflection;
@@ -40,6 +41,9 @@ namespace BH.Engine.Reflection
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets the names of all the properties of an object.")]
+        [Input("obj", "The object to get the property names of.")]
+        [Output("names", "The names of the properties.")]
         public static List<string> PropertyNames(this object obj)
         {
             if(obj == null)
@@ -58,6 +62,9 @@ namespace BH.Engine.Reflection
 
         /***************************************************/
 
+        [Description("Gets the names of all the readable properties of a type.")]
+        [Input("type", "The type to get the property names of.")]
+        [Output("names", "The names of the properties.")]
         public static List<string> PropertyNames(this Type type)
         {
             if(type == null)

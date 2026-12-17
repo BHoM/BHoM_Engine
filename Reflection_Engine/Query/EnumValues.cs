@@ -23,9 +23,11 @@
  
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Reflection
 {
@@ -35,6 +37,9 @@ namespace BH.Engine.Reflection
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets all the values of the enum that the given enum value belongs to.")]
+        [Input("enumValue", "Any value of the enum to get the values of.")]
+        [Output("values", "All the values of the enum.")]
         public static IEnumerable<T> EnumValues<T>(this T enumValue)
         {
             if (enumValue == null)
@@ -48,6 +53,9 @@ namespace BH.Engine.Reflection
 
         /***************************************************/
 
+        [Description("Gets all the values of an enum type.")]
+        [Input("enumType", "The type of enum to get the values of.")]
+        [Output("values", "All the values of the enum.")]
         public static IEnumerable<T> EnumValues<T>(this Type enumType)
         {
             if (enumType == null)

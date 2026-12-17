@@ -22,6 +22,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -36,6 +37,9 @@ namespace BH.Engine.Reflection
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Checks whether constructors are allowed to be generated automatically for a type, i.e. that it is not an attribute and does not have the NoAutoConstructor attribute.")]
+        [Input("type", "The type to check.")]
+        [Output("isAllowed", "True if constructors can be generated automatically for the type.")]
         public static bool IsAutoConstructorAllowed(this Type type)
         {
             if (type == null)
