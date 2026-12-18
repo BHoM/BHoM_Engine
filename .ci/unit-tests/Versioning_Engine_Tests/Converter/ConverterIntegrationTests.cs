@@ -146,7 +146,7 @@ namespace BH.Tests.Engine.Versioning.Converters
         public void CustomUpgraders_Attached()
         {
             BH.Engine.Versioning.Query.Converter("3.3").ToNewObject.Keys.Should().Contain("BH.oM.Structure.Elements.FramingElement");
-            BH.Engine.Versioning.Query.Converter(TestEnvironment.CurrentVersion).ToNewObject.Keys.Should().Contain("BH.Revit.oM.UI.UIManagementSettings");
+            BH.Engine.Versioning.Query.Converter("10.0").ToNewObject.Keys.Should().Contain("BH.Revit.oM.UI.UIManagementSettings");
             BH.Engine.Versioning.Query.Converter("6.3").ToNewObject.Should().BeEmpty();
         }
 
