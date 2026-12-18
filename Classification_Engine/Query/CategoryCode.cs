@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -37,7 +37,6 @@ namespace BH.Engine.Classification
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [PreviousVersion("10.0", "BH.Engine.Adapters.OneClickLCA.Query.CategoryCode(BH.oM.Adapters.OneClickLCA.RICSCategory)")]
         [Description("Gets the code of the provided RICS category, for example 2.1.2.")]
         [Input("category", "RICS category to get the code from.")]
         [Output("code", "Code of the category, or an empty string if the category has none.")]
@@ -75,3 +74,4 @@ namespace BH.Engine.Classification
         /***************************************************/
     }
 }
+

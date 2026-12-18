@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -35,9 +35,9 @@ namespace BH.Engine.Physical
 {
     public static partial class Modify
     {
-        [Description("Assign a new set of material properties to a material")]
-        [Input("material", "A material to add properties to")]
-        [Input("newProperties", "The properties to add to the material")]
+        [Description("Assign a new set of material properties to a material.")]
+        [Input("material", "A material to add properties to.")]
+        [Input("newProperties", "The properties to add to the material.")]
         [Output("The updated Material")]
         public static Material AddMaterialProperties(this Material material, IMaterialProperties newProperties)
         {
@@ -53,6 +53,7 @@ namespace BH.Engine.Physical
         }
     }
 }
+
 
 
 

@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -40,9 +40,9 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Removes panels which are duplicates")]
-        [Input("panels", "A collection of Environment Panels")]
-        [Output("panels", "A collection of Environment Panels with no duplicates")]
+        [Description("Removes panels which are duplicates.")]
+        [Input("panels", "A collection of Environment Panels.")]
+        [Output("panels", "A collection of Environment Panels with no duplicates.")]
         public static List<Panel> CullDuplicates(this List<Panel> panels)
         {
             //Go through each building element and compare vertices and centre points - if there is a matching element, remove it
@@ -60,9 +60,9 @@ namespace BH.Engine.Environment
             return panels.Where(x => x != null).ToList();
         }
 
-        [Description("Removes panels which are duplicates from panels representing spaces")]
-        [Input("panelsAsSpaces", "The nested collection of Environment Panels that represent the spaces to cull duplicates from")]
-        [Output("panelsAsSpaces", "A nested collection of Environment Panels representing spaces with no duplicates")]
+        [Description("Removes panels which are duplicates from panels representing spaces.")]
+        [Input("panelsAsSpaces", "The nested collection of Environment Panels that represent the spaces to cull duplicates from.")]
+        [Output("panelsAsSpaces", "A nested collection of Environment Panels representing spaces with no duplicates.")]
         public static List<List<Panel>> CullDuplicates(this List<List<Panel>> panelsAsSpaces)
         {
             //Go through each set of building elements and find those that match
@@ -93,6 +93,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

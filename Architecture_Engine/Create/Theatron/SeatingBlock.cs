@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -39,13 +39,14 @@ namespace BH.Engine.Architecture.Theatron
         /***************************************************/
         /**** Private Methods                           ****/
         /***************************************************/
-        [Description("Create a SeatignBlock")]
-        [Input("start", "ProfileOrigin defining the start of the block")]
-        [Input("vom", "ProfileOrigin defining the vomitory position of the block")]
-        [Input("end", "ProfileOrigin defining the end of the block")]
-        [Input("t", "SeatingBlockType")]
-        [Input("seatWidth", "Width of seats")]
-        [Input("aisleWidth", "Width of asile at vomitory")]
+        [Description("Create a SeatignBlock.")]
+        [Input("start", "ProfileOrigin defining the start of the block.")]
+        [Input("vom", "ProfileOrigin defining the vomitory position of the block.")]
+        [Input("end", "ProfileOrigin defining the end of the block.")]
+        [Input("t", "SeatingBlockType.")]
+        [Input("seatWidth", "Width of seats.")]
+        [Input("aisleWidth", "Width of asile at vomitory.")]
+        [Output("seatingBlock", "The created SeatingBlock.")]
         public static SeatingBlock SeatingBlock(ProfileOrigin start, ProfileOrigin vom, ProfileOrigin end, SeatingBlockType t, double seatWidth, double aisleWidth)
         {
             if(start == null)
@@ -312,6 +313,7 @@ namespace BH.Engine.Architecture.Theatron
         }
     }
 }
+
 
 
 

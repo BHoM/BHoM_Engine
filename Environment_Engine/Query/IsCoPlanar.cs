@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -39,10 +39,10 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Determines whether the two Environment Panels are co-planar")]
-        [Input("panel", "An Environment Panel")]
-        [Input("panelToCompare", "An Environment Panel to compare against")]
-        [Output("isCoPlanar", "True if the two panels are co-planar, false otherwise")]
+        [Description("Determines whether the two Environment Panels are co-planar.")]
+        [Input("panel", "An Environment Panel.")]
+        [Input("panelToCompare", "An Environment Panel to compare against.")]
+        [Output("isCoPlanar", "True if the two panels are co-planar, false otherwise.")]
         public static bool IsCoPlanar(this Panel panel, Panel panelToCompare)
         {
             if(panel == null || panelToCompare == null)
@@ -55,6 +55,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

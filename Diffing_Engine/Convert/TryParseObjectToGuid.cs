@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -43,6 +43,10 @@ namespace BH.Engine.Diffing
         ///**** Public Methods                            ****/
         ///***************************************************/
 
+        [Description("Tries to extract a Guid from an object. Supports Guids, their text representation, and StreamPointers and Revisions, for which the id of the stream is used.")]
+        [Input("obj", "The object to extract the Guid from.")]
+        [Input("guid", "The extracted Guid. Empty if no Guid could be extracted.")]
+        [Output("success", "True if a Guid could be extracted.")]
         public static bool TryParseObjectToGuid(this object obj, out Guid guid)
         {
             if (obj == null)
@@ -85,6 +89,7 @@ namespace BH.Engine.Diffing
 
     }
 }
+
 
 
 

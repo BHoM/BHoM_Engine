@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -39,6 +39,7 @@ namespace BH.Engine.Graphics
         /**** Public Methods                            ****/
         /***************************************************/
         [Description("Queries a set of Marker curves from the provided marker as well as endpoint and direction.")]
+        [Input("marker", "The marker to query the curves from.")]
         [Input("end", "Point where the marker is attached.")]
         [Input("direction", "Vector representing the direction of the marker.")]
         [Output("marker curves", "Colection of curves to represent the marker.")]
@@ -56,6 +57,7 @@ namespace BH.Engine.Graphics
         /***************************************************/
 
         [Description("Queries a set of Marker arrows from the provided marker as well as endpoint and direction.")]
+        [Input("marker", "The arrow marker to query the curves from.")]
         [Input("end", "Point where the marker is attached.")]
         [Input("direction", "Vector representing the direction of the marker.")]
         [Output("marker curves", "Collection of curves to represent the marker.")]
@@ -91,7 +93,12 @@ namespace BH.Engine.Graphics
 
         /***************************************************/
 
-        public static List<ICurve> Marker(this IMarker markerr, Point end, Vector direction)
+        [Description("Fallback for marker types that are not supported. Returns an empty list of curves.")]
+        [Input("marker", "The marker to query the curves from.")]
+        [Input("end", "Point where the marker is attached.")]
+        [Input("direction", "Vector representing the direction of the marker.")]
+        [Output("marker curves", "Empty collection of curves.")]
+        public static List<ICurve> Marker(this IMarker marker, Point end, Vector direction)
         {
             return new List<ICurve>();
         }
@@ -101,6 +108,7 @@ namespace BH.Engine.Graphics
         /***************************************************/
     }
 }
+
 
 
 

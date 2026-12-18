@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -20,7 +20,10 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using System.ComponentModel;
 using BH.oM.Acoustic;
+using BH.oM.Base.Attributes;
+using BH.oM.Quantities.Attributes;
 
 namespace BH.Engine.Acoustic
 {
@@ -30,6 +33,9 @@ namespace BH.Engine.Acoustic
         /**** Public  Methods                           ****/
         /***************************************************/
 
+        [Description("Calculates the time constant corresponding to a reverberation time.")]
+        [Input("revTime", "The reverberation time to calculate the time constant for.", typeof(Time))]
+        [Output("timeConstant", "The time constant corresponding to the reverberation time.", typeof(Time))]
         public static double TimeConstant(double revTime)
         {
             return revTime / Constants.SabineConstant;
@@ -37,6 +43,9 @@ namespace BH.Engine.Acoustic
         
         /***************************************************/
 
+        [Description("Calculates the time constant corresponding to an RT60 reverberation time result.")]
+        [Input("revTime", "The RT60 result to calculate the time constant for.")]
+        [Output("timeConstant", "The time constant corresponding to the reverberation time.", typeof(Time))]
         public static double TimeConstant(this RT60 revTime)
         {
             if(revTime == null)
@@ -51,6 +60,7 @@ namespace BH.Engine.Acoustic
         /***************************************************/
     }
 }
+
 
 
 

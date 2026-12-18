@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -50,9 +50,9 @@ namespace BH.Engine.Results
         [Description("Generates a list of coloured geometry based on provided BHoMObjects and ObjectResults.")]
         [Input("objects", "BHoMObjects to colour.")]
         [Input("results", "The IObjectResults to colour by.")]
+        [Input("displayProperty", "The name of the property on the result to colour by. If nothing is provided, the first available property will be used.")]
         [Input("objectIdentifier", "Should either be a string specifying what property on the object that should be used to map the objects to the results, or a type of IAdapterId fragment to be used to extract the object identification, i.e. which fragment type to look for to find the identifier of the object. If no identifier is provided, the object will be scanned an IAdapterId to be used.")]
         [Input("filter", "Optional filter for the results. If nothing is provided, all results will be used.")]
-        [Input("displayProperty", "The name of the property on the result to colour by. If nothing is provided, the first available property will be used.")]
         [Input("gradientOptions", "How to color the mesh, null defaults to `BlueToRed` with automatic range.")]
         [MultiOutput(0, "results", "A List of Lists of RenderGeometry, where the outer list corresponds to the object and the inner list correspond to the matchis results..")]
         [MultiOutput(1, "gradientOptions", "The gradientOptions that were used to colour the meshes.")]
@@ -148,6 +148,7 @@ namespace BH.Engine.Results
         /***************************************************/
     }
 }
+
 
 
 

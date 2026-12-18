@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -42,6 +42,7 @@ namespace BH.Engine.Data
         [Description("Gets all data in the tree which DomainBox is in range of the box.")]
         [Input("tree", "Tree to search from.")]
         [Input("box", "Search box which will intersect all the retuned data's DomainBoxes.")]
+        [Input("tolerance", "The tolerance used when checking whether boxes are in range of each other.")]
         [Output("data", "All data in the tree which DomainBox is in range of the box.")]
         public static IEnumerable<T> ItemsInRange<T>(this DomainTree<T> tree, DomainBox box, double tolerance = Tolerance.Distance)
         {
@@ -128,6 +129,7 @@ namespace BH.Engine.Data
 
     }
 }
+
 
 
 

@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -28,6 +28,7 @@ using BH.oM.Geometry;
 using BH.oM.Physical.Reinforcement;
 using BH.oM.Physical.Reinforcement.BS8666;
 using BH.oM.Base.Attributes;
+using BH.oM.Quantities.Attributes;
 
 namespace BH.Engine.Physical
 {
@@ -38,6 +39,12 @@ namespace BH.Engine.Physical
         /***************************************************/
 
         [Description("Creates a ShapeCode object using the parameters provided. Refer to the object descriptions for alignment.")]
+        [InputFromProperty("a")]
+        [InputFromProperty("b")]
+        [InputFromProperty("c")]
+        [InputFromProperty("diameter")]
+        [Input("bendRadius", "Bend radius used for any discontinuities in the CentreCurve. Increased to the minimum scheduling radius for the diameter if smaller.", typeof(Length))]
+        [InputFromProperty("zBar")]
         [Output("shapeCode", "A ShapeCode to be used with Reinforcement objects.")]
         public static ShapeCode23 ShapeCode23(double a, double b, double c, double diameter, double bendRadius, bool zBar = false)
         {
@@ -63,6 +70,7 @@ namespace BH.Engine.Physical
         /***************************************************/
     }
 }
+
 
 
 

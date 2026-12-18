@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -40,8 +40,8 @@ namespace BH.Engine.Spatial
 
         [Description("Checks if an Profile is null and outputs relevant error message.")]
         [Input("profile", "The Profile to test for null.")]
-        [Input("methodName", "The name of the method to reference in the error message.")]
         [Input("msg", "Optional message to be returned in addition to the generated error message.")]
+        [Input("methodName", "The name of the method to reference in the error message.")]
         [Output("isNull", "True if the Profile is null.")]
         public static bool IsNull(this IProfile profile, string msg = "", [CallerMemberName] string methodName = "")
         {
@@ -61,8 +61,8 @@ namespace BH.Engine.Spatial
 
         [Description("Checks if an Layout2D is null and outputs relevant error message.")]
         [Input("layout", "The Layout2D to test for null.")]
-        [Input("methodName", "The name of the method to reference in the error message.")]
         [Input("msg", "Optional error message to override the default error message. Only the contents of this string will be returned as an error.")]
+        [Input("methodName", "The name of the method to reference in the error message.")]
         [Output("isNull", "True if the Layout2D is null.")]
         public static bool IsNull(this ILayout2D layout, string msg = "", [CallerMemberName] string methodName = "")
         {
@@ -82,8 +82,8 @@ namespace BH.Engine.Spatial
 
         [Description("Checks if an CurveLayout is null and outputs relevant error message.")]
         [Input("layout", "The CurveLayout to test for null.")]
-        [Input("methodName", "The name of the method to reference in the error message.")]
         [Input("msg", "Optional error message to override the default error message. Only the contents of this string will be returned as an error.")]
+        [Input("methodName", "The name of the method to reference in the error message.")]
         [Output("isNull", "True if the CurveLayout is null.")]
         public static bool IsNull(this ICurveLayout layout, string msg = "", [CallerMemberName] string methodName = "")
         {
@@ -103,6 +103,7 @@ namespace BH.Engine.Spatial
 
     }
 }
+
 
 
 

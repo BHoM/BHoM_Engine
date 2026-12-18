@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -20,7 +20,9 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using System.ComponentModel;
 using BH.oM.Acoustic;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Acoustic
 {
@@ -30,6 +32,11 @@ namespace BH.Engine.Acoustic
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates an RT60 reverberation time result for a receiver and speaker.")]
+        [InputFromProperty("value")]
+        [InputFromProperty("receiverID")]
+        [InputFromProperty("speakerID")]
+        [Output("rt60", "The created RT60 result.")]
         public static RT60 RT60(double value, int receiverID, int speakerID)
         {
             return new RT60()
@@ -43,6 +50,7 @@ namespace BH.Engine.Acoustic
         /***************************************************/
     }
 }
+
 
 
 

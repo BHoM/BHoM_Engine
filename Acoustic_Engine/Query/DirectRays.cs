@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -21,7 +21,9 @@
  */
 
 using BH.oM.Acoustic;
+using BH.oM.Base.Attributes;
 using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace BH.Engine.Acoustic
 {
@@ -31,6 +33,11 @@ namespace BH.Engine.Acoustic
         /**** Public  Methods                           ****/
         /***************************************************/
 
+        [Description("Gets the direct rays between speakers and receivers, excluding any rays obstructed by the panels.")]
+        [Input("receivers", "The receivers the rays end at.")]
+        [Input("speakers", "The speakers the rays start from.")]
+        [Input("panels", "The panels that could be obstructing the rays. No rays are excluded if not provided.")]
+        [Output("rays", "The unobstructed direct rays between the speakers and receivers.")]
         public static List<Ray> DirectRays(this List<Receiver> receivers, List<Speaker> speakers, List<Panel> panels = null)
         {
             List<Ray> rays = new List<Ray>();
@@ -43,6 +50,7 @@ namespace BH.Engine.Acoustic
         /***************************************************/
     }
 }
+
 
 
 

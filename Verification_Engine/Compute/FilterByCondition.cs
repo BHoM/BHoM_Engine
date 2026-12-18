@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -21,8 +21,10 @@
  */
 
 using BH.oM.Base;
+using BH.oM.Base.Attributes;
 using BH.oM.Verification.Conditions;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 
 namespace BH.Engine.Verification
@@ -33,6 +35,10 @@ namespace BH.Engine.Verification
         /****              Public Methods               ****/
         /***************************************************/
 
+        [Description("Filters a collection of objects, keeping only those that pass the given condition.")]
+        [Input("bHoMObjects", "The objects to filter.")]
+        [Input("condition", "The condition the objects need to pass.")]
+        [Output("objects", "The objects passing the condition.")]
         public static IEnumerable<IBHoMObject> FilterByCondition(this IEnumerable<IBHoMObject> bHoMObjects, ICondition condition)
         {
             return bHoMObjects.Where(x => x?.IPasses(condition) == true);
@@ -41,4 +47,5 @@ namespace BH.Engine.Verification
         /***************************************************/
     }
 }
+
 

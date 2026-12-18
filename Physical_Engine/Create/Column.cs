@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -25,6 +25,7 @@ using BH.oM.Base.Attributes;
 using BH.oM.Physical.Elements;
 using BH.oM.Physical.FramingProperties;
 using BH.oM.Geometry;
+using BH.oM.Quantities.Attributes;
 
 
 namespace BH.Engine.Physical
@@ -35,11 +36,11 @@ namespace BH.Engine.Physical
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Creates a physical Column element. To generate elements compatible with structural packages, have a look at the Bar class")]
-        [Input("location", "The centre line geometry of the Column")]
-        [Input("property", "The property of the column, containing its profile, orientation and materiality")]
-        [Input("name", "The name of the column, default empty string")]
-        [Output("Column", "The created physical column")]
+        [Description("Creates a physical Column element. To generate elements compatible with structural packages, have a look at the Bar class.")]
+        [Input("location", "The centre line geometry of the Column.")]
+        [Input("property", "The property of the column, containing its profile, orientation and materiality.")]
+        [Input("name", "The name of the column, default empty string.")]
+        [Output("Column", "The created physical column.")]
         public static Column Column(ICurve location, IFramingElementProperty property, string name = "")
         {
             return new Column { Location = location, Property = property, Name = name };
@@ -47,11 +48,12 @@ namespace BH.Engine.Physical
 
         /***************************************************/
 
-        [Description("Creates a physical Column element. To generate elements compatible with structural packages, have a look at the Bar class")]
-        [Input("basePoint", "The basePoint geometry of the Column")]
-        [Input("property", "The property of the column, containing its profile, orientation and materiality")]
-        [Input("name", "The name of the column, default empty string")]
-        [Output("Column", "The created physical column")]
+        [Description("Creates a physical Column element. To generate elements compatible with structural packages, have a look at the Bar class.")]
+        [Input("basePoint", "The basePoint geometry of the Column.")]
+        [Input("height", "The height of the Column, measured vertically from the base point.", typeof(Length))]
+        [Input("property", "The property of the column, containing its profile, orientation and materiality.")]
+        [Input("name", "The name of the column, default empty string.")]
+        [Output("Column", "The created physical column.")]
         public static Column Column(Point basePoint, double height, IFramingElementProperty property, string name = "")
         {
             if(basePoint == null)
@@ -67,6 +69,7 @@ namespace BH.Engine.Physical
 
     }
 }
+
 
 
 

@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -40,8 +40,8 @@ namespace BH.Engine.Physical
         /******************************************/
 
         [Description("Evaluates the mass of an object based its Solid Volume and Density.\nRequires a single consistent value of Density to be provided across all MaterialProperties of a given element.")]
-        [Input("opening", "The element to evaluate the mass of")]
-        [Output("mass", "The physical mass of the element", typeof(Mass))]
+        [Input("opening", "The element to evaluate the mass of.")]
+        [Output("mass", "The physical mass of the element.", typeof(Mass))]
         public static double Mass(this IOpening opening)
         {
             MaterialComposition mat = opening.IMaterialComposition();
@@ -51,6 +51,7 @@ namespace BH.Engine.Physical
         /******************************************/
     }
 }
+
 
 
 

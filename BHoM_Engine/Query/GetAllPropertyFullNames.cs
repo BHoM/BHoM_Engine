@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -39,6 +39,7 @@ namespace BH.Engine.Base
 		[Description("Get all the Properties and Sub properties of the given object in their full name form.")]
 		[Input("obj", "Object to get the properties from.")]
 		[Input("maxDepth", "(Optional, defaults to 100) Maximum property nesting level.")]
+		[Output("propertyNames", "The full names of all properties and nested properties of the object.")]
 		public static HashSet<string> GetAllPropertyFullNames(this object obj, int maxDepth = 100)
 		{
 			if (obj == null || maxDepth < 1)
@@ -57,6 +58,7 @@ namespace BH.Engine.Base
 		[Input("maxDepth", "(Optional, defaults to 100) Maximum property nesting level.")]
 		[Input("cached", "(Optional, defaults to true) If true, caches the FullNames found for a type," +
 			"so that if the same type is encountered again in the same session the computation is faster.")]
+		[Output("propertyNames", "The full names of all properties and nested properties of the type.")]
 		public static HashSet<string> GetAllPropertyFullNames(this Type type, int maxDepth = 100, bool cached = true)
 		{
 			if (maxDepth < 1)
@@ -134,6 +136,7 @@ namespace BH.Engine.Base
 
 	}
 }
+
 
 
 

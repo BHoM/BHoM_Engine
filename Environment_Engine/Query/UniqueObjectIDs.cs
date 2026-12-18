@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -35,15 +35,16 @@ namespace BH.Engine.Environment
 {
     public static partial class Query
     {
-        [Description("Returns a collection of unique Object IDs from a collection of MeshResult objects")]
-        [Input("meshResults", "A collection of Environment Mesh Results to obtain the unique object IDs from")]
-        [Output("uniqueIDs", "The collection of unique object IDs from the Mesh Results")]
+        [Description("Returns a collection of unique Object IDs from a collection of MeshResult objects.")]
+        [Input("meshResults", "A collection of Environment Mesh Results to obtain the unique object IDs from.")]
+        [Output("uniqueIDs", "The collection of unique object IDs from the Mesh Results.")]
         public static List<IComparable> UniqueObjectIDs(this List<MeshResult> meshResults)
         {
             return meshResults.Select(x => x.ObjectId).Distinct().ToList();
         }
     }
 }
+
 
 
 

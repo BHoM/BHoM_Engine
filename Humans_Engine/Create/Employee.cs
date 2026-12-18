@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -20,6 +20,8 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using System.ComponentModel;
+using BH.oM.Base.Attributes;
 using BH.oM.Humans;
 
 namespace BH.Engine.Humans
@@ -30,6 +32,10 @@ namespace BH.Engine.Humans
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates an Employee from a name and an email address.")]
+        [InputFromProperty("name")]
+        [InputFromProperty("email")]
+        [Output("employee", "The created Employee.")]
         public static Employee Employee(string name, string email)
         {
             return new Employee { Name = name, Email = email };
@@ -38,6 +44,7 @@ namespace BH.Engine.Humans
         /***************************************************/
     }
 }
+
 
 
 

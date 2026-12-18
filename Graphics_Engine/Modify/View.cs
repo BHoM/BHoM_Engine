@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -27,20 +27,32 @@ using BH.oM.Graphics;
 using BH.oM.Graphics.Scales;
 using BH.oM.Graphics.Views;
 using BH.oM.Base.Attributes;
-using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace BH.Engine.Graphics
 {
     public static partial class Modify
     {
-
         /***************************************************/
         /**** Public Methods                            ****/
+        /***************************************************/
+
+        [Description("Modifies a dataset by adding representation fragments to define a view of the data.")]
+        [Input("view", "The configuration properties for the view representation.")]
+        [Input("dataset", "Dataset to generate a view of.")]
+        public static void IView(this IView view, Dataset dataset)
+        {
+            if(view == null || dataset == null)
+            {
+                BH.Engine.Base.Compute.RecordError("Cannot modify a view if the view or dataset are null.");
+                return;
+            }
+
+            View(view as dynamic, dataset);
+        }
+
         /***************************************************/
 
         [Description("Modifies a dataset by adding representation fragments to define a view of the data.")]
@@ -58,9 +70,23 @@ namespace BH.Engine.Graphics
 
             view.Links.IRepresentationFragment(dataset, view.ViewConfig);
         }
-       
+
+        /***************************************************/
+        /**** Fallback Methods                          ****/
+        /***************************************************/
+
+        [Description("Fallback for view types that are not supported. Leaves the dataset unchanged.")]
+        [Input("view", "The configuration properties for the view representation.")]
+        [Input("dataset", "Dataset to generate a view of.")]
+        public static void View(this IView view, Dataset dataset)
+        {
+
+        }
     }
 }
+
+
+
 
 
 

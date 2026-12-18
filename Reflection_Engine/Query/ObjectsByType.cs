@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -22,7 +22,9 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Reflection
 {
@@ -32,6 +34,10 @@ namespace BH.Engine.Reflection
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Groups objects by their type. If goDeep is true, the objects found in their properties are included as well.")]
+        [Input("objects", "The objects to group.")]
+        [Input("goDeep", "If true, the objects found in the properties of the objects are included as well.")]
+        [Output("objects", "The objects grouped by type.")]
         public static Dictionary<Type, List<object>> ObjectsByType(this IEnumerable<object> objects, bool goDeep = false)
         {
             if (objects == null)
@@ -49,6 +55,7 @@ namespace BH.Engine.Reflection
 
     }
 }
+
 
 
 

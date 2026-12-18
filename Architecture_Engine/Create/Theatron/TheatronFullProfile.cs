@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -36,8 +36,9 @@ namespace BH.Engine.Architecture.Theatron
         /***************************************************/
         /**** Public Methods                            ****/
         /***************************************************/
-        [Description("Create a full profile from one or more ProfileParameters")]
-        [Input("parameters", "List of ProfileParameters")]
+        [Description("Create a full profile from one or more ProfileParameters.")]
+        [Input("parameters", "List of ProfileParameters.")]
+        [Output("fullProfile", "The created TheatronFullProfile.")]
         public static TheatronFullProfile TheatronFullProfile(List<ProfileParameters> parameters)
         {
             if(parameters == null)
@@ -58,9 +59,10 @@ namespace BH.Engine.Architecture.Theatron
 
         /***************************************************/
 
-        [Description("Create a full profile from one or more ProfileParameters and a TheatronPlan geometry. The worst case section will be found and used to define the profile geometry")]
-        [Input("parameters", "List of ProfileParameters")]
-        [Input("planGeometry", "A TheatronPlan")]
+        [Description("Create a full profile from one or more ProfileParameters and a TheatronPlan geometry. The worst case section will be found and used to define the profile geometry.")]
+        [Input("parameters", "List of ProfileParameters.")]
+        [Input("planGeometry", "A TheatronPlan.")]
+        [Output("fullProfile", "The created TheatronFullProfile.")]
         public static TheatronFullProfile TheatronFullProfile(List<ProfileParameters> parameters, TheatronPlan planGeometry)
         {
             if (parameters == null)
@@ -84,8 +86,11 @@ namespace BH.Engine.Architecture.Theatron
 
         /***************************************************/
 
-        [Description("Create a full profile from one or more ProfileParameters and a focal point and ProfileOrigin")]
-        [Input("parameters", "List of ProfileParameters")]
+        [Description("Create a full profile from one or more ProfileParameters and a focal point and ProfileOrigin.")]
+        [Input("parameters", "List of ProfileParameters.")]
+        [Input("focalPoint", "The point on the activity area that the spectators should be able to see.")]
+        [Input("sectionOrigin", "The origin and direction of the section the profile is created for.")]
+        [Output("fullProfile", "The created TheatronFullProfile.")]
         public static TheatronFullProfile TheatronFullProfile(List<ProfileParameters> parameters, Point focalPoint, ProfileOrigin sectionOrigin)
         {
             if (parameters == null)
@@ -155,6 +160,7 @@ namespace BH.Engine.Architecture.Theatron
         
     }
 }
+
 
 
 

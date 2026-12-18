@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -46,10 +46,10 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns the floor heights for a collection of levels, calculated as the difference between elevations in levels. Levels are sorted by their elevation prior to calculating the floor heights, and the output order will be from lowest elevation floor to highest")]
-        [Input("levels", "A collection of levels with elevations. The floor height will be calculated as the difference between two consecutive level elevations")]
-        [Input("roofHeight", "The height/elevation of the roof the building to provide the floor height for the top-most floor level provided")]
-        [Output("floorHeights", "A collection of floor heights based on the elevation differences")]
+        [Description("Returns the floor heights for a collection of levels, calculated as the difference between elevations in levels. Levels are sorted by their elevation prior to calculating the floor heights, and the output order will be from lowest elevation floor to highest.")]
+        [Input("levels", "A collection of levels with elevations. The floor height will be calculated as the difference between two consecutive level elevations.")]
+        [Input("roofHeight", "The height/elevation of the roof the building to provide the floor height for the top-most floor level provided.")]
+        [Output("floorHeights", "A collection of floor heights based on the elevation differences.")]
         public static List<double> FloorHeights(this List<Level> levels, double roofHeight)
         {
             List<double> elevations = levels.Select(x => x.Elevation).ToList();
@@ -66,6 +66,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

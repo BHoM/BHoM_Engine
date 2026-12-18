@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -42,6 +42,7 @@ namespace BH.Engine.Reflection
         [Input("type", "Type to be determined.")]
         [Input("includeStrings", "(Optional, defaults to true) Whether strings should count as primitive types.")]
         [Input("includeValueTypes", "(Optional, defaults to true) Whether value types should count as primitive types.")]
+        [Output("isPrimitive", "True if the type is considered to be primitive.")]
         public static bool IsPrimitive(this Type type, bool includeStrings = true, bool includeValueTypes = true)
         {
             if (type == null)
@@ -61,6 +62,7 @@ namespace BH.Engine.Reflection
         /***************************************************/
     }
 }
+
 
 
 

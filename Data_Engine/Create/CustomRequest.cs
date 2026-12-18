@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -20,6 +20,8 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using System.ComponentModel;
+using BH.oM.Base.Attributes;
 using BH.oM.Data.Requests;
 
 namespace BH.Engine.Data
@@ -30,6 +32,9 @@ namespace BH.Engine.Data
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates a CustomRequest from the text to use as the body of the request.")]
+        [InputFromProperty("request", "Body")]
+        [Output("request", "The created CustomRequest.")]
         public static CustomRequest CustomRequest(string request = "")
         {
             return new CustomRequest { Body = request };
@@ -38,6 +43,7 @@ namespace BH.Engine.Data
         /***************************************************/
     }
 }
+
 
 
 

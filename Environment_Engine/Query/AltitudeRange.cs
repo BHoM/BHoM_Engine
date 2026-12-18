@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -38,9 +38,9 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns the range of altitude of an Environment Object taken as the maximum z value minus minimum z value from the bounding box of the geometry")]
-        [Input("environmentObject", "Any object implementing the IEnvironmentObject interface that can have an altitude range")]
-        [Output("altitudeRange", "The altitude range of the object")]
+        [Description("Returns the range of altitude of an Environment Object taken as the maximum z value minus minimum z value from the bounding box of the geometry.")]
+        [Input("environmentObject", "Any object implementing the IEnvironmentObject interface that can have an altitude range.")]
+        [Output("altitudeRange", "The altitude range of the object.")]
         public static double AltitudeRange(this IEnvironmentObject environmentObject)
         {
             if(environmentObject == null)
@@ -58,6 +58,7 @@ namespace BH.Engine.Environment
         /***************************************************/
     }
 }
+
 
 
 

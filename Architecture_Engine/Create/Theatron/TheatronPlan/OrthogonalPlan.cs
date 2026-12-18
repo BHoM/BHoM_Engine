@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -22,9 +22,11 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using BH.oM.Geometry;
 using BH.oM.Geometry.CoordinateSystem;
 using BH.oM.Architecture.Theatron;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Architecture.Theatron
 {
@@ -33,6 +35,9 @@ namespace BH.Engine.Architecture.Theatron
         /***************************************************/
         /**** Public Methods                            ****/
         /***************************************************/
+        [Description("Creates an orthogonal theatron plan, with straight sides and ends joined by rounded corners, from the stadia parameters.")]
+        [Input("parameters", "The stadia parameters defining the pitch, bounds, corners and structural bays of the plan.")]
+        [Output("theatronPlan", "The created orthogonal TheatronPlan.")]
         public static TheatronPlan OrthogonalPlan(StadiaParameters parameters)
         {
             if (parameters == null)
@@ -194,6 +199,7 @@ namespace BH.Engine.Architecture.Theatron
         }
     }
 }
+
 
 
 

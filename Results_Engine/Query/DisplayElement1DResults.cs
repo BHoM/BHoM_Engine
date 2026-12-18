@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -52,9 +52,9 @@ namespace BH.Engine.Results
         [Description("Colours a IElement1D type BHoMObject based on the provided result and choosen property. The object will be coloured in ranges along the element depending on how the results vary along the element. Linear interpolation will be used to determine the step changes in colour.")]
         [Input("objects", "BHoMObjects to colour. Should be IElement1D type of objects.")]
         [Input("results", "The IElement1DResult to colour by.")]
+        [Input("displayProperty", "The name of the property on the result to colour by. If nothing is provided, the first available property will be used.")]
         [Input("objectIdentifier", "Should either be a string specifying what property on the object that should be used to map the objects to the results, or a type of IAdapterId fragment to be used to extract the object identification, i.e. which fragment type to look for to find the identifier of the object. If no identifier is provided, the object will be scanned an IAdapterId to be used.")]
         [Input("filter", "Optional filter for the results. If nothing is provided, all results will be used.")]
-        [Input("displayProperty", "The name of the property on the result to colour by. If nothing is provided, the first available property will be used.")]
         [Input("gradientOptions", "How to color the mesh, null defaults to `BlueToRed` with automatic range. Gradient required to be a SteppedGradient type. The Gradient will be turned into a stepped gradient if another gradient type is provided.")]
         [MultiOutput(0, "results", "A List of Lists of RenderGeometry, where the outer list corresponds to the object and the inner list correspond to the result steps on the element.")]
         [MultiOutput(1, "gradientOptions", "The gradientOptions that were used to colour the meshes.")]
@@ -268,6 +268,7 @@ namespace BH.Engine.Results
         /***************************************************/
     }
 }
+
 
 
 

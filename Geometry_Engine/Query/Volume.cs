@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -97,7 +97,7 @@ namespace BH.Engine.Geometry
 
         [Description("Calculates the enclosed volume of a mesh using the divergence theorem. The mesh must be closed and manifold for the result to be valid.")]
         [Input("mesh", "The mesh to query the volume from. Must be closed and manifold.")]
-        [Output("volume", "", typeof(Volume))]
+        [Output("volume", "The volume enclosed by the mesh.", typeof(Volume))]
         public static double Volume(this Mesh mesh)
         {
             if (!mesh.IsManifold())
@@ -170,3 +170,4 @@ namespace BH.Engine.Geometry
         /***************************************************/
     }
 }
+

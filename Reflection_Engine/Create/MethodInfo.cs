@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -22,10 +22,12 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Reflection
 {
@@ -35,6 +37,11 @@ namespace BH.Engine.Reflection
         /**** Public Methods              ****/
         /*************************************/
 
+        [Description("Finds the public static method of a type that matches the given name and parameter types. A parameter type that is null matches any type. Returns null if no method is found.")]
+        [Input("declaringType", "The type the method is defined on.")]
+        [Input("methodName", "The name of the method.")]
+        [Input("paramTypes", "The types of the parameters of the method, in order. Use null for parameters where any type should be accepted.")]
+        [Output("method", "The method matching the name and parameter types.")]
         public static MethodInfo MethodInfo(this Type declaringType, string methodName, List<Type> paramTypes)
         {
             if (declaringType == null)
@@ -94,6 +101,7 @@ namespace BH.Engine.Reflection
         /*************************************/
     }
 }
+
 
 
 

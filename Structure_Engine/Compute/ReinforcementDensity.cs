@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -46,6 +46,7 @@ namespace BH.Engine.Structure
         [Input("barRequiredAreas", "The BarRequiredArea containing the reinforced areas and ids for the Bar and Material.")]
         [Input("bars", "The Bars to search for the relevant Bar associated with the BarRequiredArea.")]
         [Input("materials", "The Materials to search for the relevant Material associated with the BarRequiredArea.")]
+        [Input("adapterIdType", "The type of adapter id used for matching the results to the bars. If not provided, it is extracted from the first bar.")]
         [Output("reinforcementDensity", "The ReinforcementDensity calculated using the inputs provided.")]
         public static List<ReinforcementDensity> ReinforcementDensity(List<BarRequiredArea> barRequiredAreas, List<Bar> bars, List<IMaterialFragment> materials, Type adapterIdType = null)
         {
@@ -105,6 +106,7 @@ namespace BH.Engine.Structure
 
     }
 }
+
 
 
 

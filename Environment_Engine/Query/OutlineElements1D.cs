@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -43,9 +43,9 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns the outline 1D elements of an Environment Opening")]
-        [Input("opening", "An Environment Opening")]
-        [Output("outlineElements", "A collection of outline 1D elements")]
+        [Description("Returns the outline 1D elements of an Environment Opening.")]
+        [Input("opening", "An Environment Opening.")]
+        [Output("outlineElements", "A collection of outline 1D elements.")]
         public static List<IElement1D> OutlineElements1D(this Opening opening)
         {
             if(opening == null)
@@ -57,9 +57,9 @@ namespace BH.Engine.Environment
             return opening.Polyline().ISubParts().Cast<IElement1D>().ToList();
         }
 
-        [Description("Returns the outline 1D elements of an Environment Panel")]
-        [Input("panel", "An Environment Panel")]
-        [Output("outlineElements", "A collection of outline 1D elements")]
+        [Description("Returns the outline 1D elements of an Environment Panel.")]
+        [Input("panel", "An Environment Panel.")]
+        [Output("outlineElements", "A collection of outline 1D elements.")]
         public static List<IElement1D> OutlineElements1D(this Panel panel)
         {
             if (panel == null)
@@ -71,9 +71,9 @@ namespace BH.Engine.Environment
             return panel.Polyline().ISubParts().Cast<IElement1D>().ToList();
         }
 
-        [Description("Returns the outline 1D elements of an Environments Space")]
-        [Input("space", "An Environments Space with perimeter curve")]
-        [Output("outlineElements", "A collection of outline 1D elements")]
+        [Description("Returns the outline 1D elements of an Environments Space.")]
+        [Input("space", "An Environments Space with perimeter curve.")]
+        [Output("outlineElements", "A collection of outline 1D elements.")]
         public static List<IElement1D> OutlineElements1D(this Space space)
         {
             if (space == null)
@@ -86,6 +86,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

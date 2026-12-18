@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -38,9 +38,9 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Copies a Panel into a new object")]
-        [Input("panel", "An Environment Panel to copy from")]
-        [Output("panel", "The copied Environment Panel")]
+        [Description("Copies a Panel into a new object.")]
+        [Input("panel", "An Environment Panel to copy from.")]
+        [Output("panel", "The copied Environment Panel.")]
         public static Panel Copy(this Panel panel)
         {
             if(panel == null)
@@ -65,6 +65,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

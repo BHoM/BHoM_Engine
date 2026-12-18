@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -41,9 +41,9 @@ namespace BH.Engine.Environment
         /**** Public Methods - Curves                   ****/
         /***************************************************/
 
-        [Description("Returns a collection of Environment Panels that have been split if any of them overlap each other to ensure no panels overlap")]
-        [Input("panels", "A collection of Environment Panels to split")]
-        [Output("panels", "A collection of Environment Panels that do not overlap")]
+        [Description("Returns a collection of Environment Panels that have been split if any of them overlap each other to ensure no panels overlap.")]
+        [Input("panels", "A collection of Environment Panels to split.")]
+        [Output("panels", "A collection of Environment Panels that do not overlap.")]
         public static List<Panel> SplitPanelsByOverlap(this List<Panel> panels)
         {
             List<Panel> rtnElements = new List<Panel>();
@@ -75,6 +75,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -20,10 +20,12 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using System.ComponentModel;
 using BH.oM.Geometry;
 using BH.oM.Spatial.ShapeProfiles;
 using BH.oM.Base.Attributes;
 using BH.Engine.Spatial;
+using BH.oM.Quantities.Attributes;
 
 namespace BH.Engine.Structure
 {
@@ -33,6 +35,10 @@ namespace BH.Engine.Structure
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets the total depth of material in a profile at a given x-coordinate.")]
+        [Input("section", "The profile to get the depth of.")]
+        [Input("x", "The x-coordinate to get the depth at.", typeof(Length))]
+        [Output("depth", "The total depth of material at the given position.", typeof(Length))]
         [NotImplemented]
         public static double DepthAt(this IProfile section, double x)
         {
@@ -46,6 +52,11 @@ namespace BH.Engine.Structure
 
         /***************************************************/
 
+        [Description("Gets the total depth of material in a profile at a given x-coordinate, together with the positions where the slice crosses the edges of the profile.")]
+        [Input("section", "The profile to get the depth of.")]
+        [Input("x", "The x-coordinate to get the depth at.", typeof(Length))]
+        [Input("range", "The positions where the slice crosses the edges of the profile. Assigned by the method.", typeof(Length))]
+        [Output("depth", "The total depth of material at the given position.", typeof(Length))]
         [NotImplemented]
         public static double DepthAt(this IProfile section, double x, ref double[] range)
         {
@@ -61,6 +72,7 @@ namespace BH.Engine.Structure
         /***************************************************/
     }
 }
+
 
 
 

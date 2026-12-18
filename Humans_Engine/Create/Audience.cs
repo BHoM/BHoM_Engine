@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -33,8 +33,9 @@ namespace BH.Engine.Humans.ViewQuality
         /***************************************************/
         /**** Public Methods                            ****/
         /***************************************************/
-        [Description("Copy an audience")]
-        [Input("audienceToCopy", "Audience to copy")]
+        [Description("Copy an audience.")]
+        [Input("audienceToCopy", "Audience to copy.")]
+        [Output("audience", "The copied Audience.")]
         public static Audience Audience(Audience audienceToCopy)
         {
             Audience copy = audienceToCopy.DeepClone();
@@ -45,6 +46,7 @@ namespace BH.Engine.Humans.ViewQuality
         /***************************************************/
     }
 }
+
 
 
 

@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -42,9 +42,9 @@ namespace BH.Engine.Architecture
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns the outline 1D elements of an Architecture Room")]
-        [Input("room", "An Architecture Room")]
-        [Output("outlineElements", "A collection of outline 1D elements")]
+        [Description("Returns the outline 1D elements of an Architecture Room.")]
+        [Input("room", "An Architecture Room.")]
+        [Output("outlineElements", "A collection of outline 1D elements.")]
         public static List<IElement1D> OutlineElements1D(this Room room)
         {
             if(room == null)
@@ -58,9 +58,9 @@ namespace BH.Engine.Architecture
 
         /***************************************************/
 
-        [Description("Returns the outline 1D elements of an Architecture Ceiling")]
-        [Input("ceiling", "An Architecture Ceiling")]
-        [Output("outlineElements", "A collection of outline 1D elements")]
+        [Description("Returns the outline 1D elements of an Architecture Ceiling.")]
+        [Input("ceiling", "An Architecture Ceiling.")]
+        [Output("outlineElements", "A collection of outline 1D elements.")]
         public static List<IElement1D> OutlineElements1D(this Ceiling ceiling)
         {
             if(ceiling == null)
@@ -73,6 +73,7 @@ namespace BH.Engine.Architecture
         }
     }
 }
+
 
 
 

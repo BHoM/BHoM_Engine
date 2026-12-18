@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -35,9 +35,10 @@ namespace BH.Engine.Architecture.Theatron
         /***************************************************/
         /**** Public Methods                            ****/
         /***************************************************/
-        [Description("Create a ProfileOrigin for a structural section, comprised of origin and section direction")]
-        [Input("origin", "Origin point for the section")]
-        [Input("direction", "Horizontal Vector defining the direction of the section")]
+        [Description("Create a ProfileOrigin for a structural section, comprised of origin and section direction.")]
+        [Input("origin", "Origin point for the section.")]
+        [Input("direction", "Horizontal Vector defining the direction of the section.")]
+        [Output("profileOrigin", "The created ProfileOrigin.")]
         public static ProfileOrigin ProfileOrigin(Point origin, Vector direction)
         {
             if(direction == null)
@@ -62,6 +63,7 @@ namespace BH.Engine.Architecture.Theatron
     }
 
 }
+
 
 
 

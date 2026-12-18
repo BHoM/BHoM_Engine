@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -61,7 +61,7 @@ namespace BH.Engine.Structure
         [InputFromProperty("location")]
         [InputFromProperty("loadcase")]
         [Input("force", "The force to be applied to the full length of the Line.", typeof(BH.oM.Quantities.Attributes.Force))]
-        [Input("moment", "The momentto be applied to the full length of the Line.", typeof(BH.oM.Quantities.Attributes.Moment))]
+        [Input("moment", "The momentto be applied to the full length of the Line.", typeof(Moment))]
         [Input("objects", "The IAreaElement (i.e. Panels or FEMesh) to apply the GeometricalLineLoad to.")]
         [Input("name", "The name of the created load.")]
         [Output("geoLineLoad", "The created GeometricalLineLoad.")]
@@ -95,6 +95,7 @@ namespace BH.Engine.Structure
         /***************************************************/
     }
 }
+
 
 
 

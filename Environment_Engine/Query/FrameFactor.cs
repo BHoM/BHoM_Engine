@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -37,9 +37,9 @@ namespace BH.Engine.Environment
 {
     public static partial class Query
     {
-        [Description("Returns the Frame Factor of an opening as a decimal representing the percentage of the opening which is made up of frame. Result is between 0 (0% frame) to 1 (100% frame)")]
-        [Input("opening", "The Environments opening to query the frame factor from")]
-        [Output("frameFactor", "The Frame Factor of the opening represented as a decimal")]
+        [Description("Returns the Frame Factor of an opening as a decimal representing the percentage of the opening which is made up of frame. Result is between 0 (0% frame) to 1 (100% frame).")]
+        [Input("opening", "The Environments opening to query the frame factor from.")]
+        [Output("frameFactor", "The Frame Factor of the opening represented as a decimal.")]
         public static double FrameFactor(this Opening opening)
         {
             if(opening == null)
@@ -63,6 +63,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

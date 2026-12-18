@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -25,6 +25,7 @@ using BH.Engine.Serialiser;
 using BH.Engine.Test;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -37,6 +38,7 @@ namespace BH.Test.Serialiser
         /**** Public Methods              ****/
         /*************************************/
 
+        [Description("Gets the test objects stored for the given type. Returns an empty list if none have been added.")]
         public static List<object> TestObjects(Type type)
         {
             if (m_TestObjects.ContainsKey(type))
@@ -47,6 +49,7 @@ namespace BH.Test.Serialiser
 
         /*************************************/
 
+        [Description("Adds objects to the collection of test objects stored for the given type.")]
         public static void AddTestObjects(Type type, List<object> objects)
         {
             if (m_TestObjects.ContainsKey(type))
@@ -57,6 +60,7 @@ namespace BH.Test.Serialiser
 
         /*************************************/
 
+        [Description("Clears the stored test objects for the given type, or for all types if no type is provided.")]
         public static void ClearTestObjects(Type type = null)
         {
             if (type == null)
@@ -75,6 +79,7 @@ namespace BH.Test.Serialiser
         /*************************************/
     }
 }
+
 
 
 

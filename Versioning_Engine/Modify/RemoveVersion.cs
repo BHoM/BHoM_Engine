@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -22,7 +22,9 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using BH.oM.Base;
+using BH.oM.Base.Attributes;
 using MongoDB.Bson;
 
 namespace BH.Engine.Versioning
@@ -34,6 +36,8 @@ namespace BH.Engine.Versioning
         /***************************************************/
         /***************************************************/
 
+        [Description("Removes the BHoM version from a BSON document.")]
+        [Input("document", "The BSON document to remove the version from.")]
         public static void RemoveVersion(this BsonDocument document)
         {
             if (document != null)
@@ -43,6 +47,7 @@ namespace BH.Engine.Versioning
         /***************************************************/
     }
 }
+
 
 
 

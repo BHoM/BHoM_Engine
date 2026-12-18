@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -48,7 +48,7 @@ namespace BH.Engine.Structure
 
         [Description("Creates a PadFoundation from an outline, property and orientation angle.")]
         [Input("perimeter", "The outer edge of the pad. All section constants are derived based on the dimensions of this.")]
-        [InputFromProperty("thickness")]
+        [InputFromProperty("thickness", "Property")]
         [Input("orientationAngle", "The rotation to be applied the local X of the PadFoundation about the normal of the PadFoundation. This does not affect the geometry but can be used to define prinicpal directions for reinforcement.")]
         [Output("padFoundation", "The created PadFoundation with the property and orientation applied.")]
         public static PadFoundation PadFoundation(PolyCurve perimeter, ISurfaceProperty thickness = null, double orientationAngle = 0)
@@ -61,7 +61,7 @@ namespace BH.Engine.Structure
         [Description("Creates a rectangular PadFoundation and orients it to the coordinate system provided.")]
         [Input("width", "The width of the PadFoundation aligned with Global X.")]
         [Input("length", "The length of the PadFoundation aligned with Global Y.")]
-        [InputFromProperty("thickness")]
+        [InputFromProperty("thickness", "Property")]
         [Input("coordinateSystem", "The Cartesian coordinate system to control the position and orientation of the PadFoundation to which the PadFoundation is mapped to.")]
         [Input("orientationAngle", "The rotation to be applied the local X of the PadFoundation about the normal of the PadFoundation. This does not affect the geometry but can be used to define prinicpal directions for reinforcement.")]
         [Output("padFoundation", "The created PadFoundation with a rectangular outline mapped to the coordinate system provided.")]
@@ -78,5 +78,6 @@ namespace BH.Engine.Structure
         }
     }
 }
+
 
 

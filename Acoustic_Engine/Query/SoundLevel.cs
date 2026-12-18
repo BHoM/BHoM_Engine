@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -22,9 +22,11 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using BH.oM.Acoustic;
 using BH.oM.Geometry;
 using BH.Engine.Geometry;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Acoustic
 {
@@ -34,6 +36,10 @@ namespace BH.Engine.Acoustic
         /**** Public  Methods                           ****/
         /***************************************************/
 
+        [Description("Calculates the sound level of an acoustic ray from the lengths of the segments of its path.")]
+        [Input("ray", "The ray to calculate the sound level for.")]
+        [Input("frequency", "The frequency to assign to the resulting sound level.")]
+        [Output("soundLevel", "The sound level of the ray.")]
         public static SoundLevel SoundLevel(this Ray ray, Frequency frequency = Frequency.Sum)
         {
             if(ray == null)
@@ -51,6 +57,7 @@ namespace BH.Engine.Acoustic
         /***************************************************/
     }
 }
+
 
 
 

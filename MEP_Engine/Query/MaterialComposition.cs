@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -37,9 +37,9 @@ namespace BH.Engine.MEP
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Gets all the Materials a Duct is composed of and in which ratios")]
-        [Input("duct", "The Duct to get the MaterialComposition from")]
-        [Output("materialComposition", "The kind of matter the Duct is composed of and in which ratios", typeof(Ratio))]
+        [Description("Gets all the Materials a Duct is composed of and in which ratios.")]
+        [Input("duct", "The Duct to get the MaterialComposition from.")]
+        [Output("materialComposition", "The kind of matter the Duct is composed of and in which ratios.", typeof(Ratio))]
         public static MaterialComposition MaterialComposition(this Duct duct)
         {
             if(duct == null)
@@ -65,9 +65,9 @@ namespace BH.Engine.MEP
 
         /***************************************************/
 
-        [Description("Gets all the Materials a pipe is composed of and in which ratios")]
-        [Input("pipe", "The pipe to get the MaterialComposition from")]
-        [Output("materialComposition", "The kind of matter the Duct is composed of and in which ratios", typeof(Ratio))]
+        [Description("Gets all the Materials a pipe is composed of and in which ratios.")]
+        [Input("pipe", "The pipe to get the MaterialComposition from.")]
+        [Output("materialComposition", "The kind of matter the Duct is composed of and in which ratios.", typeof(Ratio))]
         public static MaterialComposition MaterialComposition(this Pipe pipe)
         {
             if(pipe == null)
@@ -93,9 +93,9 @@ namespace BH.Engine.MEP
 
         /***************************************************/
 
-        [Description("Gets all the Materials a wire is composed of and in which ratios")]
-        [Input("wire", "The wire to get the MaterialComposition from")]
-        [Output("materialComposition", "The kind of matter the Duct is composed of and in which ratios", typeof(Ratio))]
+        [Description("Gets all the Materials a wire is composed of and in which ratios.")]
+        [Input("wire", "The wire to get the MaterialComposition from.")]
+        [Output("materialComposition", "The kind of matter the Duct is composed of and in which ratios.", typeof(Ratio))]
         public static MaterialComposition MaterialComposition(this WireSegment wire)
         {
             if(wire == null)
@@ -121,9 +121,9 @@ namespace BH.Engine.MEP
 
         /***************************************************/
 
-        [Description("Gets all the Materials a cableTray is composed of and in which ratios")]
-        [Input("cableTray", "The cableTray to get the MaterialComposition from")]
-        [Output("materialComposition", "The kind of matter the Duct is composed of and in which ratios", typeof(Ratio))]
+        [Description("Gets all the Materials a cableTray is composed of and in which ratios.")]
+        [Input("cableTray", "The cableTray to get the MaterialComposition from.")]
+        [Output("materialComposition", "The kind of matter the Duct is composed of and in which ratios.", typeof(Ratio))]
         public static MaterialComposition MaterialComposition(this CableTray cableTray)
         {
             if(cableTray == null)
@@ -150,6 +150,7 @@ namespace BH.Engine.MEP
         /***************************************************/
     }
 }
+
 
 
 

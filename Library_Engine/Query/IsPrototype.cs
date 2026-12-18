@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -37,6 +37,8 @@ namespace BH.Engine.Library
         /***************************************************/
 
         [Description("Determines whether if the Dataset is a prototype Dataset.")]
+        [Input("libraryName", "The name of the library to check.")]
+        [Output("isPrototype", "True if the Dataset is a prototype.")]
         public static bool IsPrototype(this string libraryName)
         {
             if (m_CoreDatasetNames == null)
@@ -69,6 +71,7 @@ namespace BH.Engine.Library
         /***************************************************/
     }
 }
+
 
 
 

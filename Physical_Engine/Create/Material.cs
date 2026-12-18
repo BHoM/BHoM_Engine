@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -31,6 +31,7 @@ using BH.oM.Matter.Options;
 using BH.Engine.Matter;
 
 using BH.oM.Base.Attributes;
+using BH.oM.Quantities.Attributes;
 using System.ComponentModel;
 
 namespace BH.Engine.Physical
@@ -43,6 +44,8 @@ namespace BH.Engine.Physical
         [Description("Returns a Material object.")]
         [Input("name", "The name of the material, default empty string.")]
         [Input("properties", "A collection of the specific properties of the material to be created, default null.")]
+        [Input("density", "The density to be used for material takeoffs. If not provided, it is extracted from the material properties.", typeof(Density))]
+        [Input("densityOptions", "Options controlling how the density is extracted from the material properties. Only used if no density is provided.")]
         [Output("A Material object.")]
         public static Material Material(string name = "", List<IMaterialProperties> properties = null, double density = double.NaN, DensityExtractionOptions densityOptions = null)
         {
@@ -93,6 +96,7 @@ namespace BH.Engine.Physical
 
     }
 }
+
 
 
 

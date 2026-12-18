@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -40,16 +40,17 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns a collection of objects contain the given fragment type")]
-        [Input("objects", "A collection of generic Environment objects")]
-        [Input("fragmentType", "The type of fragment to be queried and returned")]
-        [Output("environmentObjects", "A collection of generic BHoM objects that contain the provided fragment type")]
+        [Description("Returns a collection of objects contain the given fragment type.")]
+        [Input("objects", "A collection of generic Environment objects.")]
+        [Input("fragmentType", "The type of fragment to be queried and returned.")]
+        [Output("environmentObjects", "A collection of generic BHoM objects that contain the provided fragment type.")]
         public static List<IEnvironmentObject> ObjectsByFragment(this List<IEnvironmentObject> objects, Type fragmentType)
         {
             return objects.Where(x => x.Fragments.Where(y => y.GetType() == fragmentType).FirstOrDefault() != null).ToList();
         }
     }
 }
+
 
 
 

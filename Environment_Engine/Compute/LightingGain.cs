@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -39,16 +39,17 @@ namespace BH.Engine.Environment
         /****          Public Methods                   ****/
         /***************************************************/
 
-        [Description("Compute a lighting gain from the watts per square meter and floor area of the space")]
-        [Input("wattsPerMeterSquared", "The watts per meter squared from a standard or set of lights, default 0.0")]
-        [Input("area", "The floor area (in square meters) of the space, default 0.0")]
-        [Output("lightingGain", "The calculated lighting gain with the sensible watts for the space")]
+        [Description("Compute a lighting gain from the watts per square meter and floor area of the space.")]
+        [Input("wattsPerMeterSquared", "The watts per meter squared from a standard or set of lights, default 0.0.")]
+        [Input("area", "The floor area (in square meters) of the space, default 0.0.")]
+        [Output("lightingGain", "The calculated lighting gain with the sensible watts for the space.")]
         public static Lighting LightingGain(double wattsPerMeterSquared = 0.0, double area = 0.0)
         {
             return new Lighting() { Sensible = wattsPerMeterSquared * area };
         }
     }
 }
+
 
 
 

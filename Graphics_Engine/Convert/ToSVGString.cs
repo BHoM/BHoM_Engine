@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -24,9 +24,11 @@ using BH.oM.Geometry;
 using BH.oM.Graphics;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text.RegularExpressions;
 using BH.Engine.Geometry;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Graphics
 {
@@ -36,6 +38,9 @@ namespace BH.Engine.Graphics
         /**** Public Methods - Graphics                 ****/
         /***************************************************/
 
+        [Description("Converts an SVGStyle to its SVG string representation.")]
+        [Input("svgStyle", "The style to convert.")]
+        [Output("svgString", "The SVG string representation of the style.")]
         public static string ToSVGString(this SVGStyle svgStyle)
         {
             if (svgStyle == null)
@@ -97,6 +102,9 @@ namespace BH.Engine.Graphics
 
         /***************************************************/
 
+        [Description("Converts an SVGObject, including its shapes and style, to its SVG string representation.")]
+        [Input("svgObject", "The object to convert.")]
+        [Output("svgString", "The SVG string representation of the object.")]
         public static string ToSVGString(this SVGObject svgObject)
         {
             if (svgObject == null)
@@ -129,6 +137,9 @@ namespace BH.Engine.Graphics
 
         /***************************************************/
 
+        [Description("Converts an SVGDocument to its SVG string representation, with the canvas sized to the bounds of the document.")]
+        [Input("svgDocument", "The document to convert.")]
+        [Output("svgString", "The SVG string representation of the document.")]
         public static string ToSVGString(this SVGDocument svgDocument)
         {
             if (svgDocument == null)
@@ -166,6 +177,9 @@ namespace BH.Engine.Graphics
         /**** Public Methods - Geometry                 ****/
         /***************************************************/
 
+        [Description("Converts a geometry to its SVG string representation.")]
+        [Input("geometry", "The geometry to convert.")]
+        [Output("svgString", "The SVG string representation of the geometry.")]
         public static string IToSVGString(this IGeometry geometry)
         {
             return ToSVGString(geometry as dynamic);
@@ -173,6 +187,9 @@ namespace BH.Engine.Graphics
 
         /***************************************************/
 
+        [Description("Converts a Point to its SVG string representation. The point is represented by a small circle to make it visible.")]
+        [Input("point", "The point to convert.")]
+        [Output("svgString", "The SVG string representation of the point.")]
         public static string ToSVGString(this Point point)
         {
             if (point == null)
@@ -193,6 +210,9 @@ namespace BH.Engine.Graphics
 
         /***************************************************/
 
+        [Description("Converts a Line to its SVG string representation.")]
+        [Input("line", "The line to convert.")]
+        [Output("svgString", "The SVG string representation of the line.")]
         public static string ToSVGString(this Line line)
         {
             if (line == null)
@@ -214,6 +234,9 @@ namespace BH.Engine.Graphics
 
         /***************************************************/
 
+        [Description("Converts a Circle to its SVG string representation.")]
+        [Input("circle", "The circle to convert.")]
+        [Output("svgString", "The SVG string representation of the circle.")]
         public static string ToSVGString(this Circle circle)
         {
             if (circle == null)
@@ -234,6 +257,9 @@ namespace BH.Engine.Graphics
 
         /***************************************************/
 
+        [Description("Converts an Arc to its SVG string representation.")]
+        [Input("arc", "The arc to convert.")]
+        [Output("svgString", "The SVG string representation of the arc.")]
         public static string ToSVGString(this Arc arc)
         {
             if (arc == null)
@@ -260,6 +286,9 @@ namespace BH.Engine.Graphics
 
         /***************************************************/
 
+        [Description("Converts an Ellipse to its SVG string representation.")]
+        [Input("ellipse", "The ellipse to convert.")]
+        [Output("svgString", "The SVG string representation of the ellipse.")]
         public static string ToSVGString(this Ellipse ellipse)
         {
             if (ellipse == null)
@@ -283,6 +312,9 @@ namespace BH.Engine.Graphics
 
         /***************************************************/
 
+        [Description("Converts a Polyline to its SVG string representation.")]
+        [Input("polyline", "The polyline to convert.")]
+        [Output("svgString", "The SVG string representation of the polyline.")]
         public static string ToSVGString(this Polyline polyline)
         {
             if (polyline == null)
@@ -314,6 +346,9 @@ namespace BH.Engine.Graphics
 
         /***************************************************/
 
+        [Description("Converts a NurbsCurve to its SVG string representation. The control points are used to define a cubic or quadratic Bezier curve, without taking weights and knots into account.")]
+        [Input("nurbCurve", "The NurbsCurve to convert.")]
+        [Output("svgString", "The SVG string representation of the curve.")]
         public static string ToSVGString(this NurbsCurve nurbCurve)
         {
             if (nurbCurve == null)
@@ -393,6 +428,7 @@ namespace BH.Engine.Graphics
         /***************************************************/
     }
 }
+
 
 
 

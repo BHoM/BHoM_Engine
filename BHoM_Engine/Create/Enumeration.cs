@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -37,8 +37,8 @@ namespace BH.Engine.Base
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Creates an Enumeration of type T with a value matching the input value")]
-        [Input("value", "String representation of the Enumeration to be created")]
+        [Description("Creates an Enumeration of type T with a value matching the input value.")]
+        [Input("value", "String representation of the Enumeration to be created.")]
         [Output("Enumeration of type T with a value matching the input string")]
         public static T Enumeration<T>(string value) where T : Enumeration
         {
@@ -47,9 +47,9 @@ namespace BH.Engine.Base
 
         /***************************************************/
 
-        [Description("Creates an Enumeration of type 'type' with a value matching the input value")]
-        [Input("type", "Type of Enumeration to be created")]
-        [Input("value", "String representation of the Enumeration to be created")]
+        [Description("Creates an Enumeration of type 'type' with a value matching the input value.")]
+        [Input("type", "Type of Enumeration to be created.")]
+        [Input("value", "String representation of the Enumeration to be created.")]
         [Output("Enumeration of type 'type' with a value matching the input string")]
         public static Enumeration Enumeration(Type type, string value)
         {
@@ -78,6 +78,7 @@ namespace BH.Engine.Base
         /***************************************************/
     }
 }
+
 
 
 

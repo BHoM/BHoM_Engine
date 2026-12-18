@@ -9,14 +9,14 @@
     <Company>BHoM</Company>
     <Copyright>Copyright © https://github.com/BHoM</Copyright>
     <RootNamespace>BH.Engine.Base</RootNamespace>
-    <FileVersion>10.0.0.0</FileVersion>
+    <FileVersion>10.1.0.0</FileVersion>
     <Configurations>Debug;Release;Test</Configurations>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
     <OutputPath>..\Build\</OutputPath>
   </PropertyGroup>
   <Target Name="PostBuild" AfterTargets="PostBuildEvent">
-    <Exec Command="if not &quot;$(ConfigurationName)&quot; == &quot;Test&quot; (xcopy &quot;$(TargetDir)$(TargetFileName)&quot;  &quot;C:\ProgramData\BHoM\Assemblies&quot; /Y)&#xD;&#xA;if not &quot;$(ConfigurationName)&quot; == &quot;Test&quot; (xcopy &quot;$(TargetDir)DeepCloner.dll&quot;  &quot;C:\ProgramData\BHoM\Assemblies&quot; /Y)" />
+    <Exec Command="if not &quot;$(ConfigurationName)&quot; == &quot;Test&quot; (xcopy &quot;$(TargetDir)$(TargetFileName)&quot;  &quot;$(ProgramData)\BHoM\Assemblies&quot; /Y)&#xD;&#xA;if not &quot;$(ConfigurationName)&quot; == &quot;Test&quot; (xcopy &quot;$(TargetDir)DeepCloner.dll&quot;  &quot;$(ProgramData)\BHoM\Assemblies&quot; /Y)" />
   </Target>
   <ItemGroup>
     <PackageReference Include="DeepCloner" Version="0.10.2" />

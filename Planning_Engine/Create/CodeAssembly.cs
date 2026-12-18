@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -20,6 +20,8 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using System.ComponentModel;
+using BH.oM.Base.Attributes;
 using BH.oM.Planning;
 
 namespace BH.Engine.Planning
@@ -30,6 +32,10 @@ namespace BH.Engine.Planning
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates a CodeAssembly from its name and the repository it belongs to.")]
+        [InputFromProperty("name")]
+        [InputFromProperty("repo", "Repository")]
+        [Output("codeAssembly", "The created CodeAssembly.")]
         public static CodeAssembly CodeAssembly(string name, string repo)
         {
             return new CodeAssembly { Repository = repo, Name = name };
@@ -38,6 +44,7 @@ namespace BH.Engine.Planning
         /***************************************************/
     }
 }
+
 
 
 

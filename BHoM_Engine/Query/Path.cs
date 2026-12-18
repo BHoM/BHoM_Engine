@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -22,6 +22,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
@@ -35,6 +36,9 @@ namespace BH.Engine.Base
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets the path of a type, i.e. its namespace.")]
+        [Input("type", "The type to get the path of.")]
+        [Output("path", "The namespace of the type.")]
         public static string Path(this Type type)
         {
             if(type == null)
@@ -48,6 +52,11 @@ namespace BH.Engine.Base
 
         /***************************************************/
 
+        [Description("Gets the path of a method, i.e. the full name of its declaring type. Can instead use the return type for Create methods and the type being extended for extension methods.")]
+        [Input("method", "The method to get the path of.")]
+        [Input("userReturnTypeForCreate", "If true, the path of the return type is used for Create methods returning a BHoM type.")]
+        [Input("useExtentionType", "If true, the path of the type being extended is used for extension methods.")]
+        [Output("path", "The path of the method.")]
         public static string Path(this MethodBase method, bool userReturnTypeForCreate = true, bool useExtentionType = false) 
         {
             if(method == null)
@@ -77,6 +86,7 @@ namespace BH.Engine.Base
         /***************************************************/
     }
 }
+
 
 
 

@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -40,10 +40,10 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Defines whether two panels are geometrically identical")]
-        [Input("panel", "An Environment Panel")]
-        [Input("panelToCompare", "An Environment Panel to compare with the first panel")]
-        [Output("isidentical", "True if the two panels are geometrically identical, false if not")]
+        [Description("Defines whether two panels are geometrically identical.")]
+        [Input("panel", "An Environment Panel.")]
+        [Input("panelToCompare", "An Environment Panel to compare with the first panel.")]
+        [Output("isidentical", "True if the two panels are geometrically identical, false if not.")]
         public static bool IsIdentical(this Panel panel, Panel panelToCompare)
         {
             //Go through building elements and compare vertices and centre points
@@ -62,6 +62,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

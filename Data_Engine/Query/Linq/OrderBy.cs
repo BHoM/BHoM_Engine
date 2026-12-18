@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -34,10 +34,10 @@ namespace BH.Engine.Data
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Orders a list of objects by a property of the object - e.g. input 'Name' to sort objects by their names. Note that not all object properties have sortable values")]
-        [Input("objects", "List of objects to be sorted. All objects in the list should be of similar type")]
-        [Input("propertyName", "The name of the property to sort the list of objects by. Note that the property must be able to be sorted - e.g. numbers/text")]
-        [Output("orderedObjects", "The collection of objects ordered by the given parameters")]
+        [Description("Orders a list of objects by a property of the object - e.g. input 'Name' to sort objects by their names. Note that not all object properties have sortable values.")]
+        [Input("objects", "List of objects to be sorted. All objects in the list should be of similar type.")]
+        [Input("propertyName", "The name of the property to sort the list of objects by. Note that the property must be able to be sorted - e.g. numbers/text.")]
+        [Output("orderedObjects", "The collection of objects ordered by the given parameters.")]
         public static List<T> OrderBy<T>(this List<T> objects, string propertyName)
         {
             if (objects == null || objects.Count == 0)
@@ -81,6 +81,7 @@ namespace BH.Engine.Data
         /***************************************************/
     }
 }
+
 
 
 

@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -22,6 +22,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Reflection;
 using BH.oM.Base.Attributes;
 
@@ -33,6 +34,8 @@ namespace BH.Engine.Base
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets the path of the folder containing the BHoM_Engine assembly that is currently running.")]
+        [Output("folder", "The path of the folder containing the BHoM_Engine assembly.")]
         public static string CurrentAssemblyFolder()
         {
             return System.IO.Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
@@ -42,6 +45,7 @@ namespace BH.Engine.Base
         /***************************************************/
     }
 }
+
 
 
 

@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -30,8 +30,9 @@ namespace BH.Engine.Humans.ViewQuality
         /***************************************************/
         /**** Public Methods                            ****/
         /***************************************************/
-        [Description("Define the method used to set the Spectator view direction")]
-        [Input("typeNum", "0 = ToPoint,1 = PerpendicularToRow,2  = Undefined")]
+        [Description("Define the method used to set the Spectator view direction.")]
+        [Input("typeNum", "0 = ToPoint,1 = PerpendicularToRow,2  = Undefined.")]
+        [Output("viewType", "The view type corresponding to the given number.")]
         public static EvalueViewEnum EvalueViewType(int typeNum)
         {
             var enumCount = EvalueViewEnum.GetNames(typeof(EvalueViewEnum)).Length;
@@ -47,6 +48,7 @@ namespace BH.Engine.Humans.ViewQuality
         /***************************************************/
     }
 }
+
 
 
 

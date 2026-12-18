@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -119,9 +119,9 @@ namespace BH.Engine.Serialiser
 
         /*******************************************/
 
-        [Description("Convert a Json string to a collection of objects")]
+        [Description("Convert a Json string to a collection of objects.")]
         [Input("jsonArray", "String representing the objects in a Json Array form.")]
-        [Output("objs", "Objects recovered from the Json string")]
+        [Output("objs", "Objects recovered from the Json string.")]
         public static IEnumerable<object> FromJsonArray(this string jsonArray)
         {
             if (!jsonArray.StartsWith("[") || !jsonArray.EndsWith("]"))
@@ -140,6 +140,7 @@ namespace BH.Engine.Serialiser
         /*******************************************/
     }
 }
+
 
 
 

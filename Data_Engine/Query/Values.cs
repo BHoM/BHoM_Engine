@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -37,8 +37,8 @@ namespace BH.Engine.Data
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Gets all table rows. Values returned as CustomObjects")]
-        [Input("table", "The table to extract values from")]
+        [Description("Gets all table rows. Values returned as CustomObjects.")]
+        [Input("table", "The table to extract values from.")]
         [Output("Data", "All data in the table as CustomObjects.")]
         public static List<CustomObject> Values(this Table table)
         {
@@ -85,6 +85,7 @@ namespace BH.Engine.Data
         /***************************************************/
     }
 }
+
 
 
 

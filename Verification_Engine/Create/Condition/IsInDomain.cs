@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -36,7 +36,7 @@ namespace BH.Engine.Verification
         [Description("Creates a property value condition with numerical domain (range) containment requirement. If the property under given name is not found, other sources are also searched:" +
                      "\n- CustomData for key matching the input name (only for IBHoMObjects)" +
                      "\n- Fragment with type name matching the input name (only for IBHoMObjects)" +
-                     "\n- Parameterless extension method with name matching the input name")]
+                     "\n- Parameterless extension method with name matching the input name.")]
         [Input("propertyName", "Name of the property (or CustomData key or Fragment type name or extension method name) to extract the value from.")]
         [Input("min", "Lower edge of the domain to check the value against.")]
         [Input("max", "Upper edge of the domain to check the value against.")]
@@ -57,5 +57,6 @@ namespace BH.Engine.Verification
         /***************************************************/
     }
 }
+
 
 

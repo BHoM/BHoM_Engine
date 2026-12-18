@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -36,6 +36,7 @@ namespace BH.Engine.Reflection
         /***************************************************/
 
         [Description("Return the custom description of all inputs of a C# method.")]
+        [Input("method", "The method to get the input descriptions of.")]
         [Output("Dictionary where the keys are the names of the inputs, and the values their descriptions.")]
         public static Dictionary<string,string> InputDescriptions(this MethodBase method)
         {
@@ -55,6 +56,7 @@ namespace BH.Engine.Reflection
         /***************************************************/
     }
 }
+
 
 
 

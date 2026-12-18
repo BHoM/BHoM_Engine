@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -37,7 +37,7 @@ namespace BH.Engine.Environment
         [Description("Updates the zones in a space by replacing or adding to the old zones with a list of new zones.")]
         [Input("space", "The space to update with the zones of.")]
         [Input("zones", "A list of zones to add to the space.")]
-        [Input("replace", "If set to true then any already existing zones will be replaced. If false the new zones will be added to the existing zones. Default false")]
+        [Input("replace", "If set to true then any already existing zones will be replaced. If false the new zones will be added to the existing zones. Default false.")]
         [Output("space", "Space with the updated zones.")]
         public static Space UpdateZones(this Space space, List<string> zones, bool replace = false)
         {
@@ -58,6 +58,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

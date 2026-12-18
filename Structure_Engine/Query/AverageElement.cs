@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -24,6 +24,7 @@ using BH.oM.Structure.Elements;
 using System.Collections.Generic;
 using BH.oM.Base.Attributes;
 using System;
+using System.ComponentModel;
 
 namespace BH.Engine.Structure
 {
@@ -33,6 +34,10 @@ namespace BH.Engine.Structure
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets the average of a list of nodes, optionally weighted. This method is not yet implemented.")]
+        [Input("nodes", "The nodes to average.")]
+        [Input("weights", "The weight of each node, in the same order as the nodes.")]
+        [Output("node", "The average node.")]
         [NotImplemented]
         public static Node AverageElement(this List<Node> nodes, List<double> weights = null)
         {
@@ -51,6 +56,7 @@ namespace BH.Engine.Structure
         /***************************************************/
     }
 }
+
 
 
 

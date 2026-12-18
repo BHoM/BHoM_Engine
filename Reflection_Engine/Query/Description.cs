@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -41,6 +41,9 @@ namespace BH.Engine.Reflection
         /***************************************************/
 
         [Description("Return the custom description of a C# class member (e.g. property, method, field).")]
+        [Input("member", "The class member to get the description of.")]
+        [Input("addTypeDescription", "If true, the description of the type of the member is included for properties.")]
+        [Output("description", "The description of the class member.")]
         public static string Description(this MemberInfo member, bool addTypeDescription = true)
         {
             if(member == null)
@@ -71,6 +74,9 @@ namespace BH.Engine.Reflection
         /***************************************************/
 
         [Description("Return the custom description of a C# method argument.")]
+        [Input("parameter", "The method argument to get the description of.")]
+        [Input("addTypeDescription", "If true, the description of the type of the argument is included.")]
+        [Output("description", "The description of the method argument.")]
         public static string Description(this ParameterInfo parameter, bool addTypeDescription = true)
         {
             if(parameter == null)
@@ -141,6 +147,8 @@ namespace BH.Engine.Reflection
         /***************************************************/
 
         [Description("Return the custom description of a C# class.")]
+        [Input("type", "The type to get the description of.")]
+        [Output("description", "The description of the type.")]
         public static string Description(this Type type)
         {
             return Description(type, null);
@@ -149,6 +157,9 @@ namespace BH.Engine.Reflection
         /***************************************************/
 
         [Description("Return the custom description of a C# class.")]
+        [Input("type", "The type to get the description of.")]
+        [Input("classification", "Additional information about what the type represents in its context, such as a physical quantity.")]
+        [Output("description", "The description of the type.")]
         public static string Description(this Type type, ClassificationAttribute classification)
         {
             if (type == null)
@@ -233,6 +244,7 @@ namespace BH.Engine.Reflection
 
         [Description("Return the custom description of a C# element such as Type, MemberInfo, and ParameterInfo.")]
         [Input("item", "This item can either be a Type, a MemberInfo, or a ParameterInfo.")]
+        [Output("description", "The description of the element.")]
         public static string IDescription(this object item)
         {
             if (item is ParameterInfo)
@@ -251,6 +263,7 @@ namespace BH.Engine.Reflection
 
         [Description("Return the custom description of a classification attribute.")]
         [Input("classification", "Classification attribute to be queried for description.")]
+        [Output("description", "The description of the classification attribute.")]
         public static string IDescription(this ClassificationAttribute classification)
         {
             return Description(classification as dynamic);
@@ -260,6 +273,7 @@ namespace BH.Engine.Reflection
 
         [Description("Return the custom description of a quantity attribute.")]
         [Input("quantity", "Quantity attribute to be queried for description.")]
+        [Output("description", "The description of the quantity attribute.")]
         public static string Description(this QuantityAttribute quantity)
         {
             if(quantity == null)
@@ -275,6 +289,7 @@ namespace BH.Engine.Reflection
 
         [Description("Return the description of a folder path attribute.")]
         [Input("folderPath", "Folder path attribute to be queried for description.")]
+        [Output("description", "The description of the folder path attribute.")]
         public static string Description(this FolderPathAttribute folderPath)
         {
             return "This is a folder path.";
@@ -284,6 +299,7 @@ namespace BH.Engine.Reflection
 
         [Description("Return the description of a file path attribute.")]
         [Input("filePath", "File path attribute to be queried for description.")]
+        [Output("description", "The description of the file path attribute.")]
         public static string Description(this FilePathAttribute filePath)
         {
             string description = "This is a file path.";
@@ -297,6 +313,7 @@ namespace BH.Engine.Reflection
 
         [Description("Return the description of an enum.")]
         [Input("e", "Enum to be queried for description.")]
+        [Output("description", "The description of the enum.")]
         public static string Description(this Enum e)
         {
             FieldInfo fi = e.GetType().GetField(e.ToString());
@@ -359,6 +376,7 @@ namespace BH.Engine.Reflection
         /***************************************************/
     }
 }
+
 
 
 

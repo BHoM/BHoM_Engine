@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -38,16 +38,17 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Gets a collection of constructions matching the given name")]
-        [Input("constructions", "A collection of constructions")]
-        [Input("name", "The name to filter by")]
-        [Output("constructions", "A collection of constructions which match the given name")]
+        [Description("Gets a collection of constructions matching the given name.")]
+        [Input("constructions", "A collection of constructions.")]
+        [Input("name", "The name to filter by.")]
+        [Output("constructions", "A collection of constructions which match the given name.")]
         public static List<Construction> ConstructionByName(this List<Construction> constructions, string name)
         {
             return BH.Engine.Physical.Query.ConstructionByName(constructions, name);
         }
     }
 }
+
 
 
 

@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -24,6 +24,7 @@ using BH.oM.Base;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Reflection;
 using System.Text;
@@ -39,6 +40,9 @@ namespace BH.Engine.Base
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets the innermost item type of a possibly nested collection type, together with the number of collection levels around it. Types that are not collections are returned with a depth of zero.")]
+        [Input("type", "The type to find the underlying type of.")]
+        [Output("underlyingType", "The innermost item type and the number of collection levels around it.")]
         public static UnderlyingType UnderlyingType(this Type type)
         {
             if (type == null)
@@ -87,6 +91,7 @@ namespace BH.Engine.Base
         /***************************************************/
     }
 }
+
 
 
 

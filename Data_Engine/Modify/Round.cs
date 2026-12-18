@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -35,10 +35,10 @@ namespace BH.Engine.Data
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns a double number rounded to the specified number of decimal places")]
-        [Input("number", "A double to round")]
-        [Input("decimals", "The number of decimals to round to - default 3 decimal places (e.g. round 3.14159 to 3.141")]
-        [Output("number", "The double number rounded to the specified number of decimal places")]
+        [Description("Returns a double number rounded to the specified number of decimal places.")]
+        [Input("number", "A double to round.")]
+        [Input("decimals", "The number of decimals to round to - default 3 decimal places (e.g. round 3.14159 to 3.141.")]
+        [Output("number", "The double number rounded to the specified number of decimal places.")]
         public static double Round(this double number, int decimals = 0)
         {
             return Math.Round(number, decimals);
@@ -47,6 +47,7 @@ namespace BH.Engine.Data
         /***************************************************/
     }
 }
+
 
 
 

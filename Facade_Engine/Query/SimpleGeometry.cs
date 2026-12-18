@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -43,9 +43,9 @@ namespace BH.Engine.Facade
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns a simple rectangular geometric representation a frame edge property")]
-        [Input("frameEdgeProp", "FrameEdgeProperty to get total profile width of")]
-        [Output("geo", "Simplified geometric representation of the FrameEdgeProperty")]
+        [Description("Returns a simple rectangular geometric representation a frame edge property.")]
+        [Input("frameEdgeProp", "FrameEdgeProperty to get total profile width of.")]
+        [Output("geo", "Simplified geometric representation of the FrameEdgeProperty.")]
         public static Polyline SimpleGeometry(this FrameEdgeProperty frameEdgeProp)
         {
             if(frameEdgeProp == null)
@@ -96,6 +96,7 @@ namespace BH.Engine.Facade
 
     }
 }
+
 
 
 

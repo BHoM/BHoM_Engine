@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -39,6 +39,7 @@ namespace BH.Engine.MEP
         [Input("sectionProfile", "A base ShapeProfile upon which to base the composite section.")]
         [Input("conductiveMaterial", "Material properties for the Wire object.")]
         [Input("insulationMaterial", "Material properties for the insulation material, or material that wraps the exterior of the Wire object.")]
+        [InputFromProperty("name")]
         [Output("wireSectionProperty", "Wire Section property used to provide accurate wire assembly and capacities.")]
         public static WireSectionProperty WireSectionProperty(SectionProfile sectionProfile, Material conductiveMaterial = null, Material insulationMaterial = null, string name = "")
         {
@@ -83,6 +84,7 @@ namespace BH.Engine.MEP
         /***************************************************/
     }
 }
+
 
 
 

@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -49,9 +49,9 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns a collection of Environment Openings from a collection of Environment Panels")]
-        [Input("panels", "A collection of Environment Panels to query for openings")]
-        [Output("openings", "A collection of Environment Opening objects that match the element ID")]
+        [Description("Returns a collection of Environment Openings from a collection of Environment Panels.")]
+        [Input("panels", "A collection of Environment Panels to query for openings.")]
+        [Output("openings", "A collection of Environment Opening objects that match the element ID.")]
         public static List<Opening> OpeningsFromElements(this List<Panel> panels)
         {
             List<Opening> openings = new List<Opening>();
@@ -63,6 +63,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

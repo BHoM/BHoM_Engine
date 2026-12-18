@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -29,6 +29,7 @@ using BH.oM.Test;
 using BH.oM.Test.Results;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Reflection;
 using System.Text;
@@ -43,6 +44,7 @@ namespace BH.Test.Serialiser
         /**** Test Methods                ****/
         /*************************************/
 
+        [Description("Tests that all non-deprecated BHoM methods can be serialised to and from json, and summarises the outcome in a single test result.")]
         public static TestResult MethodsToFromJson()
         {
             // Test all the BHoM types available
@@ -67,6 +69,7 @@ namespace BH.Test.Serialiser
 
         /*************************************/
 
+        [Description("Tests that a method can be serialised to json and deserialised back to the same method.")]
         public static TestResult MethodToFromJson(MethodBase method)
         {
             string methodDescription = method.IToText(true);
@@ -120,6 +123,7 @@ namespace BH.Test.Serialiser
         /*************************************/
     }
 }
+
 
 
 

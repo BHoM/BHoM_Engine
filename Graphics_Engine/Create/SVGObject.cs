@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -20,9 +20,11 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using BH.oM.Base.Attributes;
 using BH.oM.Geometry;
 using BH.oM.Graphics;
 using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace BH.Engine.Graphics
 {
@@ -32,6 +34,10 @@ namespace BH.Engine.Graphics
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates an SVGObject from a list of shapes and the style to draw them with. The default style is used if none is provided.")]
+        [InputFromProperty("shapes")]
+        [InputFromProperty("style")]
+        [Output("svgObject", "The created SVGObject.")]
         public static SVGObject SVGObject(List<IGeometry> shapes, SVGStyle style = null)
         {
             return new SVGObject { Shapes = shapes, Style = style == null ? new SVGStyle() : style };
@@ -40,6 +46,7 @@ namespace BH.Engine.Graphics
         /***************************************************/
     }
 }
+
 
 
 

@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -39,6 +39,7 @@ namespace BH.Engine.Base
 
         [Description("Return the list of inherited types that are limited to one per collection.")]
         [Input("type", "The type of object you want to apply the fragment to.")]
+        [Output("types", "The inherited types that are limited to one per collection.")]
         public static List<Type> UniquenessRestrictions(this Type type)
         {
             if (type == null)
@@ -79,6 +80,7 @@ namespace BH.Engine.Base
         /***************************************************/
     }
 }
+
 
 
 

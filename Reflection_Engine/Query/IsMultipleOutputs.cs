@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -36,6 +36,8 @@ namespace BH.Engine.Reflection
         /***************************************************/
 
         [Description("Return true if a C# method has multiple outputs.")]
+        [Input("method", "The method to check.")]
+        [Output("isMultipleOutputs", "True if the method has multiple outputs.")]
         public static bool IsMultipleOutputs(this MethodBase method)
         {
             return (method is MethodInfo) && (typeof(oM.Base.IOutput).IsAssignableFrom(((MethodInfo)method).ReturnType));
@@ -44,6 +46,7 @@ namespace BH.Engine.Reflection
         /***************************************************/
     }
 }
+
 
 
 

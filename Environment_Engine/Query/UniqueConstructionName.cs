@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -39,10 +39,10 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns a unique name for a given IConstruction object based on the material names, and the construction name if the flag is set")]
-        [Input("construction", "A physical construction object")]
-        [Input("includeConstructionName", "Flag to determine whether or not the construction name itself should be included in the unique name. Default false")]
-        [Output("constructionName", "A unique name for the construction")]
+        [Description("Returns a unique name for a given IConstruction object based on the material names, and the construction name if the flag is set.")]
+        [Input("construction", "A physical construction object.")]
+        [Input("includeConstructionName", "Flag to determine whether or not the construction name itself should be included in the unique name. Default false.")]
+        [Output("constructionName", "A unique name for the construction.")]
         public static string UniqueConstructionName(this IConstruction construction, bool includeConstructionName = false)
         {
             if (construction == null)
@@ -57,6 +57,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

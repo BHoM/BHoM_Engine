@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -50,9 +50,9 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns a collection of Environment Panels queried from a collection of Physical Objects (walls, floors, etc.)")]
-        [Input("physicalObjects", "A collection of Physical Objects to query Environment Panels from")]
-        [Output("panels", "A collection of Environment Panels from Physical Objects")]
+        [Description("Returns a collection of Environment Panels queried from a collection of Physical Objects (walls, floors, etc.).")]
+        [Input("physicalObjects", "A collection of Physical Objects to query Environment Panels from.")]
+        [Output("panels", "A collection of Environment Panels from Physical Objects.")]
         public static List<Panel> PanelsFromPhysical(this List<BH.oM.Physical.Elements.ISurface> physicalObjects)
         {
             List<Panel> panels = new List<Panel>();
@@ -73,6 +73,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -39,9 +39,9 @@ namespace BH.Engine.Library
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Gets the full Dataset(s) from the library, containing source information and Data")]
-        [Input("libraryName", "The name of the Dataset(s) to extract")]
-        [Output("dataset", "The datasets extracted from the library")]
+        [Description("Gets the full Dataset(s) from the library, containing source information and Data.")]
+        [Input("libraryName", "The name of the Dataset(s) to extract.")]
+        [Output("dataset", "The datasets extracted from the library.")]
         public static List<Dataset> Datasets(string libraryName)
         {
             HashSet<string> keys;
@@ -56,6 +56,7 @@ namespace BH.Engine.Library
         }
     }
 }
+
 
 
 

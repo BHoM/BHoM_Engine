@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -42,7 +42,7 @@ namespace BH.Engine.Structure
         [Description("Creates a point load to be applied to Bar elements.")]
         [InputFromProperty("loadcase")]
         [InputFromProperty("group", "Objects")]
-        [InputFromProperty("distFromA")]
+        [InputFromProperty("distFromA", "DistanceFromA")]
         [InputFromProperty("force")]
         [InputFromProperty("moment")]
         [InputFromProperty("axis")]
@@ -72,8 +72,8 @@ namespace BH.Engine.Structure
 
         [Description("Creates a point load to be applied to Bar elements.")]
         [InputFromProperty("loadcase")]
+        [InputFromProperty("distFromA", "DistanceFromA")]
         [Input("objects", "The collection of Bars the load should be applied to.")]
-        [InputFromProperty("distFromA")]
         [InputFromProperty("force")]
         [InputFromProperty("moment")]
         [InputFromProperty("axis")]
@@ -94,6 +94,7 @@ namespace BH.Engine.Structure
 
     }
 }
+
 
 
 

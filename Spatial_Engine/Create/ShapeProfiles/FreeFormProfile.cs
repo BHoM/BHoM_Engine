@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -44,8 +44,10 @@ namespace BH.Engine.Spatial
                      " - coplanarity with eachother, by projecting onto the plane of the curve with the biggest area. \n" +
                      " - coplanarity with XYPlane, by rotating the curves to align. \n" +
                      " - curves on the XYPlane, by translating from one controlpoint to the origin. \n" +
-                     "Checks if it's a valid profile; If they're closed, Not zero area, curve curve intersections, selfintersections. ")]
+                     "Checks if it's a valid profile; If they're closed, Not zero area, curve curve intersections, selfintersections.")]
+        [Input("edges", "Edge curves defining the section. The outermost curves are assumed to be solid, curves inside a solid region to be openings, and curves within openings to be solid.")]
         [Input("centreProfile", "If true, the total centre of area of the provided curves will be aligned with the global origin.")]
+        [Output("profile", "The created FreeFormProfile.")]
         public static FreeFormProfile FreeFormProfile(IEnumerable<ICurve> edges, bool centreProfile = true)
         {
             IEnumerable<ICurve> result = edges.ToList();
@@ -171,6 +173,7 @@ namespace BH.Engine.Spatial
         
     }
 }
+
 
 
 

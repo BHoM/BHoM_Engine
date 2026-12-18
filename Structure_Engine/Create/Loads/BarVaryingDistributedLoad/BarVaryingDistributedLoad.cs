@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -43,10 +43,10 @@ namespace BH.Engine.Structure
         [InputFromProperty("loadcase")]
         [InputFromProperty("group", "Objects")]
         [InputFromProperty("startPosition")]
-        [InputFromProperty("endPosition")]
         [InputFromProperty("forceAtStart")]
-        [InputFromProperty("forceAtEnd")]
         [InputFromProperty("momentAtStart")]
+        [InputFromProperty("endPosition")]
+        [InputFromProperty("forceAtEnd")]
         [InputFromProperty("momentAtEnd")]
         [InputFromProperty("relativePositions")]
         [InputFromProperty("axis")]
@@ -97,10 +97,10 @@ namespace BH.Engine.Structure
         [InputFromProperty("loadcase")]
         [Input("objects", "The collection of Bars the load should be applied to.")]
         [InputFromProperty("startPosition")]
-        [InputFromProperty("endPosition")]
         [InputFromProperty("forceAtStart")]
-        [InputFromProperty("forceAtEnd")]
         [InputFromProperty("momentAtStart")]
+        [InputFromProperty("endPosition")]
+        [InputFromProperty("forceAtEnd")]
         [InputFromProperty("momentAtEnd")]
         [InputFromProperty("relativePositions")]
         [InputFromProperty("axis")]
@@ -123,6 +123,7 @@ namespace BH.Engine.Structure
 
     }
 }
+
 
 
 

@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -52,7 +52,7 @@ namespace BH.Engine.Spatial
         /******************************************/
 
         [Description("Computes plane that fits best in the IElements control points using least square fitting. Returns null for linear IElement1Ds.")]
-        [Input("element1D", "Element to fit the plane to. No singular solution for linear IElement1Ds")]
+        [Input("element1D", "Element to fit the plane to. No singular solution for linear IElement1Ds.")]
         [Input("tolerance", "Tolerance used to evaluate planarity (and linearity for special cases), as explained in Compute.FitPlane method in Geometry_Engine.", typeof(Length))]
         [Output("plane", "Plane that fits best into the element's geometry. Null if no singular solution exists.")]
         public static Plane FitPlane(this IElement1D element1D, double tolerance = Tolerance.Distance)
@@ -122,6 +122,7 @@ namespace BH.Engine.Spatial
         /******************************************/
     }
 }
+
 
 
 

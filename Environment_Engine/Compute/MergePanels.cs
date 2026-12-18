@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -28,6 +28,7 @@ using BH.oM.Geometry;
 using BH.Engine.Geometry;
 
 using BH.oM.Base.Attributes;
+using BH.oM.Quantities.Attributes;
 using System.ComponentModel;
 
 namespace BH.Engine.Environment
@@ -81,6 +82,7 @@ namespace BH.Engine.Environment
         [Description("Merges the geometry of two Environment Panels if they share same connected space together and get panel with bigger area, tries boolean geometry and returns panel with new geometry.")]
         [Input("panel1", "An Environment Panel to merge from.")]
         [Input("panel2", "A second Environment Panel to merge from.")]
+        [Input("tolerance", "Distance tolerance to be used in the method.", typeof(Length))]
         [Output("mergedPanel", "The Environment Panel with the  merged area between two panels, but with properties of larger panel.")]
         public static Panel MergePanels(this Panel panel1, Panel panel2, double tolerance = Tolerance.Distance)
         {
@@ -133,6 +135,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

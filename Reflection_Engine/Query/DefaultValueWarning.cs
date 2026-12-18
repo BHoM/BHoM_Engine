@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -22,6 +22,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -36,6 +37,9 @@ namespace BH.Engine.Reflection
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets the warning to show when the default value of a property is used. Returns an empty string if no warning is defined.")]
+        [Input("property", "The property to get the warning for.")]
+        [Output("warning", "The default value warning of the property.")]
         public static string DefaultValueWarning(this PropertyInfo property) 
         {
             if (property == null)
@@ -55,6 +59,7 @@ namespace BH.Engine.Reflection
 
     }
 }
+
 
 
 

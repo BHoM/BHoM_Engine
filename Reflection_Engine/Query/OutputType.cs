@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -35,6 +35,9 @@ namespace BH.Engine.Reflection
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets the type returned by a method, or the type created in the case of a constructor.")]
+        [Input("method", "The method or constructor to get the output type of.")]
+        [Output("type", "The type returned by the method or created by the constructor.")]
         public static Type OutputType(this MethodBase method)
         {
             if (method is MethodInfo)
@@ -48,6 +51,7 @@ namespace BH.Engine.Reflection
         /***************************************************/
     }
 }
+
 
 
 

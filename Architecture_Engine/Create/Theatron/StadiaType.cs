@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -34,7 +34,8 @@ namespace BH.Engine.Architecture.Theatron
         /**** Public Methods                            ****/
         /***************************************************/
         [Description("Create an enumerator for predfined stadia types.")]
-        [Input("typeNum", "0 = EightArc, 1 = Orthogonal, 2 = NoCorners, 3 = Circular, 4 = FourArc, 5 = Oblong, 6 = undefined")]
+        [Input("typeNum", "0 = EightArc, 1 = Orthogonal, 2 = NoCorners, 3 = Circular, 4 = FourArc, 5 = Oblong, 6 = undefined.")]
+        [Output("stadiaType", "The stadia type corresponding to the given number.")]
         public static StadiaType StadiaTypeEnum(int typeNum)
         {
             var enumCount = StadiaType.GetNames(typeof(StadiaType)).Length;
@@ -50,6 +51,7 @@ namespace BH.Engine.Architecture.Theatron
         /***************************************************/
     }
 }
+
 
 
 

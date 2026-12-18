@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -43,11 +43,11 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns whether the normal of a given Environment Panel is facing away from the containing space")]
-        [Input("panel", "An Environment Panel to check")]
-        [Input("panelsAsSpace", "A collection of Environment Panels which represent a single space")]
-        [Input("tolerance", "Distance tolerance for planar checks, default set to BH.oM.Geometry.Tolerance.Distance")]
-        [Output("normalAwayFromSpace", "True if the normal of the panel is facing away from the space, false otherwise")]
+        [Description("Returns whether the normal of a given Environment Panel is facing away from the containing space.")]
+        [Input("panel", "An Environment Panel to check.")]
+        [Input("panelsAsSpace", "A collection of Environment Panels which represent a single space.")]
+        [Input("tolerance", "Distance tolerance for planar checks, default set to BH.oM.Geometry.Tolerance.Distance.")]
+        [Output("normalAwayFromSpace", "True if the normal of the panel is facing away from the space, false otherwise.")]
         public static bool NormalAwayFromSpace(this Panel panel, List<Panel> panelsAsSpace, double tolerance = BH.oM.Geometry.Tolerance.Distance)
         {
             if(panel == null)
@@ -59,11 +59,11 @@ namespace BH.Engine.Environment
             return NormalAwayFromSpace(panel.Polyline(), panelsAsSpace, tolerance);
         }
 
-        [Description("Returns whether the normal of a given polyline is facing away from the containing space")]
-        [Input("polyline", "A BHoM Geometry Polyline to check")]
-        [Input("panelsAsSpace", "A collection of Environment Panels which represent a single space")]
-        [Input("tolerance", "Distance tolerance for planar checks, default set to BH.oM.Geometry.Tolerance.Distance")]
-        [Output("normalAwayFromSpace", "True if the normal of the polyline is facing away from the space, false otherwise")]
+        [Description("Returns whether the normal of a given polyline is facing away from the containing space.")]
+        [Input("polyline", "A BHoM Geometry Polyline to check.")]
+        [Input("panelsAsSpace", "A collection of Environment Panels which represent a single space.")]
+        [Input("tolerance", "Distance tolerance for planar checks, default set to BH.oM.Geometry.Tolerance.Distance.")]
+        [Output("normalAwayFromSpace", "True if the normal of the polyline is facing away from the space, false otherwise.")]
         public static bool NormalAwayFromSpace(this Polyline polyline, List<Panel> panelsAsSpace, double tolerance = BH.oM.Geometry.Tolerance.Distance)
         {
             List<Point> centrePtList = new List<Point>();
@@ -112,6 +112,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -33,6 +33,7 @@ namespace BH.Engine.Graphics
     public static partial class Query
     {
         [Description("Query and object to see if it is a numeric type.")]
+        [Input("o", "The object to check.")]
         [Output("numeric", "Boolean indicating if the object is numeric.")]
         public static bool IsNumericType(this object o)
         {
@@ -59,6 +60,7 @@ namespace BH.Engine.Graphics
         }
     }
 }
+
 
 
 

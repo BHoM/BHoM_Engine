@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -25,6 +25,7 @@ using BH.oM.Geometry;
 using BH.Engine.Geometry;
 using BH.oM.Base.Attributes;
 using BH.oM.Base.Debugging;
+using BH.oM.Quantities.Attributes;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -38,11 +39,13 @@ namespace BH.Engine.Facade
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Creates an offset of a curve. Works only on planar curves")]
-        [Input("curve", "Curve to offset")]
-        [Input("offsets", "Offset distances (Length must match count of curves in the PolyCurve). Positive value offsets outside of a curve. If normal is given then offsets to the right with normal pointing up and direction of a curve pointing forward")]
-        [Input("normal", "Normal of a plane for offset operation, not needed for closed curves")]
-        [Output("curve", "Resulting offset")]
+        [Description("Creates an offset of a curve. Works only on planar curves.")]
+        [Input("curve", "Curve to offset.")]
+        [Input("offsets", "Offset distances (Length must match count of curves in the PolyCurve). Positive value offsets outside of a curve. If normal is given then offsets to the right with normal pointing up and direction of a curve pointing forward.")]
+        [Input("normal", "Normal of a plane for offset operation, not needed for closed curves.")]
+        [Input("tangentExtensions", "If true, gaps between the offset segments are closed with tangent extensions where possible.")]
+        [Input("tolerance", "Distance tolerance to be used in the method.", typeof(Length))]
+        [Output("curve", "Resulting offset.")]
         public static PolyCurve OffsetVariable(this PolyCurve curve, List<double> offsets, Vector normal = null, bool tangentExtensions = false, double tolerance = Tolerance.Distance)
         {
             //TODO:
@@ -574,6 +577,7 @@ namespace BH.Engine.Facade
         /***************************************************/
     }
 }
+
 
 
 

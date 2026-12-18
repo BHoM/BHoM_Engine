@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -20,8 +20,10 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using BH.oM.Base.Attributes;
 using BH.oM.Data.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 
 namespace BH.Engine.Data
@@ -32,6 +34,10 @@ namespace BH.Engine.Data
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates a Tree without any children from a value.")]
+        [InputFromProperty("value")]
+        [InputFromProperty("name")]
+        [Output("tree", "The created Tree.")]
         public static Tree<T> Tree<T>(T value, string name = "")
         {
             return new Tree<T>
@@ -43,6 +49,10 @@ namespace BH.Engine.Data
 
         /***************************************************/
 
+        [Description("Creates a Tree from a dictionary of named child trees.")]
+        [InputFromProperty("children")]
+        [InputFromProperty("name")]
+        [Output("tree", "The created Tree.")]
         public static Tree<T> Tree<T>(Dictionary<string, Tree<T>> children, string name = "")
         {
             return new Tree<T>
@@ -54,6 +64,11 @@ namespace BH.Engine.Data
 
         /***************************************************/
 
+        [Description("Creates a Tree from a list of items and the path to each of them, where a path is the list of branch names leading to the item. An empty tree is returned if the number of items and paths differ.")]
+        [Input("items", "The items to store in the tree.")]
+        [Input("paths", "The path to each of the items, in the same order as the items.")]
+        [InputFromProperty("name")]
+        [Output("tree", "The created Tree.")]
         public static Tree<T> Tree<T>(List<T> items, List<List<string>> paths, string name = "")
         {
             Tree<T> tree = new Tree<T> { Name = name };
@@ -81,6 +96,7 @@ namespace BH.Engine.Data
         /***************************************************/
     }
 }
+
 
 
 

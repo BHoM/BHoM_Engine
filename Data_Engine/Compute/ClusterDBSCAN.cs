@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -20,9 +20,11 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using BH.oM.Base.Attributes;
 using BH.oM.Data.Collections;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 
 namespace BH.Engine.Data
@@ -33,6 +35,11 @@ namespace BH.Engine.Data
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Groups items into clusters using the DBSCAN (Density-Based Spatial Clustering of Applications with Noise) algorithm. Items without enough neighbours to belong to a cluster are excluded from the result.")]
+        [Input("items", "The items to group into clusters.")]
+        [Input("metricFunction", "Function determining whether two items are close enough to be neighbours.")]
+        [Input("minCount", "The minimum number of neighbours, including the item itself, needed to form a cluster.")]
+        [Output("clusters", "The items grouped by cluster.")]
         public static List<List<T>> ClusterDBSCAN<T>(this List<T> items, Func<T, T, bool> metricFunction, int minCount = 1)
         {
             DBSCANObject<T>[] DBSCANItems = items.Select(x => Create.DBSCANObject<T>(x)).ToArray();
@@ -102,6 +109,7 @@ namespace BH.Engine.Data
         /***************************************************/
     }
 }
+
 
 
 

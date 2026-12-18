@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -33,14 +33,17 @@ namespace BH.Engine.Data
         /***************************************************/
         /**** Public Methods                            ****/
         /***************************************************/
-        [Description("Finds the nodes of a graph with value that matches the input value")]
-        [Input("value", "The value to match")]
+        [Description("Finds the nodes of a graph with value that matches the input value.")]
+        [Input("graph", "The graph to search.")]
+        [Input("value", "The value to match.")]
+        [Output("nodes", "The nodes with a value matching the input value.")]
         public static List<GraphNode<T>> GraphNodes<T>(this Graph<T> graph, T value)
         {
             return graph.Nodes.FindAll(x => x.Value.Equals(value));
         }
     }
 }
+
 
 
 

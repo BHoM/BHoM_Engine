@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -45,6 +45,7 @@ namespace BH.Engine.Base
         [Description("Performs the rounding to significant figures.")]
         [Input("number", "Number to be rounded.")]
         [Input("figures", "Significant figures to be considered.")]
+        [Output("number", "The rounded number.")]
         public static double RoundToSignificantFigures(this double number, int figures)
         {
             if (number == 0.0 || Double.IsNaN(number) || Double.IsInfinity(number) || figures == int.MaxValue)
@@ -71,6 +72,7 @@ namespace BH.Engine.Base
         [Description("Performs the rounding to significant figures.")]
         [Input("number", "Number to be rounded.")]
         [Input("figures", "Significant figures to be considered.")]
+        [Output("number", "The rounded number.")]
         public static int RoundToSignificantFigures(this int number, int figures)
         {
             if (number == 0 || figures == int.MaxValue)
@@ -82,6 +84,7 @@ namespace BH.Engine.Base
         }
     }
 }
+
 
 
 

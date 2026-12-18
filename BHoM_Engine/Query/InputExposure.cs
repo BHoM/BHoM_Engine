@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -37,6 +37,7 @@ namespace BH.Engine.Base
         /***************************************************/
 
         [Description("Return a dictionary indicating the level of UI Exposure an input should have.")]
+        [Input("method", "The method to get the exposure of the inputs of.")]
         [Output("Dictionary where the keys are the names of the inputs, and the values their exposure levels.")]
         public static Dictionary<string, UIExposure> InputExposure(this MethodBase method)
         {
@@ -64,6 +65,7 @@ namespace BH.Engine.Base
         /***************************************************/
     }
 }
+
 
 
 

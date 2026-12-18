@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -23,6 +23,7 @@
 using BH.oM.Base;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -36,6 +37,10 @@ namespace BH.Engine.Base
         /**** Interface Methods                         ****/
         /***************************************************/
 
+        [Description("Gets the item at the given index from an object containing multiple items, such as a list or an Output.")]
+        [Input("obj", "The object to get the item from.")]
+        [Input("index", "The zero-based index of the item.")]
+        [Output("item", "The item at the given index. Null if it could not be found.")]
         public static object IItem(this object obj, int index)
         {
             return Item(obj as dynamic, index);
@@ -45,6 +50,10 @@ namespace BH.Engine.Base
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets the item at the given index from a list. Returns null and records a warning if the list is null or the index is out of range.")]
+        [Input("list", "The list to get the item from.")]
+        [Input("index", "The zero-based index of the item.")]
+        [Output("item", "The item at the given index. Null if it could not be found.")]
         public static object Item<T>(this List<T> list, int index)
         {
             if (list == null)
@@ -70,6 +79,10 @@ namespace BH.Engine.Base
 
         /***************************************************/
 
+        [Description("Gets the item at the given index from an Output with one item. Returns null if the index is out of range.")]
+        [Input("output", "The Output to get the item from.")]
+        [Input("index", "The zero-based index of the item.")]
+        [Output("item", "The item at the given index. Null if the index is out of range.")]
         public static object Item<T>(this Output<T> output, int index)
         {
             if (index == 0)
@@ -80,6 +93,10 @@ namespace BH.Engine.Base
 
         /*************************************/
 
+        [Description("Gets the item at the given index from an Output with two items. Returns null if the index is out of range.")]
+        [Input("output", "The Output to get the item from.")]
+        [Input("index", "The zero-based index of the item.")]
+        [Output("item", "The item at the given index. Null if the index is out of range.")]
         public static object Item<T1, T2>(this Output<T1, T2> output, int index)
         {
             switch (index)
@@ -95,6 +112,10 @@ namespace BH.Engine.Base
 
         /*************************************/
 
+        [Description("Gets the item at the given index from an Output with three items. Returns null if the index is out of range.")]
+        [Input("output", "The Output to get the item from.")]
+        [Input("index", "The zero-based index of the item.")]
+        [Output("item", "The item at the given index. Null if the index is out of range.")]
         public static object Item<T1, T2, T3>(this Output<T1, T2, T3> output, int index)
         {
             switch (index)
@@ -112,6 +133,10 @@ namespace BH.Engine.Base
 
         /*************************************/
 
+        [Description("Gets the item at the given index from an Output with four items. Returns null if the index is out of range.")]
+        [Input("output", "The Output to get the item from.")]
+        [Input("index", "The zero-based index of the item.")]
+        [Output("item", "The item at the given index. Null if the index is out of range.")]
         public static object Item<T1, T2, T3, T4>(this Output<T1, T2, T3, T4> output, int index)
         {
             switch (index)
@@ -131,6 +156,10 @@ namespace BH.Engine.Base
 
         /*************************************/
 
+        [Description("Gets the item at the given index from an Output with five items. Returns null if the index is out of range.")]
+        [Input("output", "The Output to get the item from.")]
+        [Input("index", "The zero-based index of the item.")]
+        [Output("item", "The item at the given index. Null if the index is out of range.")]
         public static object Item<T1, T2, T3, T4, T5>(this Output<T1, T2, T3, T4, T5> output, int index)
         {
             switch (index)
@@ -152,6 +181,10 @@ namespace BH.Engine.Base
 
         /***************************************************/
 
+        [Description("Gets the item at the given index from an Output with six items. Returns null if the index is out of range.")]
+        [Input("output", "The Output to get the item from.")]
+        [Input("index", "The zero-based index of the item.")]
+        [Output("item", "The item at the given index. Null if the index is out of range.")]
         public static object Item<T1, T2, T3, T4, T5, T6>(this Output<T1, T2, T3, T4, T5, T6> output, int index)
         {
             switch (index)
@@ -175,6 +208,10 @@ namespace BH.Engine.Base
 
         /***************************************************/
 
+        [Description("Gets the item at the given index from an Output with seven items. Returns null if the index is out of range.")]
+        [Input("output", "The Output to get the item from.")]
+        [Input("index", "The zero-based index of the item.")]
+        [Output("item", "The item at the given index. Null if the index is out of range.")]
         public static object Item<T1, T2, T3, T4, T5, T6, T7>(this Output<T1, T2, T3, T4, T5, T6, T7> output, int index)
         {
             switch (index)
@@ -200,6 +237,10 @@ namespace BH.Engine.Base
 
         /***************************************************/
 
+        [Description("Gets the item at the given index from an Output with eight items. Returns null if the index is out of range.")]
+        [Input("output", "The Output to get the item from.")]
+        [Input("index", "The zero-based index of the item.")]
+        [Output("item", "The item at the given index. Null if the index is out of range.")]
         public static object Item<T1, T2, T3, T4, T5, T6, T7, T8>(this Output<T1, T2, T3, T4, T5, T6, T7, T8> output, int index)
         {
             switch (index)
@@ -227,6 +268,10 @@ namespace BH.Engine.Base
 
         /***************************************************/
 
+        [Description("Gets the item at the given index from an Output with nine items. Returns null if the index is out of range.")]
+        [Input("output", "The Output to get the item from.")]
+        [Input("index", "The zero-based index of the item.")]
+        [Output("item", "The item at the given index. Null if the index is out of range.")]
         public static object Item<T1, T2, T3, T4, T5, T6, T7, T8, T9>(this Output<T1, T2, T3, T4, T5, T6, T7, T8, T9> output, int index)
         {
             switch (index)
@@ -256,6 +301,10 @@ namespace BH.Engine.Base
 
         /***************************************************/
 
+        [Description("Gets the item at the given index from an Output with ten items. Returns null if the index is out of range.")]
+        [Input("output", "The Output to get the item from.")]
+        [Input("index", "The zero-based index of the item.")]
+        [Output("item", "The item at the given index. Null if the index is out of range.")]
         public static object Item<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>(this Output<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> output, int index)
         {
             switch (index)
@@ -288,6 +337,7 @@ namespace BH.Engine.Base
         /***************************************************/
     }
 }
+
 
 
 

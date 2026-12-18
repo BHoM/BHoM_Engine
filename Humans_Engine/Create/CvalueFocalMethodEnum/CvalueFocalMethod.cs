@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -30,8 +30,9 @@ namespace BH.Engine.Humans.ViewQuality
         /***************************************************/
         /**** Public Methods                            ****/
         /***************************************************/
-        [Description("Define the method used to find Cvalue focal points")]
-        [Input("typeNum", "0 = OffsetThroughCorners,1 = Closest,2 = Perpendicular,3 = Undefined")]
+        [Description("Define the method used to find Cvalue focal points.")]
+        [Input("typeNum", "0 = OffsetThroughCorners,1 = Closest,2 = Perpendicular,3 = Undefined.")]
+        [Output("focalMethod", "The method for finding Cvalue focal points corresponding to the given number.")]
         public static CvalueFocalMethodEnum CvalueFocalMethod(int typeNum)
         {
             var enumCount = CvalueFocalMethodEnum.GetNames(typeof(CvalueFocalMethodEnum)).Length;
@@ -47,6 +48,7 @@ namespace BH.Engine.Humans.ViewQuality
         /***************************************************/
     }
 }
+
 
 
 

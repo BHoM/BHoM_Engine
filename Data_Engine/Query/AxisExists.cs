@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -38,10 +38,10 @@ namespace BH.Engine.Data
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Checks if the table contains a specific axis")]
-        [Input("table", "The table to check")]
-        [Input("axis", "The name of the axis to check for")]
-        [Output("exists", "Returns true if the axis is in the table")]
+        [Description("Checks if the table contains a specific axis.")]
+        [Input("table", "The table to check.")]
+        [Input("axis", "The name of the axis to check for.")]
+        [Output("exists", "Returns true if the axis is in the table.")]
         public static bool AxisExists(this Table table, string axis)
         {
             if(table == null)
@@ -55,10 +55,10 @@ namespace BH.Engine.Data
 
         /***************************************************/
 
-        [Description("Checks if the table contains a specific axis")]
-        [Input("table", "The table to check")]
-        [Input("axes", "The name of the axes to check for")]
-        [Output("exists", "Returns true if the axis is in the table")]
+        [Description("Checks if the table contains a specific axis.")]
+        [Input("table", "The table to check.")]
+        [Input("axes", "The name of the axes to check for.")]
+        [Output("exists", "Returns true if the axis is in the table.")]
         public static bool AxisExists(this Table table, List<string> axes)
         {
             if(table == null)
@@ -86,6 +86,7 @@ namespace BH.Engine.Data
         /***************************************************/
     }
 }
+
 
 
 

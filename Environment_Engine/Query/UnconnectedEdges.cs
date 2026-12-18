@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -40,10 +40,10 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns a collection of Environment Edges that are unconnected in a space")]
-        [Input("panel", "An Environment Panel to check if the edges are all connected")]
-        [Input("panelsAsSpace", "A collection of Environment Panels representing a single space")]
-        [Output("unconnectedEdges", "A collection of Environment Edges that are not properly connected with the rest of the space")]
+        [Description("Returns a collection of Environment Edges that are unconnected in a space.")]
+        [Input("panel", "An Environment Panel to check if the edges are all connected.")]
+        [Input("panelsAsSpace", "A collection of Environment Panels representing a single space.")]
+        [Output("unconnectedEdges", "A collection of Environment Edges that are not properly connected with the rest of the space.")]
         public static List<Edge> UnconnectedEdges(this Panel panel, List<Panel> panelsAsSpace)
         {
             if(panel == null)
@@ -78,6 +78,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

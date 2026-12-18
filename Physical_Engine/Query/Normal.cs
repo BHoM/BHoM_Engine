@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -40,9 +40,9 @@ namespace BH.Engine.Physical
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns the normal of a FramingElement, which would be the Z-axis in the local coordinate syetem")]
-        [Input("framingElement", "The FramingElement to evaluate the normal of")]
-        [Output("normal", "The FramingElements normal vector")]
+        [Description("Returns the normal of a FramingElement, which would be the Z-axis in the local coordinate syetem.")]
+        [Input("framingElement", "The FramingElement to evaluate the normal of.")]
+        [Output("normal", "The FramingElements normal vector.")]
         public static Vector Normal(this IFramingElement framingElement)
         {
             if(framingElement == null)
@@ -63,6 +63,7 @@ namespace BH.Engine.Physical
         /***************************************************/
     }
 }
+
 
 
 

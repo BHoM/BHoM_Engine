@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -38,6 +38,9 @@ namespace BH.Engine.Environment
         /***************************************************/
         /**** Public Methods                            ****/
         /***************************************************/
+        [Description("Checks whether the latitude and longitude of a location are within their valid ranges.")]
+        [Input("location", "The location to check.")]
+        [Output("isValid", "True if both the latitude and longitude are within their valid ranges.")]
         public static bool IsValidLocation(this Location location)
         {
             if(location == null)
@@ -78,6 +81,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

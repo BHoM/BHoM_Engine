@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -39,10 +39,10 @@ namespace BH.Engine.Environment
         /****               Public Methods              ****/
         /***************************************************/
 
-        [Description("BH.Engine.Environment.Modify.SetOutlineElements1D => Assign a new collection of external 1D boundaries to an Environment Opening")]
-        [Input("opening", "An Environment Opening to update")]
-        [Input("outlineElements1D", "A collection of outline 1D elements to assign to the opening")]
-        [Output("opening", "The updated Environment Opening")]
+        [Description("BH.Engine.Environment.Modify.SetOutlineElements1D => Assign a new collection of external 1D boundaries to an Environment Opening.")]
+        [Input("opening", "An Environment Opening to update.")]
+        [Input("outlineElements1D", "A collection of outline 1D elements to assign to the opening.")]
+        [Output("opening", "The updated Environment Opening.")]
         public static Opening SetOutlineElements1D(this Opening opening, List<IElement1D> outlineElements1D)
         {
             if(opening == null)
@@ -62,10 +62,10 @@ namespace BH.Engine.Environment
             return o;
         }
 
-        [Description("BH.Engine.Environment.Modify.SetOutlineElements1D => Assign a new collection of external 1D boundaries to an Environment Opening")]
-        [Input("panel", "An Environment Panel to update")]
-        [Input("outlineElements1D", "A collection of outline 1D elements to assign to the opening")]
-        [Output("panel", "The updated Environment Opening")]
+        [Description("BH.Engine.Environment.Modify.SetOutlineElements1D => Assign a new collection of external 1D boundaries to an Environment Opening.")]
+        [Input("panel", "An Environment Panel to update.")]
+        [Input("outlineElements1D", "A collection of outline 1D elements to assign to the opening.")]
+        [Output("panel", "The updated Environment Opening.")]
         public static Panel SetOutlineElements1D(this Panel panel, List<IElement1D> outlineElements1D)
         {
             if (panel == null)
@@ -85,10 +85,10 @@ namespace BH.Engine.Environment
             return pp;
         }
 
-        [Description("Assign a new collection of external 1D boundaries to an Environment Space")]
-        [Input("space", "An Environment Space to update")]
-        [Input("outlineElements1D", "A collection of outline 1D elements to assign to the Space")]
-        [Output("space", "The updated Environment Space")]
+        [Description("Assign a new collection of external 1D boundaries to an Environment Space.")]
+        [Input("space", "An Environment Space to update.")]
+        [Input("outlineElements1D", "A collection of outline 1D elements to assign to the Space.")]
+        [Output("space", "The updated Environment Space.")]
         public static Space SetOutlineElements1D(this Space space, List<IElement1D> outlineElements1D)
         {
             if (space == null)
@@ -109,6 +109,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

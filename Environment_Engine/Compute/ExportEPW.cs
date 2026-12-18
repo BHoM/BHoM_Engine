@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -36,10 +36,10 @@ namespace BH.Engine.Environment
 {
     public static partial class Compute
     {
-        [Description("Serialise a weatherfile object as an EPW file")]
-        [Input("weatherfile", "A BHoM Weatherfile object")]
-        [Input("outputPath", "Full path to target output file")]
-        [Output("outputPath", "Full path to target output file")]
+        [Description("Serialise a weatherfile object as an EPW file.")]
+        [Input("weatherfile", "A BHoM Weatherfile object.")]
+        [Input("outputPath", "Full path to target output file.")]
+        [Output("outputPath", "Full path to target output file.")]
         public static string ExportEPW(WeatherFile weatherfile, string outputPath)
         {
             if (weatherfile == null)
@@ -128,6 +128,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

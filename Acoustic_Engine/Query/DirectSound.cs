@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -22,10 +22,14 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using BH.oM.Geometry;
 using BH.oM.Acoustic;
 using BH.Engine.Geometry;
+using BH.oM.Base.Attributes;
+using BH.oM.Quantities.Attributes;
+using Frequency = BH.oM.Acoustic.Frequency;
 
 
 namespace BH.Engine.Acoustic
@@ -36,6 +40,13 @@ namespace BH.Engine.Acoustic
         /**** Public  Methods                           ****/
         /***************************************************/
 
+        [Description("Calculates the direct sound level at a receiver from a set of speakers in a room, for a given reverberation time and frequency.")]
+        [Input("receiver", "The receiver to calculate the sound level at.")]
+        [Input("speakers", "The speakers emitting the sound.")]
+        [Input("room", "The room containing the receiver and speakers.")]
+        [Input("revTime", "The reverberation time of the room.", typeof(Time))]
+        [Input("frequency", "The frequency to calculate the sound level for.")]
+        [Output("soundLevel", "The direct sound level at the receiver for the given frequency.")]
         public static SoundLevel DirectSound(this Receiver receiver, List<Speaker> speakers, Room room, double revTime, Frequency frequency)
         {
             SoundLevel directSound = new SoundLevel();
@@ -57,6 +68,7 @@ namespace BH.Engine.Acoustic
         /***************************************************/
     }
 }
+
 
 
 
