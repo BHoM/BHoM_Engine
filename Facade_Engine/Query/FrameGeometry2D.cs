@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -46,8 +46,8 @@ namespace BH.Engine.Facade
         /***************************************************/
 
         [Description("Returns 2D Geometry representing the frame's projected elevation extents.")]
-        [Input("opening", "The opening to get the frame geometry for")]
-        [Output("geo", "The projected elevation extents of the frame")]
+        [Input("opening", "The opening to get the frame geometry for.")]
+        [Output("geo", "The projected elevation extents of the frame.")]
 
         public static IGeometry FrameGeometry2D(this Opening opening)
         {
@@ -87,6 +87,7 @@ namespace BH.Engine.Facade
 
     }
 }
+
 
 
 

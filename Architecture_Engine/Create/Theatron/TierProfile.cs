@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -38,8 +38,9 @@ namespace BH.Engine.Architecture.Theatron
         /**** Public Methods                            ****/
         /***************************************************/
         [Description("Create a single TierProfile from a single ProfileParameters and setting out point. 0,0,0 is used as the focal point.")]
-        [Input("parameters", "ProfileParameters")]
-        [Input("lastPointPrevTier", "Spectator eye point from previous tier or 0,0,0 on first tier")]
+        [Input("parameters", "ProfileParameters.")]
+        [Input("lastPointPrevTier", "Spectator eye point from previous tier or 0,0,0 on first tier.")]
+        [Output("tierProfile", "The created TierProfile.")]
         public static TierProfile TierProfile(ProfileParameters parameters, Point lastPointPrevTier)
         {
             if(parameters == null)
@@ -67,12 +68,13 @@ namespace BH.Engine.Architecture.Theatron
             return tierProfile;
         }
 
-        [Description("Scale, rotate and translate a TierProfile")]
-        [Input("originalSection", "TierProfile to transform")]
-        [Input("scale", "Scaling amount")]
-        [Input("source", "Origin point for the transform")]
-        [Input("target", "Target point for the transform")]
-        [Input("angle", "Rotation angle")]
+        [Description("Scale, rotate and translate a TierProfile.")]
+        [Input("originalSection", "TierProfile to transform.")]
+        [Input("scale", "Scaling amount.")]
+        [Input("source", "Origin point for the transform.")]
+        [Input("target", "Target point for the transform.")]
+        [Input("angle", "Rotation angle.")]
+        [Output("tierProfile", "The transformed TierProfile.")]
         public static TierProfile TransformProfile(TierProfile originalSection, Vector scale, Point source, Point target, double angle)
         {
             if (originalSection == null)
@@ -314,6 +316,7 @@ namespace BH.Engine.Architecture.Theatron
         }
     }
 }
+
 
 
 

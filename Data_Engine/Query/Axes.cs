@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -37,9 +37,9 @@ namespace BH.Engine.Data
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Gets the names of all the axes in the table")]
-        [Input("table", "The table to extract the axes from")]
-        [Output("axes", "The table axes names")]
+        [Description("Gets the names of all the axes in the table.")]
+        [Input("table", "The table to extract the axes from.")]
+        [Output("axes", "The table axes names.")]
         public static List<string> Axes(this Table table)
         {
             if(table == null)
@@ -60,6 +60,7 @@ namespace BH.Engine.Data
         /***************************************************/
     }
 }
+
 
 
 

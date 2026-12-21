@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -21,6 +21,7 @@
  */
 
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 
 using BH.oM.Environment.Elements;
@@ -28,6 +29,7 @@ using BH.oM.Environment.Elements;
 using BH.oM.Geometry;
 using BH.Engine.Geometry;
 using BH.Engine.Base;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Environment
 {
@@ -37,6 +39,9 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Flips the panels of each space where needed, so that their normals point away from the space. Only panels that have the space as their first connected space are considered.")]
+        [Input("panelsAsSpaces", "The panels to fix the normals of, grouped by the space they enclose.")]
+        [Output("panelsAsSpaces", "Copies of the panels with corrected normals, grouped by space.")]
         public static List<List<Panel>> FixNormal(this List<List<Panel>> panelsAsSpaces)
         {
             List<List<Panel>> clones = new List<List<Panel>>(panelsAsSpaces.Select(x => x.Select(y => y.DeepClone<Panel>()).ToList()).ToList());
@@ -66,6 +71,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

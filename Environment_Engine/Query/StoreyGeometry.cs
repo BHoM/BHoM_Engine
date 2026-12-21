@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -40,10 +40,10 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns the storey geometry for a given level")]
-        [Input("level", "An Setting Out Level to get the geometry for")]
-        [Input("panelsAsSpaces", "A nested collection of Environment Panels representing spaces")]
-        [Output("polyline", "A BHoM Geometry Polyline outlining the geometry of the level")]
+        [Description("Returns the storey geometry for a given level.")]
+        [Input("level", "An Setting Out Level to get the geometry for.")]
+        [Input("panelsAsSpaces", "A nested collection of Environment Panels representing spaces.")]
+        [Output("polyline", "A BHoM Geometry Polyline outlining the geometry of the level.")]
         public static Polyline StoreyGeometry(this Level level, List<List<Panel>> panelsAsSpaces)
         {
             List<List<Panel>> spacesAtLevel = panelsAsSpaces.FindAll(x => x.Level(level) != null).ToList();
@@ -69,6 +69,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

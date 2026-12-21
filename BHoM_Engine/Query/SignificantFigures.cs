@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -40,6 +40,7 @@ namespace BH.Engine.Base
             "If no match is found, return `ComparisonConfig.SignificantFigures`.")]
         [Input("comparisonConfig", "Comparison Config from where tolerance information should be extracted.")]
         [Input("propertyFullName", "Full name (path) of the property for which we want to extract the numerical Tolerance.")]
+        [Output("significantFigures", "The number of significant figures to use for the property.")]
         public static int SignificantFigures(this BaseComparisonConfig comparisonConfig, string propertyFullName)
         {
             comparisonConfig = comparisonConfig ?? new ComparisonConfig();
@@ -58,6 +59,7 @@ namespace BH.Engine.Base
         [Input("namedSignificantFigures", "Custom significant figures associated with a certain name, to be matched with the `fullName` input.")]
         [Input("globalSignificantFigures", "Fallback significant figures to be used when no named match is found.")]
         [Input("fullName", "Full name of the property or object for which we want to extract the significant figures. This name will be seeked in the `propertySignificantFigures` input.")]
+        [Output("significantFigures", "The number of significant figures to use for the property.")]
         public static int SignificantFigures(this HashSet<NamedSignificantFigures> namedSignificantFigures, int globalSignificantFigures, string fullName = null)
         {
             // Initially set the result to an arbitrarily large number to perform the search for a smaller number, see loop.
@@ -92,6 +94,7 @@ namespace BH.Engine.Base
         }
     }
 }
+
 
 
 

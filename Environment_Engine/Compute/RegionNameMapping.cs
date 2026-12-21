@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -31,6 +31,7 @@ using BH.oM.Geometry;
 using BH.Engine.Geometry;
 
 using BH.oM.Base.Attributes;
+using BH.oM.Quantities.Attributes;
 using System.ComponentModel;
 
 namespace BH.Engine.Environment
@@ -41,11 +42,12 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Maps a collection of names to a collection of regions by checking if points connected to the names are contained within the region perimeters")]
-        [Input("regions", "A collection of regions")]
-        [Input("points", "A collection of points connected to the space names and located within the region perimeters")]
-        [Input("names", "A collection of names to map to the regions")]
-        [Output("regions", "The regions with the mapped names")]
+        [Description("Maps a collection of names to a collection of regions by checking if points connected to the names are contained within the region perimeters.")]
+        [Input("regions", "A collection of regions.")]
+        [Input("points", "A collection of points connected to the space names and located within the region perimeters.")]
+        [Input("names", "A collection of names to map to the regions.")]
+        [Input("tolerance", "Distance tolerance used when checking whether the points are contained within the regions.", typeof(Length))]
+        [Output("regions", "The regions with the mapped names.")]
         public static List<IRegion> RegionNameMapping(List<IRegion> regions, List<Point> points, List<string> names, double tolerance = Tolerance.Distance)
         {
             List<IRegion> sortedRegions = regions.OrderBy(x => x.Perimeter.IArea()).ToList();
@@ -59,6 +61,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

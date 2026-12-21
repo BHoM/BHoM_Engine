@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -43,6 +43,7 @@ namespace BH.Engine.Structure
                      "The resulting properties are oriented to the XY-Plane.")]
         [Input("curves", "Non-intersecting edge curves that make up the section.")]
         [Input("tolerance", "The angleTolerance for dividing the section curves.")]
+        [Input("computeShearArea", "If true, the shear areas are calculated as well.")]
         [Output("V", "Dictionary containing the section properties for the X and Y axis.")]
         public static Dictionary<string, double> IntegrateSection(List<ICurve> curves, double tolerance = 0.04, bool computeShearArea = true)
         {
@@ -222,6 +223,7 @@ namespace BH.Engine.Structure
         }
     }
 }
+
 
 
 

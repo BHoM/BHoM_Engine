@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -21,9 +21,13 @@
  */
 
 using BH.oM.Acoustic;
+using BH.oM.Base.Attributes;
+using BH.oM.Quantities.Attributes;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
+using Frequency = BH.oM.Acoustic.Frequency;
 
 namespace BH.Engine.Acoustic
 {
@@ -33,6 +37,14 @@ namespace BH.Engine.Acoustic
         /**** Public  Methods                           ****/
         /***************************************************/
 
+        [Description("Calculates the apparent signal to noise ratio at a receiver for a given frequency, based on the modulation of the signal by reverberation and background noise. The result is limited to between -15 and 15.")]
+        [Input("receiver", "The receiver to calculate the signal to noise ratio for.")]
+        [Input("speakers", "The speakers emitting the sound.")]
+        [Input("room", "The room containing the receiver and speakers.")]
+        [Input("sabineTime", "The Sabine reverberation time of the room.", typeof(Time))]
+        [Input("envNoise", "The level of background noise in the room.", typeof(SoundPressureLevel))]
+        [Input("f", "The frequency to calculate the ratio for. Only 500 Hz and 2000 Hz are supported.")]
+        [Output("snRatio", "The apparent signal to noise ratio at the receiver.")]
         public static SnRatio SignalToNoise(this Receiver receiver, List<Speaker> speakers, Room room, double sabineTime, double envNoise, Frequency f)
         {
             Dictionary<Frequency, double> gains = speakers.Select(x => x.Gains).First();
@@ -62,6 +74,7 @@ namespace BH.Engine.Acoustic
         /***************************************************/
     }
 }
+
 
 
 

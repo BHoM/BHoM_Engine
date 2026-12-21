@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -21,8 +21,10 @@
  */
 
 using BH.Engine.Base.Objects;
+using BH.oM.Base.Attributes;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
 using System.Threading;
@@ -35,6 +37,10 @@ namespace BH.Engine.Base
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Compares the execution speed of a set of functions by counting how many times each can be run within the given test time. Progress and results are also written to the console.")]
+        [Input("functions", "The functions to compare. Each function is called with the index of the current iteration.")]
+        [Input("testTime", "The time to run each function for. Note that this is expected in milliseconds.")]
+        [Output("counts", "The number of times each function was run, in the same order as the functions.")]
         public static List<int> ExecutionSpeed(this List<IterFunction> functions, int testTime = 2000)
         {
             Stopwatch stopwatch = new Stopwatch();
@@ -109,6 +115,7 @@ namespace BH.Engine.Base
         /***************************************************/
     }
 }
+
 
 
 

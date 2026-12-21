@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -38,11 +38,11 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Return a collection of panels which we identified as Invalid due to wrong data (checks: 1-external adj space, 2-shade check, 3-internal adj space, 4-internal two diff spaces, 5-area to small, 6-segment to short, 7-polyline closed, 8-polyline interesect")]
-        [Input("panels", "A collection of environment panels")]
-        [Input("panelArea", "A min panel area to return warning, default=0.15")]
-        [Input("panelEdgeLength", "A minimum panel edge length for valid Panel, smaller value will return warning, default=0.15")]
-        [Output("invalidPanels", "A collection of panels which are invalid. Grouped in sublist for each of 8 checks that we perform, see description")]
+        [Description("Return a collection of panels which we identified as Invalid due to wrong data (checks: 1-external adj space, 2-shade check, 3-internal adj space, 4-internal two diff spaces, 5-area to small, 6-segment to short, 7-polyline closed, 8-polyline interesect.")]
+        [Input("panels", "A collection of environment panels.")]
+        [Input("panelArea", "A min panel area to return warning, default=0.15.")]
+        [Input("panelEdgeLength", "A minimum panel edge length for valid Panel, smaller value will return warning, default=0.15.")]
+        [Output("invalidPanels", "A collection of panels which are invalid. Grouped in sublist for each of 8 checks that we perform, see description.")]
         public static List<List<Panel>> InvalidPanels(this List<Panel> panels, double panelArea = 0.15, double panelEdgeLength = 0.15)
         {
             List<List<Panel>> listPanels = new List<List<Panel>>();
@@ -114,6 +114,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -33,9 +33,9 @@ namespace BH.Engine.Environment
 {
     public static partial class Modify
     {
-        [Description("Remove all openings from the provided panels")]
-        [Input("panels", "The Environment Panels to have their openings removed")]
-        [Output("panels", "A collection of Environment Panels with no openings")]
+        [Description("Remove all openings from the provided panels.")]
+        [Input("panels", "The Environment Panels to have their openings removed.")]
+        [Output("panels", "A collection of Environment Panels with no openings.")]
         public static List<Panel> RemoveOpening(this List<Panel> panels)
         {
             List<Panel> rtnPanels = new List<Panel>();
@@ -51,6 +51,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

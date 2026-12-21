@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -37,7 +37,6 @@ namespace BH.Engine.Classification
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [PreviousVersion("10.0", "BH.Engine.Adapters.OneClickLCA.Query.CategoryForLevel(BH.oM.Adapters.OneClickLCA.RICSCategory, System.Int32)")]
         [Description("Gets the RICS category that corresponds to the provided level, by rolling the category up to the coarser category whose code it starts with. If the category is already at or above the requested level, it is returned unchanged.")]
         [Input("category", "Original RICS category.")]
         [Input("level", "Level to roll the category up to, between 1 and 3.")]
@@ -90,3 +89,4 @@ namespace BH.Engine.Classification
         /***************************************************/
     }
 }
+

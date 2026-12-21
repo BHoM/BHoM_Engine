@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -36,6 +36,7 @@ namespace BH.Engine.Base
         [Description("Checks a wildcardPattern (e.g. *.someExtension) matches an input text.")]
         [Input("text", "Text to match against the wildcard pattern.")]
         [Input("wildcardPattern", "WildcardPattern (e.g. *.someExtension) to be used to see if a match is found against the input text.")]
+        [Output("isMatch", "True if the text matches the pattern.")]
         public static bool WildcardMatch(this string text, string wildcardPattern)
         {
             if (string.IsNullOrWhiteSpace(text) || string.IsNullOrWhiteSpace(wildcardPattern))
@@ -275,6 +276,7 @@ namespace BH.Engine.Base
         [Input("text", "Text to match against the wildcard pattern.")]
         [Input("wildcardPattern", "WildcardPattern (e.g. *.someExtension) to be used to see if a match is found against the input text.")]
         [Input("ignoreCase", "If we want to ignore the text case (lowercase/uppercase).")]
+        [Output("isMatch", "True if the text matches the pattern.")]
         public static bool WildcardMatch(this string text, string wildcardPattern, bool ignoreCase)
         {
             if (string.IsNullOrWhiteSpace(text) || string.IsNullOrWhiteSpace(wildcardPattern))
@@ -287,6 +289,7 @@ namespace BH.Engine.Base
         }
     }
 }
+
 
 
 

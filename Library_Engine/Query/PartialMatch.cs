@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -22,11 +22,13 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using BH.oM.Base;
 using BH.Engine.Reflection;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Library
 {
@@ -36,6 +38,12 @@ namespace BH.Engine.Library
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets all objects from a library with a name that contains the given text, optionally ignoring white space and casing.")]
+        [Input("libraryName", "The name of the library to search.")]
+        [Input("objectName", "The text the name of the objects needs to contain.")]
+        [Input("removeWhiteSpace", "If true, white space is ignored when comparing names.")]
+        [Input("ignoreCase", "If true, casing is ignored when comparing names.")]
+        [Output("objects", "The objects with a name containing the given text.")]
         public static List<IBHoMObject> PartialMatch(string libraryName, string objectName, bool removeWhiteSpace = true, bool ignoreCase = true)
         {
             objectName = removeWhiteSpace ? objectName.Replace(" ", "") : objectName;
@@ -53,6 +61,7 @@ namespace BH.Engine.Library
         }
     }
 }
+
 
 
 

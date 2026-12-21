@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -40,10 +40,10 @@ namespace BH.Engine.Data
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Groups objects by their property values. Note that not all object properties have groupable values")]
-        [Input("objects", "List of objects to be grouped. All objects in the list should be of similar type")]
+        [Description("Groups objects by their property values. Note that not all object properties have groupable values.")]
+        [Input("objects", "List of objects to be grouped. All objects in the list should be of similar type.")]
         [Input("propertyName", "The name of the property to group the list of objects by.")]
-        [Output("groupedObjects", "The collection of objects grouped by the given property")]
+        [Output("groupedObjects", "The collection of objects grouped by the given property.")]
         public static List<List<T>> GroupBy<T>(this List<T> objects, string propertyName)
         {
             var grouping = objects.GroupBy(x => x.PropertyValue(propertyName));
@@ -59,6 +59,7 @@ namespace BH.Engine.Data
 
     }
 }
+
 
 
 

@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -32,8 +32,9 @@ namespace BH.Engine.Architecture.Theatron
         /***************************************************/
         /**** Public Methods                            ****/
         /***************************************************/
-        [Description("Create a default set of vomitory parameters")]
-        [Input("scale", "Optional input to scale from default values")]
+        [Description("Create a default set of vomitory parameters.")]
+        [Input("scale", "Optional input to scale from default values.")]
+        [Output("vomitoryParameters", "The created default VomitoryParameters.")]
         public static VomitoryParameters VomitoryParameters(double scale = 1.0)
         {
             return new VomitoryParameters
@@ -48,10 +49,11 @@ namespace BH.Engine.Architecture.Theatron
 
             };
         }
-        [Description("Create a custom set of vomitory parameters")]
+        [Description("Create a custom set of vomitory parameters.")]
         [Input("vomitory", "Is there a vomitory?")]
-        [Input("vomitoryStartRow", "What row does the vomitory start? (If there is a super riser the vomitory will start at the same row as the super riser)")]
-        [Input("vomitoryWidth", "Width of aisle at vomitory")]
+        [Input("vomitoryStartRow", "What row does the vomitory start? (If there is a super riser the vomitory will start at the same row as the super riser).")]
+        [Input("vomitoryWidth", "Width of aisle at vomitory.")]
+        [Output("vomitoryParameters", "The created VomitoryParameters.")]
         
         public static VomitoryParameters VomitoryParameters(bool vomitory = false, int vomitoryStartRow = 10, double vomitoryWidth = 1.2)
         {
@@ -69,6 +71,7 @@ namespace BH.Engine.Architecture.Theatron
         }
     }
 }
+
 
 
 

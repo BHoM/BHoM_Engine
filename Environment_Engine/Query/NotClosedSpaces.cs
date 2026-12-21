@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -44,9 +44,9 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns a nested collection of Environment Panels that represent spaces which aren't fully closed")]
-        [Input("panelsAsSpaces", "A nested collection of Environment Panels representing spaces")]
-        [Output("panelsAsSpaces", "A nested collection of Environment Panels that represent spaces which aren't fully closed")]
+        [Description("Returns a nested collection of Environment Panels that represent spaces which aren't fully closed.")]
+        [Input("panelsAsSpaces", "A nested collection of Environment Panels representing spaces.")]
+        [Output("panelsAsSpaces", "A nested collection of Environment Panels that represent spaces which aren't fully closed.")]
         public static List<List<Panel>> NotClosedSpaces(this List<List<Panel>> panelsAsSpaces)
         {
             List<List<Panel>> spacesNotClosed = new List<List<Panel>>();
@@ -61,6 +61,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

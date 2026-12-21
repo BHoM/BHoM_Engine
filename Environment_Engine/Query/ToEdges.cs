@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -36,17 +36,17 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns a collection of Environment Edges from a BHoM Geomtry Polyline")]
-        [Input("curve", "A BHoM Geometry ICurve to be split into Environment Edges")]
-        [Output("edges", "A collection of Environment Edges")]
+        [Description("Returns a collection of Environment Edges from a BHoM Geomtry Polyline.")]
+        [Input("curve", "A BHoM Geometry ICurve to be split into Environment Edges.")]
+        [Output("edges", "A collection of Environment Edges.")]
         public static List<Edge> ToEdges(this ICurve curve)
         {
             return curve.ICollapseToPolyline(BH.oM.Geometry.Tolerance.Angle).ToEdges();
         }
 
-        [Description("Returns a collection of Environment Edges from a BHoM Geomtry Polyline")]
-        [Input("curves", "A collection of BHoM Geometry ICurve to be split into Environment Edges")]
-        [Output("edges", "A collection of Environment Edges")]
+        [Description("Returns a collection of Environment Edges from a BHoM Geomtry Polyline.")]
+        [Input("curves", "A collection of BHoM Geometry ICurve to be split into Environment Edges.")]
+        [Output("edges", "A collection of Environment Edges.")]
         public static List<Edge> ToEdges(this List<ICurve> curves)
         {
             List<Edge> edges = new List<Edge>();
@@ -57,6 +57,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

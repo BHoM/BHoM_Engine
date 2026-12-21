@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -37,6 +37,9 @@ namespace BH.Engine.Physical
         /***************************************************/
 
         [Description("Creates a ShapeCode object using the parameters provided. Refer to the object descriptions for alignment.")]
+        [InputFromProperty("a")]
+        [InputFromProperty("diameter")]
+        [InputFromProperty("bendRadius")]
         [Output("shapeCode", "A ShapeCode to be used with Reinforcement objects.")]
         public static ShapeCode00 ShapeCode00(double a, double diameter, double bendRadius = 0)
         {
@@ -54,6 +57,7 @@ namespace BH.Engine.Physical
         /***************************************************/
     }
 }
+
 
 
 

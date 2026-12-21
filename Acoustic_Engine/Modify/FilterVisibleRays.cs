@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -21,8 +21,10 @@
  */
 
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using BH.oM.Acoustic;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Acoustic
 {
@@ -32,6 +34,10 @@ namespace BH.Engine.Acoustic
         /**** Public  Methods                           ****/
         /***************************************************/
 
+        [Description("Filters a list of rays, keeping only the ones that are not obstructed by the panels. All rays are returned if no panels are provided.")]
+        [Input("rays", "The rays to filter.")]
+        [Input("panels", "The panels that could be obstructing the rays.")]
+        [Output("rays", "The rays that are not obstructed by any of the panels.")]
         public static List<Ray> FilterVisibleRays(this List<Ray> rays, List<Panel> panels)
         {
             if (panels == null) { return rays; }
@@ -41,6 +47,7 @@ namespace BH.Engine.Acoustic
         /***************************************************/
     }
 }
+
 
 
 

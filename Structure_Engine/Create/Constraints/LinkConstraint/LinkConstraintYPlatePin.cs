@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -36,6 +36,9 @@ namespace BH.Engine.Structure
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates a LinkConstraint where only the translation in the y-direction is linked, and the rotations of the secondary nodes are not linked to the primary.")]
+        [InputFromProperty("name")]
+        [Output("linkConstraint", "The created LinkConstraint.")]
         public static LinkConstraint LinkConstraintYPlatePin(string name = "y-Plate Pin")
         {
             LinkConstraint constr = new LinkConstraint();
@@ -49,6 +52,7 @@ namespace BH.Engine.Structure
         /***************************************************/
     }
 }
+
 
 
 

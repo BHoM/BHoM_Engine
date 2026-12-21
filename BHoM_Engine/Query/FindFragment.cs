@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -37,10 +37,10 @@ namespace BH.Engine.Base
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns an instance of a BHoM Fragment if it exists on the object")]
-        [Input("iBHoMObject", "A generic IBHoMObject object")]
+        [Description("Returns an instance of a BHoM Fragment if it exists on the object.")]
+        [Input("iBHoMObject", "A generic IBHoMObject object.")]
         [Input("fragmentType", "The type of fragment to be queried and returned. If not specified, the generic type is taken.")]
-        [Output("fragment", "The instance of that Fragment if it exists on the object, null otherwise")]
+        [Output("fragment", "The instance of that Fragment if it exists on the object, null otherwise.")]
         public static T FindFragment<T>(this IBHoMObject iBHoMObject, Type fragmentType = null)
         {
             if (fragmentType == null)
@@ -56,6 +56,7 @@ namespace BH.Engine.Base
 
     }
 }
+
 
 
 

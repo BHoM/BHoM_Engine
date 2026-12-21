@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -20,10 +20,12 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using BH.oM.Base.Attributes;
 using BH.oM.Data.Collections;
 using BH.oM.Geometry;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace BH.Engine.Data
 {
@@ -33,6 +35,9 @@ namespace BH.Engine.Data
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Adds an item to a PriorityQueue, placing it according to its priority.")]
+        [Input("queue", "The queue to add the item to.")]
+        [Input("item", "The item to add.")]
         public static void Add<T>(this PriorityQueue<T> queue, T item) where T : IComparable<T>
         {
             List<T> data = queue.Data;
@@ -49,6 +54,10 @@ namespace BH.Engine.Data
 
         /***************************************/
 
+        [Description("Adds a piece of data to the cell of a PointMatrix that contains the given position.")]
+        [Input("matrix", "The matrix to add the data to.")]
+        [Input("position", "The position of the data.")]
+        [Input("data", "The data to add.")]
         public static void Add<T>(this PointMatrix<T> matrix, Point position, T data = default(T))
         {
             Dictionary<DiscretePoint, List<LocalData<T>>> cells = matrix.Data;
@@ -62,6 +71,7 @@ namespace BH.Engine.Data
         /***************************************/
     }
 }
+
 
 
 

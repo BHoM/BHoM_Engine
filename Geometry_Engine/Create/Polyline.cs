@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -37,7 +37,7 @@ namespace BH.Engine.Geometry
         /***************************************************/
 
         [Description("Creates a Polyline based on a collection of points.")]
-        [InputFromProperty("points")]
+        [InputFromProperty("points", "ControlPoints")]
         [Output("pLine", "The created Polyline.")]
         public static Polyline Polyline(IEnumerable<Point> points)
         {
@@ -138,3 +138,4 @@ namespace BH.Engine.Geometry
         /***************************************************/
     }
 }
+

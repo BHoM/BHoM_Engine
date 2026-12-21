@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -42,15 +42,15 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Calculate the Julian Day for the curent date time provided")]
-        [Input("year", "The year for calculating the Julian Day from")]
-        [Input("month", "The month for calculating the Julian Day from")]
-        [Input("day", "The day for calculating the Julian Day from")]
-        [Input("hour", "The hour for calculating the Julian Day from")]
-        [Input("minute", "The minute for calculating the Julian Day from")]
-        [Input("second", "The second for calculating the Julian Day from")]
-        [Input("timezone", "The timezone for calculating the Julian Day for, defined as the UTC Offset")]
-        [Output("julianDay", "The calculated Julian Day")]
+        [Description("Calculate the Julian Day for the curent date time provided.")]
+        [Input("year", "The year for calculating the Julian Day from.")]
+        [Input("month", "The month for calculating the Julian Day from.")]
+        [Input("day", "The day for calculating the Julian Day from.")]
+        [Input("hour", "The hour for calculating the Julian Day from.")]
+        [Input("minute", "The minute for calculating the Julian Day from.")]
+        [Input("second", "The second for calculating the Julian Day from.")]
+        [Input("timezone", "The timezone for calculating the Julian Day for, defined as the UTC Offset.")]
+        [Output("julianDay", "The calculated Julian Day.")]
         public static double JulianDay(int year, int month, int day, int hour, int minute, double second, double timezone)
         {
             double dayDecimal = day + (hour - timezone + (minute + (second) / 60) / 60) / 24;
@@ -77,6 +77,7 @@ namespace BH.Engine.Environment
     }
 
 }
+
 
 
 

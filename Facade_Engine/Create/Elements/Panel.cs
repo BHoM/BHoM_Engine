@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -46,7 +46,7 @@ namespace BH.Engine.Facade
         [InputFromProperty("externalEdges")]
         [InputFromProperty("openings")]
         [InputFromProperty("construction")]
-        [Input("panelType", "The type of Panel this is, eg an external wall or spandrel panel." )]
+        [Input("panelType", "The type of Panel this is, eg an external wall or spandrel panel.")]
         [Input("name", "The name of the created Panel.")]
         [Output("panel", "The created Panel.")]
         public static Panel Panel(List<FrameEdge> externalEdges, List<Opening> openings = null, IConstruction construction = null, PanelType panelType = PanelType.Undefined, string name = "")
@@ -99,7 +99,10 @@ namespace BH.Engine.Facade
         [Description("Creates a Panel from a PlanarSurface, creating external edges from the ExternalBoundary and openings from the InternalBoundaries of the PlanarSurface.")]
         [Input("surface", "A planar surface used to define the geometry of the panel, i.e. the external edges and the openings.")]
         [InputFromProperty("construction")]
+        [Input("frameEdgeProperty", "The FrameEdgeProperty to apply to all edges of the panel.")]
         [Input("panelType", "The type of Panel this is, eg an external wall or spandrel panel.")]
+        [Input("openingConstruction", "The construction to apply to all openings of the panel.")]
+        [Input("openingFrameEdgeProperty", "The FrameEdgeProperty to apply to all edges of the openings.")]
         [Input("name", "The name of the created Panel.")]
         [Output("panel", "The created Panel.")]
         public static Panel Panel(PlanarSurface surface, Construction construction = null, FrameEdgeProperty frameEdgeProperty = null, PanelType panelType = PanelType.Undefined, IConstruction openingConstruction = null, FrameEdgeProperty openingFrameEdgeProperty = null, string name = "")
@@ -116,6 +119,7 @@ namespace BH.Engine.Facade
         /***************************************************/
     }
 }
+
 
 
 

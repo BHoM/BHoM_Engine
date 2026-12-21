@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -38,10 +38,10 @@ namespace BH.Engine.Environment
 
         [Description("Returns a list of Environment Panels with overlapping panels split and merged for non-horizontal panels.")]
         [Input("panels", "A collection of Environment Panels to tidy.")]
+        [Input("autoFixPanelOrientations", "Whether or not the panels should be flipped away from space.")]
         [Input("distanceTolerance", "Distance tolerance for calculating discontinuity points, default is set to the value defined by BH.oM.Geometry.Tolerance.Distance.")]
         [Input("angleTolerance", "Angle tolerance for calculating discontinuity points, default is set to the value defined by BH.oM.Geometry.Tolerance.Angle.")]
         [Input("numericTolerance", "Tolerance for determining whether a calulated number is within a range defined by the tolerance, default is set to the value defined by BH.oM.Geometry.Tolerance.Distance.")]
-        [Input("autoFixPanelOrientations", "Whether or not the panels should be flipped away from space")]
         [Output("panels", "A collection of modified Environment Panels with overlapping panels split and merged.")]
         public static List<Panel> TidyPanels(this List<Panel> panels, bool autoFixPanelOrientations = true, double distanceTolerance = BH.oM.Geometry.Tolerance.Distance, double angleTolerance = BH.oM.Geometry.Tolerance.Angle, double numericTolerance = BH.oM.Geometry.Tolerance.Distance)
         {
@@ -120,6 +120,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

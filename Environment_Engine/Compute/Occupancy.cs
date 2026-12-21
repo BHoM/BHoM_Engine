@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -36,16 +36,17 @@ namespace BH.Engine.Environment
         /****          Public Methods                   ****/
         /***************************************************/
 
-        [Description("Compute the occupancy from the square meters per person and floor area of the space")]
-        [Input("metersSquaredPerPerson", "The meters squared per person from building code")]
-        [Input("area", "The floor area (in square meters) of the space")]
-        [Output("occupancy", "The calculated occupancy for the space")]
+        [Description("Compute the occupancy from the square meters per person and floor area of the space.")]
+        [Input("metersSquaredPerPerson", "The meters squared per person from building code.")]
+        [Input("area", "The floor area (in square meters) of the space.")]
+        [Output("occupancy", "The calculated occupancy for the space.")]
         public static double Occupancy(double metersSquaredPerPerson, double area)
         {
             return (area / metersSquaredPerPerson);
         }
     }
 }
+
 
 
 

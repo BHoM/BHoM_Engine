@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -34,8 +34,9 @@ namespace BH.Engine.Data
         /***************************************************/
         /**** Public Methods                            ****/
         /***************************************************/
-        [Description("Gets the adjacency dictionary of a graph, each key value pair in the resulting dictionary is in the form <node, neighbours>")]
-        [Input("graph", "The graph to extract the adjacency dictionary from")]
+        [Description("Gets the adjacency dictionary of a graph, each key value pair in the resulting dictionary is in the form <node, neighbours>.")]
+        [Input("graph", "The graph to extract the adjacency dictionary from.")]
+        [Output("adjacency", "The neighbours of each node in the graph.")]
         public static Dictionary<GraphNode<T>, List<GraphNode<T>>> AdjacencyDictionary<T>(this Graph<T> graph)
         {
             Dictionary<GraphNode<T>, List<GraphNode<T>>> adjacency = new Dictionary<GraphNode<T>, List<GraphNode<T>>>();
@@ -48,6 +49,7 @@ namespace BH.Engine.Data
         }
     }
 }
+
 
 
 

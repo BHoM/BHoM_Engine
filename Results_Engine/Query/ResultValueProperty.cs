@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -43,6 +43,7 @@ namespace BH.Engine.Results
         [Description("Returns a Fuction for extracting a value from a result item.")]
         [Input("result", "The result used to extract the type to generate the Func for value extraction.")]
         [Input("propertyName", "The name of the property to get the function for.")]
+        [Input("filter", "Optional filter used when extracting values from results that contain a series of values.")]
         [MultiOutput(0, "propertyName", "The name of the property or method function.")]
         [MultiOutput(1, "func", "The result extraction function.")]
         [MultiOutput(2, "quantity", "The quantity corresponding to the function and property.")]
@@ -97,6 +98,7 @@ namespace BH.Engine.Results
         [Description("Returns a Fuction for extracting a value from a result item.")]
         [Input("result", "The result used to extract the type to generate the Func for value extraction.")]
         [Input("propertyName", "The name of the property to get the function for.")]
+        [Input("seriesIndex", "The zero-based index of the value to extract from the series.")]
         [MultiOutput(0, "propertyName", "The name of the property or method function.")]
         [MultiOutput(1, "func", "The result extraction function.")]
         [MultiOutput(2, "quantity", "The quantity corresponding to the function and property.")]
@@ -202,6 +204,7 @@ namespace BH.Engine.Results
 
     }
 }
+
 
 
 

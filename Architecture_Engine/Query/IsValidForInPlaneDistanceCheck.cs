@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -22,9 +22,12 @@
 
 using BH.Engine.Geometry;
 using BH.oM.Architecture.BuildersWork;
+using BH.oM.Base.Attributes;
 using BH.oM.Geometry;
+using BH.oM.Quantities.Attributes;
 using BH.oM.Spatial.ShapeProfiles;
 using System;
+using System.ComponentModel;
 
 namespace BH.Engine.Architecture
 {
@@ -34,6 +37,13 @@ namespace BH.Engine.Architecture
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Checks whether the in-plane distance between two openings can be evaluated, i.e. that the openings are parallel, lie in the same wall and, if a maximum distance is provided, are close enough to each other to be relevant.")]
+        [Input("opening1", "The first opening to check.")]
+        [Input("opening2", "The second opening to check.")]
+        [Input("maxDistance", "The maximum distance between the openings for them to be relevant to each other. Not considered if not provided.", typeof(Length))]
+        [Input("distanceTolerance", "Distance tolerance to be used in the method.", typeof(Length))]
+        [Input("angleTolerance", "Angle tolerance used for checking whether the openings are parallel.", typeof(Angle))]
+        [Output("isValid", "True if the in-plane distance between the openings can be evaluated.")]
         public static bool IsValidForInPlaneDistanceCheck(this Opening opening1, Opening opening2, double maxDistance = double.NaN, double distanceTolerance = Tolerance.Distance, double angleTolerance = Tolerance.Angle)
         {
             // Check if openings aren't nulls
@@ -100,6 +110,7 @@ namespace BH.Engine.Architecture
         /***************************************************/
     }
 }
+
 
 
 

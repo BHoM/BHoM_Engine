@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -39,7 +39,7 @@ namespace BH.Engine.Programming
         /***************************************************/
 
         [Description("Collect the data type for each parameter in the input syntax node.")]
-        [Input("node", "syntax node to extract data types from")]
+        [Input("node", "syntax node to extract data types from.")]
         [Output("Dictionary with parameter ids as keys and their type as value")]
         public static Dictionary<Guid, Type> IDataTypePerParam(this INode node)
         {
@@ -52,7 +52,7 @@ namespace BH.Engine.Programming
         /***************************************************/
 
         [Description("Collect the data type for each parameter of each syntax node inside the cluster.")]
-        [Input("content", "cluster content to extract data types from")]
+        [Input("content", "cluster content to extract data types from.")]
         [Output("Dictionary with parameter ids as keys and their type as value")]
         public static Dictionary<Guid, Type> DataTypePerParam(this ClusterContent content)
         {
@@ -99,6 +99,7 @@ namespace BH.Engine.Programming
         /***************************************************/
     }
 }
+
 
 
 

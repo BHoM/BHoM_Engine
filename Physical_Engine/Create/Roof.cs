@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -37,10 +37,10 @@ namespace BH.Engine.Physical
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Creates physical roof based on given construction and edges")]
-        [Input("construction", "Construction of the roof")]
-        [Input("edges", "External edges of the roof (Profile - planar closed curve)")]
-        [Output("roof", "A physical roof")]
+        [Description("Creates physical roof based on given construction and edges.")]
+        [Input("construction", "Construction of the roof.")]
+        [Input("edges", "External edges of the roof (Profile - planar closed curve).")]
+        [Output("roof", "A physical roof.")]
         public static Roof Roof(IConstruction construction, ICurve edges)
         {
             return Roof(construction, edges, null);
@@ -105,6 +105,7 @@ namespace BH.Engine.Physical
         /***************************************************/
     }
 }
+
 
 
 

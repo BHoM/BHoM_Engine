@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -20,8 +20,10 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using BH.oM.Base.Attributes;
 using BH.oM.Data.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 
 namespace BH.Engine.Data
@@ -32,6 +34,9 @@ namespace BH.Engine.Data
         /**** Public Methods              ****/
         /*************************************/
 
+        [Description("Groups the branches of a Tree that have the same name up to the first opening parenthesis under a common branch.")]
+        [Input("tree", "The tree to group the branches of.")]
+        [Output("tree", "The tree with its branches grouped by name.")]
         public static Tree<T> GroupByName<T>(this Tree<T> tree)
         {
             if (tree.Children.Count > 0)
@@ -78,6 +83,7 @@ namespace BH.Engine.Data
         /*************************************/
     }
 }
+
 
 
 

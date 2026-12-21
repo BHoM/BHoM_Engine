@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -50,9 +50,9 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns a collection of Environment Panels that contain duplicates in the given collection")]
-        [Input("panels", "A collection of Environment Panels to search in")]
-        [Output("panels", "A nested collection of Environment Panels that are duplicates")]
+        [Description("Returns a collection of Environment Panels that contain duplicates in the given collection.")]
+        [Input("panels", "A collection of Environment Panels to search in.")]
+        [Output("panels", "A nested collection of Environment Panels that are duplicates.")]
         public static List<List<Panel>> FindDuplicatePanels(this List<Panel> panels)
         {
             List<List<Panel>> duplicates = new List<List<Panel>>();
@@ -68,6 +68,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

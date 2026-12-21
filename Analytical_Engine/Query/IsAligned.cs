@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -42,8 +42,8 @@ namespace BH.Engine.Analytical
         [Description("Checks if the Panel is planar and is aligned to the Plane provided.")]
         [Input("panel", "The IPanel to check if it is aligned to the Plane provided.")]
         [Input("plane", "The Plane that the IPanel alignment is checked against.")]
-        [Input("tolerance", "Angle tolerance between the IPanel and the Plane provided", typeof(Angle))]
-        [Output("bool", "True if the IPanel is aligned withe the Plane provided")]
+        [Input("tolerance", "Angle tolerance between the IPanel and the Plane provided.", typeof(Angle))]
+        [Output("bool", "True if the IPanel is aligned withe the Plane provided.")]
         public static bool IsAligned<TEdge, TOpening>(this IPanel<TEdge, TOpening> panel, Plane plane, double tolerance = Tolerance.Angle)
             where TEdge : IEdge
             where TOpening : IOpening<TEdge>
@@ -60,6 +60,7 @@ namespace BH.Engine.Analytical
 
     }
 }
+
 
 
 

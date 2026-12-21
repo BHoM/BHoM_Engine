@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -41,9 +41,9 @@ namespace BH.Engine.Analytical
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Gets the polycurve that defines the outline of the panel and checks for a single continuous linear curve")]
-        [Input("panel", "The IPanel to get the polycurve from")]
-        [Output("polycurve", "The polycurve defining the outline of the panel")]
+        [Description("Gets the polycurve that defines the outline of the panel and checks for a single continuous linear curve.")]
+        [Input("panel", "The IPanel to get the polycurve from.")]
+        [Output("polycurve", "The polycurve defining the outline of the panel.")]
         public static PolyCurve ExternalPolyCurve<TEdge, TOpening>(this IPanel<TEdge, TOpening> panel)
             where TEdge : IEdge
             where TOpening : IOpening<TEdge>
@@ -65,6 +65,7 @@ namespace BH.Engine.Analytical
 
     }
 }
+
 
 
 

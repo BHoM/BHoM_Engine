@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -50,6 +50,7 @@ namespace BH.Engine.Analytical
         [Input("target", "The target IBHoMOBject.")]
         [Input("subgraph", "Optional sub Graph of this Relation. Default is a new Graph.")]
         [Input("weight", "Optional weight for the Relation. Default is 1.")]
+        [InputFromProperty("curve")]
         [Output("curve", "Optional Curve that represents the link between the source and target entities Default is null.")]
         public static Relation Relation(IBHoMObject source, IBHoMObject target, Graph subgraph = null, double weight = 1, ICurve curve = null)
         {
@@ -76,6 +77,7 @@ namespace BH.Engine.Analytical
         /***************************************************/
     }
 }
+
 
 
 

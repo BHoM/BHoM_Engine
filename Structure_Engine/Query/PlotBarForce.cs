@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -22,6 +22,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -43,6 +44,19 @@ namespace BH.Engine.Structure
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates curves plotting the force and moment diagrams along a list of bars. The forces are matched to the bars using the provided type of adapter id.")]
+        [Input("bars", "The bars to plot the forces for.")]
+        [Input("forces", "The bar forces to plot.")]
+        [Input("adapterIdType", "The type of adapter id used for matching the forces to the bars.")]
+        [Input("scaleFactor", "Factor applied to the size of the plotted diagrams.")]
+        [Input("loadCase", "The case to plot the forces for. Forces from all cases are plotted if not provided.")]
+        [Input("fx", "If true, the axial forces are plotted.")]
+        [Input("fy", "If true, the shear forces along the local y-axis are plotted.")]
+        [Input("fz", "If true, the shear forces along the local z-axis are plotted.")]
+        [Input("mx", "If true, the torsional moments are plotted.")]
+        [Input("my", "If true, the bending moments about the local y-axis are plotted.")]
+        [Input("mz", "If true, the bending moments about the local z-axis are plotted.")]
+        [Output("plots", "The curves making up the diagrams.")]
         public static List<ICurve> PlotBarForce(this List<Bar> bars, List<BarForce> forces, Type adapterIdType, double scaleFactor = 1.0, object loadCase = null, bool fx = true, bool fy = true, bool fz = true, bool mx = true, bool my = true, bool mz = true)
         {
             if (adapterIdType == null)
@@ -131,6 +145,7 @@ namespace BH.Engine.Structure
         /***************************************************/
     }
 }
+
 
 
 

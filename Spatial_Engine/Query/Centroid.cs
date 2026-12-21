@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -24,6 +24,7 @@ using BH.oM.Dimensional;
 using BH.oM.Geometry;
 using BH.oM.Spatial.ShapeProfiles;
 using BH.oM.Base.Attributes;
+using BH.oM.Quantities.Attributes;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -38,6 +39,7 @@ namespace BH.Engine.Spatial
         
         [Description("Queries the centre of weight for the homogeneous geometrical representation of an IElement0D. Always returns the point location due to zero-dimensionality of an IElement0D.")]
         [Input("element0D", "The IElement0D with the geometry to get the centre of weight of.")]
+        [Input("tolerance", "Distance tolerance to be used in the method. Not used for 0-dimensional elements.", typeof(Length))]
         [Output("centroid", "The Point at the centre of weight for the homogeneous geometrical representation of the IElement0D.")]
         public static Point Centroid(this IElement0D element0D, double tolerance = Tolerance.Distance)
         {
@@ -66,7 +68,7 @@ namespace BH.Engine.Spatial
 
         [Description("Queries the centre of area for a IElement2Ds surface representation. For an IElement2D with homogeneous material and thickness this will also be the centre of weight.")]
         [Input("element2D", "The IElement2D with the geometry to get the centre of area of.")]
-        [Input("tolerance", "Distance tolerance used in geometry processing, default set to BH.oM.Geometry.Tolerance.Distance")]
+        [Input("tolerance", "Distance tolerance used in geometry processing, default set to BH.oM.Geometry.Tolerance.Distance.")]
         [Output("centroid", "The Point at the centre of area for the homogeneous geometrical representation of the IElement2D.")]
         public static Point Centroid(this IElement2D element2D, double tolerance = Tolerance.Distance)
         {
@@ -80,7 +82,7 @@ namespace BH.Engine.Spatial
         
         [Description("Queries the centre of weight for the homogeneous geometrical representation of an IElement.")]
         [Input("element", "The IElement with the geometry to get the centre of mass of.")]
-        [Input("tolerance", "Distance tolerance used in geometry processing, default set to BH.oM.Geometry.Tolerance.Distance")]
+        [Input("tolerance", "Distance tolerance used in geometry processing, default set to BH.oM.Geometry.Tolerance.Distance.")]
         [Output("centroid", "The Point at the centre of weight for the homogeneous geometrical representation of an IElement.")]
         public static Point ICentroid(this IElement element, double tolerance = Tolerance.Distance)
         {
@@ -90,6 +92,7 @@ namespace BH.Engine.Spatial
         /******************************************/
     }
 }
+
 
 
 

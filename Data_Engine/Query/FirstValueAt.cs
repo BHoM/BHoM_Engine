@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -37,8 +37,8 @@ namespace BH.Engine.Data
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Gets the first table row matching the expression string sorted by a specified axis. Values returned as CustomObjects")]
-        [Input("table", "The table to extract values from")]
+        [Description("Gets the first table row matching the expression string sorted by a specified axis. Values returned as CustomObjects.")]
+        [Input("table", "The table to extract values from.")]
         [Input("expression", "Expression string for extracting the values from the table.")]
         [Input("sortOrder", "The axis the values should be sorted by.")]
         [Output("Data", "The data matching the provided axes and values as CustomObjects.")]
@@ -54,6 +54,7 @@ namespace BH.Engine.Data
         }
     }
 }
+
 
 
 

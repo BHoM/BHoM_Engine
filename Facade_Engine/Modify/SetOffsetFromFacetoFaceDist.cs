@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -44,8 +44,8 @@ namespace BH.Engine.Facade
         /***************************************************/
 
         [Description("Sets an opening offset based on a specified value defining the desired distance between the panel's exterior face and the openings exterior face.")]
-        [Input("panel", "A panel to base opening offset on. The panel must have a construction thickness.")]
         [Input("opening", "An opening to set the offset on based on the specified value and provided panel. The opening must have a glazing thickness.")]
+        [Input("panel", "A panel to base opening offset on. The panel must have a construction thickness.")]
         [Input("useroffset", "A user defined offset (exterior face of panel to exterior face of glazing).")]
         [Output("opening", "The opening with the specified offset applied as a fragment.")]
         public static void SetOffsetFromFacetoFaceDist(this Opening opening, Panel panel, double useroffset)
@@ -86,6 +86,7 @@ namespace BH.Engine.Facade
         }
     }
 }
+
 
 
 

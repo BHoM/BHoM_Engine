@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -36,6 +36,9 @@ namespace BH.Engine.Structure
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates a LinkConstraint where only the translation in the z-direction and the rotations about the x- and y-axes are linked.")]
+        [InputFromProperty("name")]
+        [Output("linkConstraint", "The created LinkConstraint.")]
         public static LinkConstraint LinkConstraintYPlateZPlate(string name = "z-Plate")
         {
             LinkConstraint constr = new LinkConstraint();
@@ -51,6 +54,7 @@ namespace BH.Engine.Structure
         /***************************************************/
     }
 }
+
 
 
 

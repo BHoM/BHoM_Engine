@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -35,7 +35,9 @@ namespace BH.Engine.Base
         /**** Interface Methods                         ****/
         /***************************************************/
 
-        [Description("Return the path of the assembly containing this item")]
+        [Description("Return the path of the assembly containing this item.")]
+        [Input("item", "The item to get the assembly path of, such as a method, a type or an object.")]
+        [Output("path", "The path of the assembly containing the item.")]
         public static string IAssemblyPath(this object item)
         {
             return AssemblyPath(item as dynamic);
@@ -45,7 +47,9 @@ namespace BH.Engine.Base
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Return the path of the assembly containing this method")]
+        [Description("Return the path of the assembly containing this method.")]
+        [Input("method", "The method to get the assembly path of.")]
+        [Output("path", "The path of the assembly containing the method.")]
         public static string AssemblyPath(this MethodBase method)
         {
             return method.DeclaringType.Assembly.Location;
@@ -53,7 +57,9 @@ namespace BH.Engine.Base
 
         /***************************************************/
 
-        [Description("Return the path of the assembly containing this type")]
+        [Description("Return the path of the assembly containing this type.")]
+        [Input("type", "The type to get the assembly path of.")]
+        [Output("path", "The path of the assembly containing the type.")]
         public static string AssemblyPath(this Type type)
         {
             return type.Assembly.Location;
@@ -61,7 +67,9 @@ namespace BH.Engine.Base
 
         /***************************************************/
 
-        [Description("Return the path of the assembly containing this type of object")]
+        [Description("Return the path of the assembly containing this type of object.")]
+        [Input("item", "The object to get the assembly path of.")]
+        [Output("path", "The path of the assembly containing the type of the object.")]
         public static string AssemblyPath(object item)
         {
             return item.GetType().AssemblyPath();
@@ -70,6 +78,7 @@ namespace BH.Engine.Base
         /***************************************************/
     }
 }
+
 
 
 

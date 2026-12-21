@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -37,6 +37,9 @@ namespace BH.Engine.Base
     {
         [Description("Computes the hash of the input BHoMObjects and stores it in a HashFragment for each of them." +
             "\nIf the hashFragment already existed, it is replaced.")]
+        [Input("objs", "The objects to compute the hash for.")]
+        [Input("comparisonConfig", "Settings controlling how the hash is computed. Default settings are used if not provided.")]
+        [Output("objects", "The objects with a HashFragment containing their hash.")]
         public static List<T> SetHashFragment<T>(this List<T> objs, ComparisonConfig comparisonConfig = null) where T : IBHoMObject
         {
             // Each object will be cloned to avoid modification by reference.
@@ -51,6 +54,9 @@ namespace BH.Engine.Base
 
         [Description("Computes the hash of the BHoMObject and stores it in a HashFragment." +
             "\nIf the hashFragment already existed, it is replaced.")]
+        [Input("obj", "The object to compute the hash for.")]
+        [Input("comparisonConfig", "Settings controlling how the hash is computed. Default settings are used if not provided.")]
+        [Output("object", "The object with a HashFragment containing its hash.")]
         public static T SetHashFragment<T>(this T obj, ComparisonConfig comparisonConfig = null) where T : IBHoMObject
         {
             // Calculate and set the object hashes
@@ -61,6 +67,9 @@ namespace BH.Engine.Base
 
         [Description("Clones the IBHoMObject, computes its hash and stores it in a HashFragment." +
             "\nIf the hashFragment already existed, it is replaced.")]
+        [Input("obj", "The object to store the hash on.")]
+        [Input("hash", "The hash to store in the HashFragment.")]
+        [Output("object", "A clone of the object with a HashFragment containing the hash.")]
         public static T SetHashFragment<T>(this T obj, string hash) where T : IBHoMObject
         {
             if (obj == null)
@@ -75,6 +84,7 @@ namespace BH.Engine.Base
         }
     }
 }
+
 
 
 

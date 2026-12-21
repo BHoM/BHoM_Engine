@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -40,10 +40,10 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Sets the panel type based on the provided type")]
-        [Input("panels", "A collection of Environment Panels to set the type of")]
-        [Input("type", "The panel type to assign to the panels")]
-        [Output("panels", "A collection of Environment Panels with their type set")]
+        [Description("Sets the panel type based on the provided type.")]
+        [Input("panels", "A collection of Environment Panels to set the type of.")]
+        [Input("type", "The panel type to assign to the panels.")]
+        [Output("panels", "A collection of Environment Panels with their type set.")]
         public static List<Panel> SetPanelType(this List<Panel> panels, PanelType type)
         {
             List<Panel> clones = new List<Panel>(panels.Select(x => x.DeepClone<Panel>()).ToList());
@@ -54,6 +54,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

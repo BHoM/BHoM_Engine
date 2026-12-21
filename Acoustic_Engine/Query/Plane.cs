@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -21,8 +21,10 @@
  */
 
 using BH.oM.Acoustic;
+using BH.oM.Base.Attributes;
 using BH.oM.Geometry;
 using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace BH.Engine.Acoustic
 {
@@ -32,6 +34,9 @@ namespace BH.Engine.Acoustic
         /**** Public  Methods                           ****/
         /***************************************************/
 
+        [Description("Gets the plane of an acoustic panel, defined by the first three vertices of its surface mesh.")]
+        [Input("panel", "The acoustic panel to get the plane of.")]
+        [Output("plane", "The plane defined by the first three vertices of the surface mesh of the panel.")]
         public static Plane Plane(this Panel panel)
         {
             if(panel == null)
@@ -47,6 +52,7 @@ namespace BH.Engine.Acoustic
         /***************************************************/
     }
 }
+
 
 
 

@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -37,12 +37,16 @@ namespace BH.Engine.Diffing
         /***************************************************/
 
         [Description("Creates new Stream Pointer, generating a new StreamId.")]
+        [InputFromProperty("name", "StreamName")]
+        [InputFromProperty("description")]
+        [Output("streamPointer", "The created StreamPointer.")]
         public static StreamPointer StreamPointer(string name = null, string description = null)
         {
             return new StreamPointer(Guid.NewGuid(), name, description, DateTime.UtcNow.Ticks);
         }
     }
 }
+
 
 
 

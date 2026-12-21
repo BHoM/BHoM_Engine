@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -39,10 +39,10 @@ namespace BH.Engine.Environment
         /****               Public Methods              ****/
         /***************************************************/
 
-        [Description("Set the opening type based on the provided type")]
-        [Input("openings", "A collection of Environment Openings to set the type of")]
-        [Input("openingType", "The opening type to assign to the openings")]
-        [Output("openings", "A collection of Environment Openings with their type set")]
+        [Description("Set the opening type based on the provided type.")]
+        [Input("openings", "A collection of Environment Openings to set the type of.")]
+        [Input("openingType", "The opening type to assign to the openings.")]
+        [Output("openings", "A collection of Environment Openings with their type set.")]
         public static List<Opening> SetOpeningType(this List<Opening> openings, OpeningType openingType)
         {
             List<Opening> cloned = openings.DeepClone<List<Opening>>();
@@ -54,6 +54,7 @@ namespace BH.Engine.Environment
         }
     }
 } 
+
 
 
 

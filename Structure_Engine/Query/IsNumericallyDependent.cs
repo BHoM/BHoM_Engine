@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -37,6 +37,8 @@ namespace BH.Engine.Structure
 
 
         [Description("Returns true if any of the degrees of freedom is of a value based type or the values are non-zero.")]
+        [Input("constraint", "The constraint to check.")]
+        [Output("isNumericallyDependent", "True if any degree of freedom of the constraint depends on a numerical value.")]
         public static bool IsNumericallyDependent(this Constraint3DOF constraint)
         {
             if (constraint.IsNull())
@@ -66,6 +68,8 @@ namespace BH.Engine.Structure
         /***************************************************/
 
         [Description("Returns true if any of the degrees of freedom is of a value based type or the values are non-zero.")]
+        [Input("constraint", "The constraint to check.")]
+        [Output("isNumericallyDependent", "True if any degree of freedom of the constraint depends on a numerical value.")]
         public static bool IsNumericallyDependent(this Constraint4DOF constraint)
         {
             if (constraint.IsNull())
@@ -101,6 +105,8 @@ namespace BH.Engine.Structure
         /***************************************************/
 
         [Description("Returns true if any of the degrees of freedom is of a value based type or the values are non-zero.")]
+        [Input("constraint", "The constraint to check.")]
+        [Output("isNumericallyDependent", "True if any degree of freedom of the constraint depends on a numerical value.")]
         public static bool IsNumericallyDependent(this Constraint6DOF constraint)
         {
             if (constraint.IsNull())
@@ -148,6 +154,8 @@ namespace BH.Engine.Structure
         /***************************************************/
 
         [Description("Returns true if the DOF is of a type that depends on a stiffness value.")]
+        [Input("dof", "The type of degree of freedom to check.")]
+        [Output("isNumericallyDependent", "True if the type of degree of freedom depends on a stiffness value.")]
         public static bool IsNumericallyDependent(this DOFType dof)
         {
             switch (dof)
@@ -174,6 +182,7 @@ namespace BH.Engine.Structure
         /***************************************************/
     }
 }
+
 
 
 

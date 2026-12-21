@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -20,8 +20,10 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using BH.oM.Base.Attributes;
 using BH.oM.Data.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace BH.Engine.Data
 {
@@ -31,6 +33,12 @@ namespace BH.Engine.Data
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates a GraphLink from one node to another, with an optional weight and set of attributes.")]
+        [InputFromProperty("from", "StartNode")]
+        [InputFromProperty("to", "EndNode")]
+        [InputFromProperty("weight")]
+        [InputFromProperty("attributes")]
+        [Output("link", "The created GraphLink.")]
         public static GraphLink<T> GraphLink<T>(GraphNode<T> from, GraphNode<T> to, double weight = 1.0, Dictionary<string,object> attributes = null) 
         {
             return new GraphLink<T>
@@ -45,6 +53,7 @@ namespace BH.Engine.Data
         /***************************************************/
     }
 }
+
 
 
 

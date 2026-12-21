@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -33,6 +33,7 @@ using BH.oM.Environment.Configuration;
 using BH.Engine.Geometry;
 using BH.oM.Base.Attributes;
 using BH.Engine.Base;
+using BH.oM.Quantities.Attributes;
 
 namespace BH.Engine.Environment
 {
@@ -42,6 +43,7 @@ namespace BH.Engine.Environment
         [Input("location", "The point in 3D space where the opening should begin to be generated. The point should match to a Panel that will be used to identify the host panel.")]
         [Input("configurationOption", "The Configuration Options the Opening should be generated against that define the height, width, and sill height of the Opening.")]
         [Input("panels", "A collection of Environment Panels which will be used to identify the host panel for the opening from the provided location point.")]
+        [Input("tolerance", "Distance tolerance to be used in the method.", typeof(Length))]
         [Output("opening", "An Opening generated with the provided Configuration Options.")]
         public static Opening Opening(Point location, OpeningOption configurationOption, List<Panel> panels, double tolerance = BH.oM.Geometry.Tolerance.Distance)
         {
@@ -112,6 +114,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -36,6 +36,7 @@ namespace BH.Engine.Library
         /***************************************************/
 
         [Description("General disclaimer for all BHoM Datasets.")]
+        [Output("disclaimer", "The text of the general disclaimer.")]
         public static string GeneralDisclaimer()
         {
             return "Although care has taken to reasonably endeavour that all information contained herein is accurate, the BHoM contributors assume no responsibility for any errors in or misinterpretations of such information or any loss or damage arising from or related to its use or reliance on the contents.";
@@ -44,6 +45,7 @@ namespace BH.Engine.Library
         /***************************************************/
     }
 }
+
 
 
 

@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -33,9 +33,10 @@ namespace BH.Engine.Humans.ViewQuality
         /***************************************************/
         /**** Public Methods                            ****/
         /***************************************************/
-        [Description("Define the settings for an CvalueAnalysis")]
-        [Input("ctype", "Method type for finding focal points")]
-        [Input("defaultC", "Default Cvalue assigned to points with no spectators in front")]
+        [Description("Define the settings for an CvalueAnalysis.")]
+        [Input("ctype", "Method type for finding focal points.")]
+        [Input("defaultC", "Default Cvalue assigned to points with no spectators in front.")]
+        [Output("settings", "The created CvalueSettings.")]
         
         public static CvalueSettings CvalueSettings(CvalueFocalMethodEnum ctype, double defaultC = 0.09)
         {
@@ -51,6 +52,7 @@ namespace BH.Engine.Humans.ViewQuality
         /***************************************************/
     }
 }
+
 
 
 

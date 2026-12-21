@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -49,9 +49,9 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("BH.Engine.Environment Query, Returns a collection of Environment Openings that are unique by their instance data from their origin context fragment")]
-        [Input("openings", "A collection of Environment Opening to filter")]
-        [Output("openings", "A collection of Environment Opening objects with one per instance")]
+        [Description("BH.Engine.Environment Query, Returns a collection of Environment Openings that are unique by their instance data from their origin context fragment.")]
+        [Input("openings", "A collection of Environment Opening to filter.")]
+        [Output("openings", "A collection of Environment Opening objects with one per instance.")]
         public static List<Opening> UniqueOpeningInstances(this List<Opening> openings)
         {
             List<Opening> returnOpenings = new List<Opening>();
@@ -71,6 +71,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

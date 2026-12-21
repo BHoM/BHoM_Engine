@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -38,10 +38,10 @@ namespace BH.Engine.Environment
         /****          Public Methods                   ****/
         /***************************************************/
 
-        [Description("Returns true if two Environment Panels boolean intersect")]
-        [Input("element", "A single Environment Panel")]
-        [Input("elementToCompare", "An Environment Panel to compare with")]
-        [Output("doesIntersect", "True if the panels boolean intersect, false if they do not")]
+        [Description("Returns true if two Environment Panels boolean intersect.")]
+        [Input("element", "A single Environment Panel.")]
+        [Input("elementToCompare", "An Environment Panel to compare with.")]
+        [Output("doesIntersect", "True if the panels boolean intersect, false if they do not.")]
         public static bool BooleanIntersect(this Panel element, Panel elementToCompare)
         {
             if (element == null || elementToCompare == null)
@@ -51,6 +51,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

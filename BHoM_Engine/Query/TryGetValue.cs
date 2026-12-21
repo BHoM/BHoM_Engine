@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -37,6 +37,11 @@ namespace BH.Engine.Base
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Tries to get the fragment of a given type from a fragment set. Returns true if the fragment was found.")]
+        [Input("fragmentSet", "The set of fragments to search.")]
+        [Input("fragmentType", "The type of fragment to find. Needs to be a type of IFragment.")]
+        [Input("fragment", "The fragment that was found. Null if the set does not contain a fragment of the given type.")]
+        [Output("success", "True if a fragment of the given type was found.")]
         public static bool TryGetValue(this FragmentSet fragmentSet, Type fragmentType, out IFragment fragment)
         {
             if (fragmentType == null)
@@ -56,6 +61,7 @@ namespace BH.Engine.Base
         }
     }
 }
+
 
 
 

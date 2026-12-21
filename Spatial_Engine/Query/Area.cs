@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -42,7 +42,7 @@ namespace BH.Engine.Spatial
         [PreviousInputNames("element2D", "panel,opening")]
         [Description("Queries the IElement2Ds area defined as the area confined by the outline curves subtracting the area of the internal elements.")]
         [Input("element2D", "The IElement2D to query the area of.")]
-        [Output("area", "The area of the region confined by the IElement2Ds outline elements subtracting the area of the internal elements", typeof(Area))]
+        [Output("area", "The area of the region confined by the IElement2Ds outline elements subtracting the area of the internal elements.", typeof(Area))]
         public static double Area(this IElement2D element2D)
         {
             double result = BH.Engine.Geometry.Query.Area(element2D.OutlineCurve());
@@ -62,7 +62,7 @@ namespace BH.Engine.Spatial
 
         [Description("Gets the area of an IProfile. This assumes that the outermost curve(s) are solid. Curves inside a solid region are assumed to be openings, and curves within openings are assumed to be solid, etc. Also, for TaperedProfiles, the average area is returned.")]
         [Input("profile", "The IProfile to evaluate.")]
-        [Output("area", "The net area of the solid regions in the profile", typeof(Area))]
+        [Output("area", "The net area of the solid regions in the profile.", typeof(Area))]
         public static double Area(this IProfile profile)
         {
             if (profile is TaperedProfile)
@@ -120,6 +120,7 @@ namespace BH.Engine.Spatial
         }
     }
 }
+
 
 
 

@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -21,8 +21,10 @@
  */
 
 using BH.oM.Acoustic;
+using BH.oM.Base.Attributes;
 using BH.oM.Geometry;
 using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace BH.Engine.Acoustic
 {
@@ -32,6 +34,9 @@ namespace BH.Engine.Acoustic
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates an acoustic Panel from a surface mesh.")]
+        [InputFromProperty("surface")]
+        [Output("panel", "The created acoustic Panel.")]
         public static Panel Panel(Mesh surface)
         {
             return new Panel()
@@ -42,6 +47,10 @@ namespace BH.Engine.Acoustic
 
         /***************************************************/
 
+        [Description("Creates an acoustic Panel from a surface mesh and its R values per frequency.")]
+        [InputFromProperty("surface")]
+        [InputFromProperty("r")]
+        [Output("panel", "The created acoustic Panel.")]
         public static Panel Panel(Mesh surface, Dictionary<Frequency, double> r)
         {
             return new Panel()
@@ -54,6 +63,7 @@ namespace BH.Engine.Acoustic
         /***************************************************/
     }
 }
+
 
 
 

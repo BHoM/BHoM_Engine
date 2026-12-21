@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -22,7 +22,9 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Reflection
 {
@@ -32,6 +34,10 @@ namespace BH.Engine.Reflection
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets the types of all the properties of an object. If goDeep is true, the types of nested properties are included as well.")]
+        [Input("obj", "The object to get the property types of.")]
+        [Input("goDeep", "If true, the types of nested properties are included as well.")]
+        [Output("types", "The types of the properties.")]
         public static List<Type> PropertyTypes(this object obj, bool goDeep = false)
         {
             if(obj == null)
@@ -45,6 +51,10 @@ namespace BH.Engine.Reflection
 
         /***************************************************/
 
+        [Description("Gets the types of all the properties of a type. If goDeep is true, the types of nested properties are included as well.")]
+        [Input("type", "The type to get the property types of.")]
+        [Input("goDeep", "If true, the types of nested properties are included as well.")]
+        [Output("types", "The types of the properties.")]
         public static List<Type> PropertyTypes(this Type type, bool goDeep = false)
         {
             if(type == null)
@@ -70,6 +80,7 @@ namespace BH.Engine.Reflection
         /***************************************************/
     }
 }
+
 
 
 

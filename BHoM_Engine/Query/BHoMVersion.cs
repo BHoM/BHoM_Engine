@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -22,6 +22,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Reflection;
 using BH.oM.Base.Attributes;
@@ -34,6 +35,8 @@ namespace BH.Engine.Base
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets the version of the BHoM currently in use, in the format major.minor.")]
+        [Output("version", "The current version of the BHoM, in the format major.minor.")]
         public static string BHoMVersion()
         {
             if (m_BHoMVersion.Length > 0)
@@ -72,6 +75,7 @@ namespace BH.Engine.Base
         /***************************************************/
     }
 }
+
 
 
 

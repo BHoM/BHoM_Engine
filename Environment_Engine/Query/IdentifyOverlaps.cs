@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -37,10 +37,10 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns a collection of Environment Panels overlap with the given element")]
-        [Input("panel", "An Environment Panel to check against")]
-        [Input("panelsToCompare", "A collection of Environment Panels to find overlaps from")]
-        [Output("panels", "A collection of Environment Panels that overlap with the first panel")]
+        [Description("Returns a collection of Environment Panels overlap with the given element.")]
+        [Input("panel", "An Environment Panel to check against.")]
+        [Input("panelsToCompare", "A collection of Environment Panels to find overlaps from.")]
+        [Output("panels", "A collection of Environment Panels that overlap with the first panel.")]
         public static List<Panel> IdentifyOverlaps(this Panel panel, List<Panel> panelsToCompare)
         {
             List<Panel> overlappingElements = new List<Panel>();
@@ -55,6 +55,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

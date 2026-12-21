@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -39,10 +39,10 @@ namespace BH.Engine.Environment
         /****               Public Methods              ****/
         /***************************************************/
 
-        [Description("BH.Engine.Environment.Modify.SetInternalElements2D => Assign a new collection of internal 2D elements to an Environment Panel")]
-        [Input("panel", "An Environment Panel to update")]
-        [Input("internalElements2D", "A collection of internal 2D elements to assign to the panel")]
-        [Output("panel", "The updated Environment Panel")]
+        [Description("BH.Engine.Environment.Modify.SetInternalElements2D => Assign a new collection of internal 2D elements to an Environment Panel.")]
+        [Input("panel", "An Environment Panel to update.")]
+        [Input("internalElements2D", "A collection of internal 2D elements to assign to the panel.")]
+        [Output("panel", "The updated Environment Panel.")]
         public static Panel SetInternalElements2D(this Panel panel, List<IElement2D> internalElements2D)
         {
             if(panel == null)
@@ -66,6 +66,7 @@ namespace BH.Engine.Environment
 
     }
 }
+
 
 
 

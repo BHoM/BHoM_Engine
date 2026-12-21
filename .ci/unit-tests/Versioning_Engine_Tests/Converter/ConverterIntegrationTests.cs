@@ -1,6 +1,6 @@
-﻿/*
+/*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -146,7 +146,7 @@ namespace BH.Tests.Engine.Versioning.Converters
         public void CustomUpgraders_Attached()
         {
             BH.Engine.Versioning.Query.Converter("3.3").ToNewObject.Keys.Should().Contain("BH.oM.Structure.Elements.FramingElement");
-            BH.Engine.Versioning.Query.Converter(TestEnvironment.CurrentVersion).ToNewObject.Keys.Should().Contain("BH.Revit.oM.UI.UIManagementSettings");
+            BH.Engine.Versioning.Query.Converter("10.0").ToNewObject.Keys.Should().Contain("BH.Revit.oM.UI.UIManagementSettings");
             BH.Engine.Versioning.Query.Converter("6.3").ToNewObject.Should().BeEmpty();
         }
 
@@ -206,3 +206,4 @@ namespace BH.Tests.Engine.Versioning.Converters
         /***************************************************/
     }
 }
+

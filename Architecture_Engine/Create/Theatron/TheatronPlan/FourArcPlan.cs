@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -22,8 +22,10 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using BH.oM.Geometry;
 using BH.oM.Architecture.Theatron;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Architecture.Theatron
 {
@@ -32,6 +34,9 @@ namespace BH.Engine.Architecture.Theatron
         /***************************************************/
         /**** Public Methods                            ****/
         /***************************************************/
+        [Description("Creates a theatron plan made up of four arcs from the stadia parameters. This method is not yet implemented.")]
+        [Input("parameters", "The stadia parameters defining the plan.")]
+        [Output("theatronPlan", "The created four arc TheatronPlan.")]
         public static TheatronPlan FourArcPlan(StadiaParameters parameters)
         {
             throw new NotImplementedException();
@@ -42,6 +47,7 @@ namespace BH.Engine.Architecture.Theatron
         /***************************************************/
     }
 }
+
 
 
 

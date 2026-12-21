@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -22,7 +22,9 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using BH.oM.Base;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Serialiser
 {
@@ -32,6 +34,9 @@ namespace BH.Engine.Serialiser
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Sets the name and tags of an object from a tagged name, i.e. a text containing both the name and the tags, as created by the TaggedName method.")]
+        [Input("obj", "The object to set the name and tags of.")]
+        [Input("str", "The tagged name to extract the name and tags from.")]
         public static void ApplyTaggedName<T>(this T obj, string str) where T : IBHoMObject
         {
             if (string.IsNullOrWhiteSpace(str))
@@ -48,6 +53,7 @@ namespace BH.Engine.Serialiser
         /***************************************************/
     }
 }
+
 
 
 

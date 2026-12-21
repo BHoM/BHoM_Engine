@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -21,8 +21,11 @@
  */
 
 using BH.oM.Acoustic;
+using BH.oM.Base.Attributes;
+using BH.oM.Quantities.Attributes;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace BH.Engine.Acoustic
 {
@@ -32,6 +35,9 @@ namespace BH.Engine.Acoustic
         /**** Public  Methods                           ****/
         /***************************************************/
 
+        [Description("Calculates the total of a list of sound pressure levels using logarithmic addition.")]
+        [Input("spl", "The sound pressure levels to add together.", typeof(SoundPressureLevel))]
+        [Output("soundLevel", "The combined sound pressure level.", typeof(SoundPressureLevel))]
         public static double SoundLevelsSum(this List<double> spl)
         {
             double SPL = 0;
@@ -42,6 +48,9 @@ namespace BH.Engine.Acoustic
         
         /***************************************************/
 
+        [Description("Calculates the total of a list of SoundLevels.")]
+        [Input("spl", "The sound levels to add together.")]
+        [Output("soundLevel", "The combined sound level.")]
         public static SoundLevel SoundLevelsSum(this List<SoundLevel> spl)
         {
             SoundLevel totalLevel = new SoundLevel();
@@ -53,6 +62,7 @@ namespace BH.Engine.Acoustic
         /***************************************************/
     }
 }
+
 
 
 

@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -44,16 +44,17 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns a collection of Environment Spaces that match the given name")]
-        [Input("spaces", "A collection of Environment Spaces")]
-        [Input("name", "The name to filter by")]
-        [Output("spaces", "A collection of Environment Space objects that match the name")]
+        [Description("Returns a collection of Environment Spaces that match the given name.")]
+        [Input("spaces", "A collection of Environment Spaces.")]
+        [Input("name", "The name to filter by.")]
+        [Output("spaces", "A collection of Environment Space objects that match the name.")]
         public static List<Space> SpaceByName(this List<Space> spaces, string name)
         {
             return spaces.Where(x => x.Name == name).ToList();
         }
     }
 }
+
 
 
 

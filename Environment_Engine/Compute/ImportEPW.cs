@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -36,9 +36,9 @@ namespace BH.Engine.Environment
 {
     public static partial class Compute
     {
-        [Description("Imports an epw-file from a given file path")]
-        [Input("filePath", "The file path of the epw-file")]
-        [Output("epwFile", "The imported weather-file object")]
+        [Description("Imports an epw-file from a given file path.")]
+        [Input("filePath", "The file path of the epw-file.")]
+        [Output("epwFile", "The imported weather-file object.")]
         public static WeatherFile ImportEPW(string filePath)
         {
             // Declare a weatherfile object to which attribtues can be passed
@@ -166,6 +166,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

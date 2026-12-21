@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -39,10 +39,10 @@ namespace BH.Engine.Environment
         /***************************************************/
 
         [Description("A tool to help creation of a list of DateTime objects.")]
-        [Input("startDateTime", "The first DateTime to include")]
-        [Input("endDateTime", "The last DateTime to include in the list")]
-        [Input("minutesBetween", "Number of minutes by which to increment between startDateTime and endDateTime")]
-        [Output("dateTimeList", "A list of DateTime objects")]
+        [Input("startDateTime", "The first DateTime to include.")]
+        [Input("endDateTime", "The last DateTime to include in the list.")]
+        [Input("minutesBetween", "Number of minutes by which to increment between startDateTime and endDateTime.")]
+        [Output("dateTimeList", "A list of DateTime objects.")]
         public static IEnumerable<DateTime> DateTimeList(DateTime startDateTime, DateTime endDateTime, int minutesBetween)
         {
             int periods = (int)(endDateTime - startDateTime).TotalMinutes / minutesBetween;
@@ -50,6 +50,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

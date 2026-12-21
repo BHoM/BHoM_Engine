@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -37,9 +37,10 @@ namespace BH.Engine.Architecture.Theatron
         /***************************************************/
         /**** public Methods                            ****/
         /***************************************************/
-        [Description("Create a partial TheatronPlan")]
-        [Input("structuralSections", "List of ProfileOrigin to orientate the structural sections")]
-        [Input("focalPolyline", "The polyline used to define focal points for Cvalue profile generation")]
+        [Description("Create a partial TheatronPlan.")]
+        [Input("structuralSections", "List of ProfileOrigin to orientate the structural sections.")]
+        [Input("focalPolyline", "The polyline used to define focal points for Cvalue profile generation.")]
+        [Output("theatronPlan", "The created partial TheatronPlan.")]
         public static TheatronPlan PlanGeometry(List<ProfileOrigin> structuralSections, Polyline focalPolyline)
         {
             if(structuralSections == null)
@@ -66,8 +67,9 @@ namespace BH.Engine.Architecture.Theatron
 
         /***************************************************/
 
-        [Description("Create a full TheatronPlan from StadiaParameters")]
-        [Input("parameters", "StadiaParameters to define the TheatronPlan")]
+        [Description("Create a full TheatronPlan from StadiaParameters.")]
+        [Input("parameters", "StadiaParameters to define the TheatronPlan.")]
+        [Output("theatronPlan", "The created full TheatronPlan.")]
         public static TheatronPlan PlanGeometry(StadiaParameters parameters)
         {
             if(parameters == null)
@@ -194,6 +196,7 @@ namespace BH.Engine.Architecture.Theatron
 
     }
 }
+
 
 
 

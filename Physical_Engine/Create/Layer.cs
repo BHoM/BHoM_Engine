@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -36,10 +36,10 @@ namespace BH.Engine.Physical
 {
     public static partial class Create
     {
-        [Description("Returns a Layer object")]
-        [Input("name", "The name of the layer, default empty string")]
-        [Input("material", "The material this layer is made up of, default null")]
-        [Input("thickness", "The thickness of this material layer in meters, default 0.0")]
+        [Description("Returns a Layer object.")]
+        [Input("name", "The name of the layer, default empty string.")]
+        [Input("material", "The material this layer is made up of, default null.")]
+        [Input("thickness", "The thickness of this material layer in meters, default 0.0.")]
         [Output("A Layer object providing an instantiated use of a material with a given thickness")]
         public static Layer Layer(string name = "", Material material = null, double thickness = 0.0)
         {
@@ -52,6 +52,7 @@ namespace BH.Engine.Physical
         }
     }
 }
+
 
 
 

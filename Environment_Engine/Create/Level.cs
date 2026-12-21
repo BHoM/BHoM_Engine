@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -45,11 +45,11 @@ namespace BH.Engine.Environment
 {
     public static partial class Create
     {
-        [Description("Create a collection of levels from a list of regions")]
+        [Description("Create a collection of levels from a list of regions.")]
         [Input("regions", "A collection of BHoM Regions to get the level from.")]
         [Input("decimals", "Provide decimal location to define the degree of tolerance for data matching.")]
         [Input("angleTolerance", "The tolerance used for angle calculations.")]
-        [Output("levels", "A collection of BHoM Levels based on the provided regions. If region has several z-values both the minimum and the maximum levels are created")]
+        [Output("levels", "A collection of BHoM Levels based on the provided regions. If region has several z-values both the minimum and the maximum levels are created.")]
         public static List<Level> Levels(List<IRegion> regions, int decimals = 6, double angleTolerance = BH.oM.Geometry.Tolerance.Angle)
         {          
             List<Level> levels = new List<Level>();
@@ -70,6 +70,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

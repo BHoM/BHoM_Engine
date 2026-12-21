@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -25,6 +25,7 @@ using BH.oM.Base.Attributes;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Reflection;
 
@@ -36,6 +37,10 @@ namespace BH.Engine.Base
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Makes a generic method concrete by matching its generic arguments to the types of the inputs. Methods that are not generic are returned unchanged.")]
+        [Input("method", "The generic method to make concrete.")]
+        [Input("inputTypes", "The types of the inputs of the method, in the same order as its parameters.")]
+        [Output("method", "The method with its generic arguments replaced by concrete types.")]
         public static MethodInfo MakeGenericFromInputs(this MethodInfo method, List<Type> inputTypes)
         {
             if(method == null)
@@ -123,6 +128,7 @@ namespace BH.Engine.Base
         /***************************************************/
     }
 }
+
 
 
 

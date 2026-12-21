@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -20,6 +20,8 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using System.ComponentModel;
+using BH.oM.Base.Attributes;
 using BH.oM.Data.Collections;
 
 namespace BH.Engine.Data
@@ -30,6 +32,9 @@ namespace BH.Engine.Data
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Removes a node from a Graph, together with all the links connected to it.")]
+        [Input("graph", "The graph to remove the node from.")]
+        [Input("node", "The node to remove.")]
         public static void RemoveNode<T>(this Graph<T> graph, GraphNode<T> node)
         {
             graph.Links.RemoveAll(x => x.StartNode == node || x.EndNode == node);
@@ -39,6 +44,7 @@ namespace BH.Engine.Data
         /***************************************************/
     }
 }
+
 
 
 

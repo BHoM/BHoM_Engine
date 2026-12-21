@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -38,10 +38,10 @@ namespace BH.Engine.Architecture
         /****               Public Methods              ****/
         /***************************************************/
 
-        [Description("Assign a new collection of external 1D boundaries to an Architecture Room")]
-        [Input("room", "An Architecture Room to update")]
-        [Input("outlineElements1D", "A collection of outline 1D elements to assign to the Room")]
-        [Output("room", "The updated Architecture Room")]
+        [Description("Assign a new collection of external 1D boundaries to an Architecture Room.")]
+        [Input("room", "An Architecture Room to update.")]
+        [Input("outlineElements1D", "A collection of outline 1D elements to assign to the Room.")]
+        [Output("room", "The updated Architecture Room.")]
         public static Room SetOutlineElements1D(this Room room, List<IElement1D> outlineElements1D)
         {
             if(room == null)
@@ -57,10 +57,10 @@ namespace BH.Engine.Architecture
 
         /***************************************************/
 
-        [Description("Assign a new collection of external 1D boundaries to an Architecture Ceiling")]
-        [Input("ceiling", "An Architecture ceiling to update")]
-        [Input("outlineElements1D", "A collection of outline 1D elements to assign to the Ceiling")]
-        [Output("ceiling", "The updated Architecture Ceiling")]
+        [Description("Assign a new collection of external 1D boundaries to an Architecture Ceiling.")]
+        [Input("ceiling", "An Architecture ceiling to update.")]
+        [Input("outlineElements1D", "A collection of outline 1D elements to assign to the Ceiling.")]
+        [Output("ceiling", "The updated Architecture Ceiling.")]
         public static Ceiling SetOutlineElements1D(this Ceiling ceiling, List<IElement1D> outlineElements1D)
         {
             if(ceiling == null)
@@ -74,6 +74,7 @@ namespace BH.Engine.Architecture
         }
     }
 }
+
 
 
 

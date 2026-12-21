@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -37,10 +37,10 @@ namespace BH.Engine.Data
         /***************************************************/
 
         [Description("Gets all table rows with values exceeding the values provided. Values returned as CustomObjects.")]
-        [Input("table", "The table to extract values from")]
-        [Input("axes", "The axis of the table to match values for")]
-        [Input("values", "The value of the axis to match with")]
-        [Input("allowEqual", "Sets whether exact matching values are allowed or not")]
+        [Input("table", "The table to extract values from.")]
+        [Input("axes", "The axis of the table to match values for.")]
+        [Input("values", "The value of the axis to match with.")]
+        [Input("allowEqual", "Sets whether exact matching values are allowed or not.")]
         [Output("Data", "The data matching the provided axes and values as CustomObjects.")]
         public static List<CustomObject> ValuesAbove(this Table table, List<string> axes, List<object> values, bool allowEqual = true)
         {
@@ -59,11 +59,11 @@ namespace BH.Engine.Data
         /***************************************************/
 
         [Description("Gets all table rows with values exceeding the values provided sorted by the sortAxis. Values returned as CustomObjects.")]
-        [Input("table", "The table to extract values from")]
-        [Input("axes", "The axis of the table to match values for")]
-        [Input("values", "The value of the axis to match with")]
+        [Input("table", "The table to extract values from.")]
+        [Input("axes", "The axis of the table to match values for.")]
+        [Input("values", "The value of the axis to match with.")]
         [Input("sortAxis", "The axis the values should be sorted by.")]
-        [Input("allowEqual", "Sets whether exact matching values are allowed or not")]
+        [Input("allowEqual", "Sets whether exact matching values are allowed or not.")]
         [Output("Data", "The data matching the provided axes and values as CustomObjects.")]
         public static List<CustomObject> ValuesAbove(this Table table, List<string> axes, List<object> values, string sortAxis, bool allowEqual = true)
         {
@@ -104,6 +104,7 @@ namespace BH.Engine.Data
         /***************************************************/
     }
 }
+
 
 
 

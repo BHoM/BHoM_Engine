@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -29,6 +29,7 @@ using BH.oM.Test.Results;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -43,6 +44,7 @@ namespace BH.Test.Engine
         /**** Test Methods                ****/
         /*************************************/
 
+        [Description("Runs the null check test on all non-deprecated BHoM methods and summarises the outcome in a single test result.")]
         public static TestResult NullChecks()
         {
             BH.Engine.Base.Compute.LoadAllAssemblies();
@@ -80,6 +82,7 @@ namespace BH.Test.Engine
 
         /*************************************/
 
+        [Description("Tests how a method handles null inputs by invoking it with null or empty values for all of its parameters.")]
         public static TestResult NullChecks(MethodInfo method)
         {
             //Check if the method provided is null
@@ -225,6 +228,7 @@ namespace BH.Test.Engine
         /*************************************/
     }
 }
+
 
 
 

@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -35,9 +35,9 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns an instance of an IElement2D from the given object")]
-        [Input("panel", "An Environmental Panel object")]
-        [Output("element", "A 2D element object")]
+        [Description("Returns an instance of an IElement2D from the given object.")]
+        [Input("panel", "An Environmental Panel object.")]
+        [Output("element", "A 2D element object.")]
         public static IElement2D NewInternalElement2D(this Panel panel)
         {
             return new Opening();
@@ -46,6 +46,7 @@ namespace BH.Engine.Environment
         /***************************************************/
     }
 }
+
 
 
 

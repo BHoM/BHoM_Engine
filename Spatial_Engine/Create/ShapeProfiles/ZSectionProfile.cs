@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -39,6 +39,14 @@ namespace BH.Engine.Spatial
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Creates a Z-shaped profile based on input dimensions. This method is not yet implemented.")]
+        [InputFromProperty("height")]
+        [InputFromProperty("width", "FlangeWidth")]
+        [InputFromProperty("webthickness", "WebThickness")]
+        [InputFromProperty("flangeThickness")]
+        [InputFromProperty("rootRadius")]
+        [InputFromProperty("toeRadius")]
+        [Output("zSection", "The created ZSectionProfile.")]
         [NotImplemented]
         public static ZSectionProfile ZSectionProfile(double height, double width, double webthickness, double flangeThickness, double rootRadius, double toeRadius)
         {
@@ -51,6 +59,7 @@ namespace BH.Engine.Spatial
         /***************************************************/
     }
 }
+
 
 
 

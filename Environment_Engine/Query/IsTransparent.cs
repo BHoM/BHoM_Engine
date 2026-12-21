@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -40,9 +40,9 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Determines whether a material is transparent or not")]
-        [Input("material", "A Physical Material")]
-        [Output("isTransparent", "True if the material is transparent, false otherwise")]
+        [Description("Determines whether a material is transparent or not.")]
+        [Input("material", "A Physical Material.")]
+        [Output("isTransparent", "True if the material is transparent, false otherwise.")]
         public static bool IsTransparent(this Material material)
         {
             if(material == null)
@@ -63,9 +63,9 @@ namespace BH.Engine.Environment
             return ((material.Properties.Where(x => x is SolidMaterial).First() as SolidMaterial).LightTransmittance > 0); //Solid material is transparent (partially or wholly) if it can transmit some light
         }
 
-        [Description("Determines whether a layer is transparent or not")]
-        [Input("layer", "A Physical Layer containing a single material")]
-        [Output("isTransparent", "True if the material on the layer is transparent, false otherwise")]
+        [Description("Determines whether a layer is transparent or not.")]
+        [Input("layer", "A Physical Layer containing a single material.")]
+        [Output("isTransparent", "True if the material on the layer is transparent, false otherwise.")]
         public static bool IsTransparent(this Layer layer)
         {
             if (layer == null || layer.Material == null)
@@ -75,6 +75,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

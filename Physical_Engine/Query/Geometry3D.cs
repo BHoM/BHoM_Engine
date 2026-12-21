@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -98,7 +98,7 @@ namespace BH.Engine.Physical
         [Description("Gets the 3d geometry from the floor.")]
         [Input("floor", "The input floor to get the Geometry3D out of. The layers are considered so that the first layer is always the closest to the Floor surface, while the last is the furthest from the surface.")]
         [Input("upwardLayers", "(Optional, defaults to false) If true, the Floor surface is considered to be the bottom surface, and all layers are stacked on top of it ('upwards'). Otherwise, the layers are stacked 'downwards'.")]
-        [Output("3d", "The composite geometry representing the framing element")]
+        [Output("3d", "The composite geometry representing the framing element.")]
         public static IGeometry Geometry3D(this Floor floor, bool upwardLayers = false)
         {
             if(floor == null)
@@ -242,6 +242,7 @@ namespace BH.Engine.Physical
         }
     }
 }
+
 
 
 

@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -22,8 +22,10 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Reflection;
 using System.Linq;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Reflection
 {
@@ -33,6 +35,9 @@ namespace BH.Engine.Reflection
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets all public methods of a type, including those of its nested types.")]
+        [Input("type", "The type to get the methods of.")]
+        [Output("methods", "The public methods of the type and its nested types.")]
         public static List<MethodInfo> NestedMethods(this Type type)
         {
             if(type == null)
@@ -56,6 +61,7 @@ namespace BH.Engine.Reflection
         /***************************************************/
     }
 }
+
 
 
 

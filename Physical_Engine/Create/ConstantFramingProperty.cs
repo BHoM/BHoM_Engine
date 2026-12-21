@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -42,11 +42,12 @@ namespace BH.Engine.Physical
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Creates a constant framing property to be used with the FramingElements. This property will represent a constant section across the full length of the element")]
-        [Input("profile", "Profile of the cross section of the proeprty")]
-        [Input("material", "Material of the profile")]
-        [Input("orientationAngle", "Defines the rotation of the section around the axis of the element")]
-        [Input("name", "The name of the constant framing property, default empty string")]
+        [Description("Creates a constant framing property to be used with the FramingElements. This property will represent a constant section across the full length of the element.")]
+        [Input("profile", "Profile of the cross section of the proeprty.")]
+        [Input("material", "Material of the profile.")]
+        [Input("orientationAngle", "Defines the rotation of the section around the axis of the element.")]
+        [Input("name", "The name of the constant framing property, default empty string.")]
+        [Output("framingProperty", "The created ConstantFramingProperty.")]
         public static ConstantFramingProperty ConstantFramingProperty(IProfile profile, Material material, double orientationAngle = 0, string name = "")
         {
             return new ConstantFramingProperty
@@ -61,6 +62,7 @@ namespace BH.Engine.Physical
         /***************************************************/
     }
 }
+
 
 
 

@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -43,8 +43,8 @@ namespace BH.Engine.Diffing
     public static partial class Compute
     {
         [Description("Computes the Diffing for BHoMObjects based on an id stored in a Fragment.")]
-        [Input("pastObjects", "A set of objects coming from a past revision")]
-        [Input("followingObjs", "A set of objects coming from a following Revision")]
+        [Input("pastObjects", "A set of objects coming from a past revision.")]
+        [Input("followingObjs", "A set of objects coming from a following Revision.")]
         [Input("fragmentType", "(Optional - defaults to the `IPersistentAdapterId` fragment)\nFragment Type where the Id of the objects may be found in the BHoMObjects. The diff will be attempted using the Ids found there.")]
         [Input("fragmentIdProperty", "(Optional - defaults to `PersistentId`)\nName of the property of the Fragment where the Id is stored.")]
         [Input("diffConfig", "(Optional) Sets configs such as properties to be ignored in the diffing, or enable/disable property-by-property diffing.")]
@@ -140,6 +140,7 @@ namespace BH.Engine.Diffing
         }
     }
 }
+
 
 
 

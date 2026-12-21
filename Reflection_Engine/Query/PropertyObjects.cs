@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -23,7 +23,9 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Reflection
 {
@@ -33,6 +35,10 @@ namespace BH.Engine.Reflection
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Gets the values of all the properties of an object, excluding nulls and value types. If goDeep is true, the properties of those values are included as well.")]
+        [Input("obj", "The object to get the property values of.")]
+        [Input("goDeep", "If true, the properties of the property values are included as well.")]
+        [Output("properties", "The values of the properties.")]
         public static List<object> PropertyObjects(this object obj, bool goDeep = false)
         {
             if(obj == null)
@@ -66,6 +72,10 @@ namespace BH.Engine.Reflection
 
         /***************************************************/
 
+        [Description("Gets the property values of a collection of objects of a given type, grouped by the type of the property. Nulls and value types are excluded.")]
+        [Input("objects", "The objects to get the property values of.")]
+        [Input("type", "The type of the objects, used to determine which properties to extract.")]
+        [Output("properties", "The property values grouped by the type of the property.")]
         public static Dictionary<Type, List<object>> PropertyObjects(this IEnumerable<object> objects, Type type)
         {
             if(objects == null)
@@ -100,6 +110,7 @@ namespace BH.Engine.Reflection
         /***************************************************/
     }
 }
+
 
 
 

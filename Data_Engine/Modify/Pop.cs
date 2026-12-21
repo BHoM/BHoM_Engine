@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -20,9 +20,11 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using BH.oM.Base.Attributes;
 using BH.oM.Data.Collections;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace BH.Engine.Data
 {
@@ -32,6 +34,9 @@ namespace BH.Engine.Data
         /**** Public Methods                            ****/
         /***************************************************/
 
+        [Description("Removes the item at the front of a PriorityQueue and returns it. The queue must not be empty.")]
+        [Input("queue", "The queue to remove the item from.")]
+        [Output("item", "The item that was at the front of the queue.")]
         public static T Pop<T>(this PriorityQueue<T> queue) where T : IComparable<T>
         {
             // assumes pq is not empty; up to calling code
@@ -60,6 +65,7 @@ namespace BH.Engine.Data
         /***************************************************/
     }
 }
+
 
 
 

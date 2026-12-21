@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -23,8 +23,10 @@
 using BH.oM.Base;
 using MongoDB.Bson;
 using BH.Engine.Versioning;
+using BH.oM.Base.Attributes;
 using System.Collections;
 using System;
+using System.ComponentModel;
 
 namespace BH.Engine.Serialiser
 {
@@ -34,6 +36,9 @@ namespace BH.Engine.Serialiser
         /**** Public Methods                    ****/
         /*******************************************/
 
+        [Description("Converts an object to a BSON document. Text is parsed as json.")]
+        [Input("obj", "The object to convert.")]
+        [Output("bson", "The BSON document representing the object.")]
         public static BsonDocument ToBson(this object obj)
         {
             if (obj is null)
@@ -59,6 +64,9 @@ namespace BH.Engine.Serialiser
 
         /*******************************************/
 
+        [Description("Converts a BSON document back to the object it represents.")]
+        [Input("bson", "The BSON document to convert.")]
+        [Output("object", "The object represented by the document.")]
         public static object FromBson(this BsonDocument bson)
         {       
             return Compute.IDeserialise(bson);
@@ -78,6 +86,7 @@ namespace BH.Engine.Serialiser
         /*******************************************/
     }
 }
+
 
 
 

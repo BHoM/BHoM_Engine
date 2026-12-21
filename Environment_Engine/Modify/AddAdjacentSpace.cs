@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -37,10 +37,10 @@ namespace BH.Engine.Environment
         /**** Public Methods                            ****/
         /***************************************************/
 
-        [Description("Returns a list of Environment Panel with the provided space name added as a connected space")]
-        [Input("panels", "A collection of Environment Panels to add the space name to")]
-        [Input("spaceName", "The name of the space the panels are connected to")]
-        [Output("panelsAsSpace", "A collection of modified Environment Panels with the provided space name listed as a connecting space")]
+        [Description("Returns a list of Environment Panel with the provided space name added as a connected space.")]
+        [Input("panels", "A collection of Environment Panels to add the space name to.")]
+        [Input("spaceName", "The name of the space the panels are connected to.")]
+        [Output("panelsAsSpace", "A collection of modified Environment Panels with the provided space name listed as a connecting space.")]
         public static List<Panel> AddAdjacentSpace(this List<Panel> panels, string spaceName)
         {
             if(panels == null)
@@ -61,10 +61,10 @@ namespace BH.Engine.Environment
             return clonedPanels;
         }
 
-        [Description("Returns a single Environment Panel with the provided space name added as a connected space")]
-        [Input("panel", "A single Environment Panel to add the space name to")]
-        [Input("spaceName", "The name of the space the panel is connected to")]
-        [Output("panel", "A modified Environment Panel with the provided space name listed as a connecting space")]
+        [Description("Returns a single Environment Panel with the provided space name added as a connected space.")]
+        [Input("panel", "A single Environment Panel to add the space name to.")]
+        [Input("spaceName", "The name of the space the panel is connected to.")]
+        [Output("panel", "A modified Environment Panel with the provided space name listed as a connecting space.")]
         public static Panel AddAdjacentSpace(this Panel panel, string spaceName)
         {
             if(panel == null)
@@ -78,6 +78,7 @@ namespace BH.Engine.Environment
         }
     }
 }
+
 
 
 

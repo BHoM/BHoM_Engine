@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -23,8 +23,10 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using BH.oM.Geometry.CoordinateSystem;
 using BH.oM.Architecture.Theatron;
+using BH.oM.Base.Attributes;
 
 namespace BH.Engine.Architecture.Theatron
 {
@@ -33,6 +35,9 @@ namespace BH.Engine.Architecture.Theatron
         /***************************************************/
         /**** Public Methods                            ****/
         /***************************************************/
+        [Description("Creates a circular theatron plan from the theatron radius and structural bay width in the stadia parameters.")]
+        [Input("parameters", "The stadia parameters, of which the theatron radius and structural bay width are used.")]
+        [Output("theatronPlan", "The created circular TheatronPlan.")]
         public static TheatronPlan CircularPlan(StadiaParameters parameters)
         {
             if(parameters == null)
@@ -65,6 +70,7 @@ namespace BH.Engine.Architecture.Theatron
         }
     }
 }
+
 
 
 
