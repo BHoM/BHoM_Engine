@@ -229,6 +229,10 @@ namespace BH.Engine.Geometry
             if (offset > 0.05 * curve.Length())
                 return (curve.Offset(offset / 2, normal, tangentExtensions, distTol, angleTol))?.Offset(offset / 2, normal, tangentExtensions, distTol, angleTol);
 
+            // Trial steps below raise events that do not matter once the offset succeeds. They are removed at the end, and this count
+            // keeps the events that were in the log before.
+            int eventsBefore = Base.Query.CurrentEvents().Count;
+
             PolyCurve result = new PolyCurve();
 
             Vector normalNormalised = normal.Normalise();
@@ -374,7 +378,7 @@ namespace BH.Engine.Geometry
 
                     if (offsetCurves.Count < 1)
                     {
-                        Base.Compute.ClearCurrentEvents();
+                        Base.Compute.RemoveEvents(Base.Query.CurrentEvents().Skip(eventsBefore).ToList());
                         Base.Compute.RecordError("Method failed to produce correct offset. Returning null.");
                         return null;
                     }
@@ -382,7 +386,7 @@ namespace BH.Engine.Geometry
                 }
             }
 
-            Base.Compute.ClearCurrentEvents();
+            Base.Compute.RemoveEvents(Base.Query.CurrentEvents().Skip(eventsBefore).ToList());
 
             if (connectingError)
                 Base.Compute.RecordWarning("Couldn't connect offset subCurves properly.");
